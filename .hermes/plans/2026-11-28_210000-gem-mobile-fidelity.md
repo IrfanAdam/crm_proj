@@ -83,7 +83,7 @@ The frame splits (prior attribution run, bloom-on ceremony): **bounce plane scan
 | 2 | Per-pass budget ledger on the ANGLE proxy at three buffers | `budget.json` with gem/bloom/comp ms and ns/px per pass, two-size slope |
 | 3 | Freeze the look gate and the perf gate | gate JSON committed; a falsification capture moves pixels |
 
-### Task 1: Freeze device tiers and the proxy protocol ✓ done
+### Task 1: Freeze device tiers and the proxy protocol ✓ done · `f302929`
 
 **Objective:** Replace "phone" with three named tiers, each carrying the multiplier that turns an M1 proxy reading into a phone budget.
 
@@ -105,7 +105,7 @@ The frame splits (prior attribution run, bloom-on ceremony): **bounce plane scan
 
 **Verify:** `node -e "JSON.parse(require('fs').readFileSync('.hermes/evals/2026-11-28-gem-mobile-fidelity/tiers.json'))"` exits 0; `proxy_budget_ms` for `mid` reads ≥ 2.4 ms and for `entry` ≥ 0.37 ms; the protocol names no step that requires a human.
 
-### Task 2: Per-pass budget ledger ✓ done
+### Task 2: Per-pass budget ledger ✓ done · `f302929`
 
 **Objective:** Convert the one aggregate number into a per-pass, per-pixel budget the bake can be priced against.
 
@@ -125,7 +125,7 @@ The frame splits (prior attribution run, bloom-on ceremony): **bounce plane scan
 
 **Verify:** `python3 prototype/gems/pass_budget.py <capture-dir>` prints the table and exits 0; a synthetic row with a 30 % mismatch exits 2.
 
-### Task 3: Freeze both gates ✓ done
+### Task 3: Freeze both gates ✓ done · `f302929`
 
 **Objective:** One artefact that says pass/fail for speed and for look, so no lane invents its own threshold.
 
@@ -175,7 +175,7 @@ The frame splits (prior attribution run, bloom-on ceremony): **bounce plane scan
 | 6 | Bloom chain cost on the tier | bloom pass ≤ 1/3 of what it was at dpr 3 on the same buffer |
 | 7 | Tune sheet reports the tier and persists it | sheet shows tier + live med, survives reload, copies JSON |
 
-### Task 4: Capability tier, not a UA sniff ✓ done
+### Task 4: Capability tier, not a UA sniff ✓ done · `f302929`
 
 **Objective:** A mid phone renders at a frame budget by default while a desktop sees zero change.
 
@@ -197,7 +197,7 @@ The frame splits (prior attribution run, bloom-on ceremony): **bounce plane scan
 
 **Verify:** `.hermes/evals/2026-11-28-gem-mobile-fidelity/tier-matrix.json` shows `high → 0 calls`, `mid → ratio 1.5`, `entry → 1.5 + bloom 0.25`; a spoofed `GL_RENDERER=Mali-G52` with a fine pointer reads `entry` only if the pointer is coarse.
 
-### Task 5: Cover all three pages ✓ done
+### Task 5: Cover all three pages ✓ done · `f302929`
 
 **Objective:** Close the measured gap where the phone policy applies to `gallery.html` alone.
 
@@ -218,7 +218,7 @@ The frame splits (prior attribution run, bloom-on ceremony): **bounce plane scan
 
 **Verify:** `curl -s http://127.0.0.1:5188/pitch.html | grep -o 'gem-perf.js'` returns a hit, and `dist/pitch.html` carries the same tag count as the source page.
 
-### Task 6: Price the bloom chain on the tier ✓ done
+### Task 6: Price the bloom chain on the tier ✓ done · `f302929`
 
 **Objective:** Bloom is 33 % of a bloom-on frame and its A target is full-res HalfFloat with 4× MSAA; a mid phone cannot pay that.
 
@@ -240,7 +240,7 @@ The frame splits (prior attribution run, bloom-on ceremony): **bounce plane scan
 
 **Verify:** `pass_budget.py` shows bloom ms at ≤ 1/3 of the dpr-3 default at the same buffer; the rim-mask gate reports ≤ 0.05 % of rim pixels >2/255 or the scale is rejected.
 
-### Task 7: Tier in the tune sheet ✓ done
+### Task 7: Tier in the tune sheet ✓ done · `f302929`
 
 **Objective:** The owner can see and change what the device picked, on the device.
 
@@ -474,7 +474,7 @@ Cancelled — re-scoped by F1.1: mid passes at 15.0 ms without the bake.
 | 15 | Three-tile sheet + regional meters at full resolution | one labelled PNG per pose, per-region numbers attached |
 | 16 | Composite scored against frozen thresholds | `composite.json` with PASS/FAIL and the deciding term named |
 
-### Task 15: Three-tile sheet ✓ done
+### Task 15: Three-tile sheet ✓ done · `f302929`
 
 **Objective:** Ask which render matches the photograph, never "is it different from HEAD".
 
@@ -494,7 +494,7 @@ Cancelled — re-scoped by F1.1: mid passes at 15.0 ms without the bake.
 
 **Verify:** the sheet opens, each panel's L50/sat is printed under it, and the live panel matches the archived baseline within noise (proves the harness).
 
-### Task 16: Composite score and verdict ✓ done
+### Task 16: Composite score and verdict ✓ done · `f302929`
 
 **Objective:** Turn "same fidelity" into a number with a veto list, so the loop can decide without a human.
 
@@ -546,7 +546,7 @@ Cancelled — re-scoped by F1.1: mid passes at 15.0 ms without the bake.
 | 18 | Runtime sprite with cross-fade | drag and idle spin both read smooth |
 | 19 | Gate: sprite vs live at sampled poses | sampled poses ≤ noise floor; inter-pose ghosting measured |
 
-### Task 17: Turntable bake ✓ done
+### Task 17: Turntable bake ✓ done · `f302929`
 
 **Files:** `prototype/gems/bake_turntable.py`, `public/gem-turn.bin`, `public/gem-turn.json`
 
@@ -556,7 +556,7 @@ Cancelled — re-scoped by F1.1: mid passes at 15.0 ms without the bake.
 
 **Verify:** a sampled pose (yaw 0, tilt 0) matches the live capture at `≤ 0.05 % >2/255`; the alpha edge matches the live silhouette within 1 px.
 
-### Task 18: Runtime sprite ✓ done
+### Task 18: Runtime sprite ✓ done · `f302929`
 
 **Files:** `src/components/GemReward/gem-sprite.js` (new, ≤99 lines), tags on all three pages
 
@@ -566,7 +566,7 @@ Cancelled — re-scoped by F1.1: mid passes at 15.0 ms without the bake.
 
 **Verify:** 3 consecutive idle frames at 60 fps show no visible step; drag at 0.3 rad/frame shows no ghosting above the declared tolerance.
 
-### Task 19: Sprite gate ✓ done
+### Task 19: Sprite gate ✓ done · `f302929`
 
 **Files:** `sprite-gate.json`, sheet
 
@@ -590,13 +590,13 @@ Cancelled — re-scoped by F1.1: mid passes at 15.0 ms without the bake.
 | 21 | Repo gates green and one plan-anchored commit | `lint:tokens`, `build`, `test`, cleaner tree |
 | 22 | Re-measure on the handset and record | `med` under target on the mid device |
 
-### Task 20: Defaults and switches ✓ done
+### Task 20: Defaults and switches ✓ done · `f302929`
 
 **Contract:** `high` = today's bytes, zero reallocation. `mid` = `rad` + dpr 1.5 + bloom 0.75×/0.25×. `entry` = `sprite` (or `rad` + dpr 1.5 if phase 5 was not run). Every tier is overridable: `?gemquality=full|tuned`, `?gemphone=`, `?gemrad=0|1`, `?gemsprite=`. All persisted keys documented.
 
 **Verify:** a matrix run of 9 rows (3 tiers × 3 overrides) prints the resolved config and the buffer.
 
-### Task 21: Gates ✓ done
+### Task 21: Gates ✓ done · `f302929`
 
 **Steps:** `npm run lint:tokens` · `npx vite build --mode production` · `npm test` (expect the pre-existing mtime `verify:atlas` failure only — regenerate the atlas first if `src/components/GemReward` changed, and expect it to dirty the manifest again afterwards) · `git checkout -- design-system/changelog-manifest.json` if the post-build regeneration is the only diff.
 
@@ -604,7 +604,7 @@ Cancelled — re-scoped by F1.1: mid passes at 15.0 ms without the bake.
 
 **Verify:** `git status --short` empty after the commit and the trailing regeneration checkout.
 
-### Task 22: Proxy re-measure ✓ done
+### Task 22: Proxy re-measure ✓ done · `f302929`
 
 **Steps:** re-run `mobile-cost.mjs` at each tier's buffer with the resolved tier config; split the result into the **fill** term (marginal ns/px × px) and the **fixed** term (per-`render()` submission). Phone total = `fill × mult + phone_fixed`, where `phone_fixed` is the HUD's `js` reading (3.2 ms on the measured handset) — the multiplier applies to fill only, never to submission. Optionally append the handset HUD numbers if anyone opens the LAN URL.
 
