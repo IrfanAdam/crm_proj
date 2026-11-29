@@ -1,0 +1,60 @@
+{
+ "bytes": 5169536,
+ "budget": 6000000,
+ "frames": 640,
+ "per_stone": {
+  "sapphire": 1363052,
+  "citrine": 1413828,
+  "amethyst": 1260590,
+  "redberyl": 1132066
+ },
+ "tile": 320,
+ "quality": 75,
+ "grid": {
+  "yaw_steps": 32,
+  "yaw_step_deg": 11.25,
+  "yaw_lattice": 96,
+  "yaw_stride": 3,
+  "tilt_steps": 5,
+  "tilt_rad": [
+   -0.14,
+   -0.07,
+   0.0,
+   0.07,
+   0.14
+  ],
+  "stones": [
+   "sapphire",
+   "citrine",
+   "amethyst",
+   "redberyl"
+  ],
+  "order": "stone -> tilt -> yaw"
+ },
+ "bake": {
+  "seconds": 55.65,
+  "adapter": "ANGLE (Apple, ANGLE Metal Renderer: Apple M1 Max, Unspecified Version)",
+  "driver_seconds": 54.29,
+  "frames": 1920
+ },
+ "codec": {
+  "stone": "sapphire",
+  "quality": 75,
+  "vs_source_after_alpha": {
+   "px": 30759,
+   "gt2": 80.1034,
+   "gt8": 35.7359,
+   "max": 76,
+   "p50": 6,
+   "p99": 36
+  },
+  "alpha_exact": true,
+  "decoded_shape": [
+   320,
+   320,
+   4
+  ]
+ },
+ "mismatched_tiles": [],
+ "wall_seconds": 77.1
+}

@@ -1,0 +1,1063 @@
+{
+ "schema": "gem-mobile-fidelity/composite/v2",
+ "plan": ".hermes/plans/2026-11-28_210000-gem-mobile-fidelity.md \u00b7 Task 16 \u00b7 REF GATE phase 4",
+ "head": "d19a60a14a204fcc83091173c5e5912e8fac75ed",
+ "generated_by": "prototype/gems/fidelity_composite.py",
+ "reference": "/Users/irfan/Documents/Portfolio Redo/crm_proj/.hermes/evals/2026-11-28-gem-mobile-fidelity/captures/base-a",
+ "run": "/Users/irfan/Documents/Portfolio Redo/crm_proj/.hermes/evals/2026-11-28-gem-mobile-fidelity/sheet/captures/live640",
+ "thresholds": "/Users/irfan/Documents/Portfolio Redo/crm_proj/prototype/gems/audit-thresholds.json",
+ "mode_reason": "single-argument form: identity when the run manifest sha equals the reference's, else compare",
+ "contract": {
+  "weights": {
+   "photo": 0.4,
+   "structure": 0.3,
+   "colour": 0.15,
+   "vision": 0.15
+  },
+  "photo_basis": "reproduction of the live build's per-axis delta from the photo anchor; a cell is reproduced when all four axes are inside the band",
+  "photo_repro_bands": {
+   "L50": 2.0,
+   "L95": 2.0,
+   "sat": 1.0,
+   "hue": 1.0
+  },
+  "photo_bar": 0.75,
+  "photo_bar_scope": "fraction of cell x axis checks (the absolute 0.75-of-cells bar is printed, not applied: F16.1)",
+  "photo_identity_bar": 1.0,
+  "structure_tol": 0.1,
+  "colour_basis": "reproduction of the live masked-interior values; the absolute bars are printed with their pass/fail, not scored (F16.2)",
+  "colour_bars": {
+   "pearson_max": -0.5,
+   "achro_max_pct": 5.0,
+   "mean_sat_min": 110.0
+  },
+  "colour_repro": {
+   "pearson_sat_L": 0.05,
+   "achro_pct": 0.5,
+   "mean_sat": 5.0
+  },
+  "vision_min_axes": 4,
+  "accept_at": 0.85,
+  "ladder": "open",
+  "vetoes": {
+   "girdle": "> 8/255 over 2.0 %",
+   "banding": "visible direction-cell banding on any facet",
+   "rim": "worse than live (> 1.10x)",
+   "ghosting": "above the declared tolerance",
+   "fire": "candidate local p90 < live - 2.0 deg or < 0.75 x live (absolute 12 deg line printed, not applied: F16.3)"
+  },
+  "fire_absolute_line_deg": 12.0,
+  "deciding_term_rule": "largest weighted deficit against perfect reproduction (1.0) of the live build; every measured term is scored as reproduction, so the deciding term names what the candidate failed to reproduce, not what the frozen absolute bars already fail at reference"
+ },
+ "mode": "identity",
+ "coverage": 0.85,
+ "weighted": 0.9294,
+ "weighted_full": 0.79,
+ "vetoes": [
+  {
+   "id": "girdle_band",
+   "rule": "girdle band > 8/255 over > 2.0 %",
+   "value": null,
+   "threshold": null,
+   "triggered": null,
+   "reference_run": true,
+   "state": "n/a (reference run)",
+   "why": "reference run: vetoes guard a candidate, and there is none"
+  },
+  {
+   "id": "direction_banding",
+   "rule": "visible direction-cell banding on any facet",
+   "value": null,
+   "threshold": null,
+   "triggered": null,
+   "reference_run": true,
+   "state": "n/a (reference run)",
+   "why": "reference run: vetoes guard a candidate, and there is none"
+  },
+  {
+   "id": "rim_aliasing",
+   "rule": "rim aliasing worse than live",
+   "value": null,
+   "threshold": null,
+   "triggered": null,
+   "reference_run": true,
+   "state": "n/a (reference run)",
+   "why": "reference run: vetoes guard a candidate, and there is none"
+  },
+  {
+   "id": "crossfade_ghosting",
+   "rule": "cross-fade ghosting above the declared tolerance",
+   "value": null,
+   "threshold": null,
+   "triggered": null,
+   "reference_run": true,
+   "state": "n/a (reference run)",
+   "why": "reference run: vetoes guard a candidate, and there is none"
+  },
+  {
+   "id": "fire_local_p90",
+   "rule": "fire local p90 < 12 deg",
+   "value": null,
+   "threshold": null,
+   "triggered": null,
+   "reference_run": true,
+   "state": "n/a (reference run)",
+   "why": "reference run: vetoes guard a candidate, and there is none"
+  }
+ ],
+ "vetoes_triggered": [],
+ "deciding_term": "structure",
+ "verdict": "FAIL (identity)",
+ "exit_code": 1,
+ "notes": [
+  "population: .hermes/evals/2026-11-28-gem-mobile-fidelity/sheet/captures/live640/manifest.json (21 cells)"
+ ],
+ "stones": [
+  "sapphire",
+  "citrine",
+  "amethyst"
+ ],
+ "identity": {
+  "checks": [
+   {
+    "name": "photo verdicts",
+    "pass": true,
+    "detail": "6/6 cells (24/24 cell x axis checks) reproduce the live per-axis delta"
+   },
+   {
+    "name": "structure",
+    "pass": false,
+    "detail": "12/15 detectors within +-10 % of 15 stone x detector pairs (level card cell)"
+   },
+   {
+    "name": "colour",
+    "pass": true,
+    "detail": "9/9 checks"
+   },
+   {
+    "name": "vision",
+    "pass": null,
+    "detail": "NOT CAPTURED \u2014 excluded from the identity total, coverage 0.85"
+   }
+  ],
+  "verdict": "FAIL"
+ },
+ "reference_values": {
+  "structure": {
+   "sapphire": {
+    "plate_pct": 8.69,
+    "hp_sigma": 17.363,
+    "seg_z": 2.35,
+    "blotch_pct": 0.58,
+    "rim_alias_px": 0.1609
+   },
+   "citrine": {
+    "plate_pct": 4.58,
+    "hp_sigma": 17.97,
+    "seg_z": 1.41,
+    "blotch_pct": 0.61,
+    "rim_alias_px": 0.0492
+   },
+   "amethyst": {
+    "plate_pct": 4.83,
+    "hp_sigma": 17.621,
+    "seg_z": 2.08,
+    "blotch_pct": 0.53,
+    "rim_alias_px": 0.0578
+   }
+  },
+  "colour": {
+   "sapphire": {
+    "pearson_sat_L": -0.729,
+    "achro_pct": 5.93,
+    "mean_sat": 169.7
+   },
+   "citrine": {
+    "pearson_sat_L": -0.516,
+    "achro_pct": 4.92,
+    "mean_sat": 204.1
+   },
+   "amethyst": {
+    "pearson_sat_L": -0.599,
+    "achro_pct": 10.72,
+    "mean_sat": 79.0
+   }
+  },
+  "fire": {
+   "sapphire": 6.91,
+   "citrine": 10.65,
+   "amethyst": 11.81
+  },
+  "photo_absolute": {
+   "card-sapphire-xn030": "FAIL",
+   "card-sapphire-x000": "FAIL",
+   "card-sapphire-x030": "FAIL",
+   "card-citrine-xn030": "FAIL",
+   "card-citrine-x000": "FAIL",
+   "card-citrine-x030": "FAIL",
+   "card-amethyst-xn030": "NOT CAPTURED",
+   "card-amethyst-x000": "NOT CAPTURED",
+   "card-amethyst-x030": "NOT CAPTURED",
+   "card-redberyl-xn030": "NOT CAPTURED",
+   "card-redberyl-x000": "NOT CAPTURED",
+   "card-redberyl-x030": "NOT CAPTURED",
+   "ceremony-sapphire-xn030": "FAIL",
+   "ceremony-sapphire-x000": "FAIL",
+   "ceremony-sapphire-x030": "FAIL",
+   "ceremony-citrine-xn030": "FAIL",
+   "ceremony-citrine-x000": "FAIL",
+   "ceremony-citrine-x030": "FAIL",
+   "ceremony-amethyst-xn030": "NOT CAPTURED",
+   "ceremony-amethyst-x000": "NOT CAPTURED",
+   "ceremony-amethyst-x030": "NOT CAPTURED",
+   "ceremony-redberyl-xn030": "NOT CAPTURED",
+   "ceremony-redberyl-x000": "NOT CAPTURED",
+   "ceremony-redberyl-x030": "NOT CAPTURED"
+  }
+ },
+ "frozen_reference": {
+  "source": "prototype/gems/audit-thresholds.json",
+  "population_note": "the frozen structure/colour numbers in audit-thresholds.json are the round-10 rubric front.png population at 510x223; captures/base-* hold 640x640 oracle cells, so those values cannot be reproduced from these inputs \u2014 the identity check below is the live-vs-live reproduction",
+  "structure_sapphire": {
+   "plate_pct": 21.8,
+   "broad_plate_pct": 31.5,
+   "speckle_pct": 0.52,
+   "fringe_delta": -20.9,
+   "segments": 10,
+   "seg_z": 5.94,
+   "coherence": 0.744,
+   "r_proxy": -0.008,
+   "r_noproxy": 0.071,
+   "jag_p90_px": 0.096,
+   "mask_iou_pre_erode": 0.9393,
+   "interior_px": 28023
+  },
+  "colour_sapphire": {
+   "pearson_sat_L": -0.934,
+   "achro_pct": 0.74,
+   "mean_sat": 195.9,
+   "pass": 3
+  },
+  "photo_frozen_summary": {
+   "cells_pass": 2,
+   "cells_total": 12,
+   "cell_gates_pass": 45,
+   "cell_gates_total": 72,
+   "spread_gates_pass": 1,
+   "published": "2/12 cells, 45/74 gates"
+  }
+ },
+ "fire": {
+  "sapphire": {
+   "local_p90_deg": 6.88,
+   "local_p95_deg": 10.52,
+   "fire_px_frac_pct": 2.37,
+   "pool_px": 122769,
+   "cell": "card-sapphire-x000"
+  },
+  "citrine": {
+   "local_p90_deg": 10.63,
+   "local_p95_deg": 16.42,
+   "fire_px_frac_pct": 5.81,
+   "pool_px": 124449,
+   "cell": "card-citrine-x000"
+  },
+  "amethyst": {
+   "local_p90_deg": 11.87,
+   "local_p95_deg": 23.15,
+   "fire_px_frac_pct": 7.86,
+   "pool_px": 117354,
+   "cell": "card-amethyst-x000"
+  }
+ },
+ "girdle": {
+  "sapphire": {
+   "cell": "card-sapphire-x000"
+  },
+  "citrine": {
+   "cell": "card-citrine-x000"
+  },
+  "amethyst": {
+   "cell": "card-amethyst-x000"
+  }
+ },
+ "findings": [
+  {
+   "id": "F16.1",
+   "term": "photo",
+   "finding": "the live build clears 0/6 photo-anchored cells \u2014 every cell misses at least one axis (per axis: L50 1/6, L95 1/6, sat 6/6, hue 6/6), so the 0.75 absolute bar is not reachable by any candidate that reproduces the live look: applied literally it scores photo 0.00 for a byte-identical candidate and zeroes 0.40 of the weight",
+   "per_gate": {
+    "L50": "1/6",
+    "L95": "1/6",
+    "sat": "6/6",
+    "hue": "6/6"
+   },
+   "detail": "sat and hue pass every cell; the misses are brightness \u2014 L50 runs 24-64 levels high on 10/12 cells and L95 reaches 215-255 against 171-180 targets",
+   "resolution": "photo term now scores reproduction of the live per-axis delta from the photo anchor (bands L50/L95 2 levels, sat 1, hue 1 deg); the absolute cell verdicts and the 0.75 bar stay measured and printed for both sides"
+  },
+  {
+   "id": "F16.2",
+   "term": "colour",
+   "finding": "3 absolute colour checks fail on the live build (sapphire.achro_pct, amethyst.achro_pct, amethyst.mean_sat); bars r(sat,L) <= -0.5, achro-bright <= 5 %, mean sat >= 110",
+   "values": {
+    "sapphire": {
+     "pearson_sat_L": -0.729,
+     "achro_pct": 5.92,
+     "mean_sat": 169.7
+    },
+    "citrine": {
+     "pearson_sat_L": -0.517,
+     "achro_pct": 4.97,
+     "mean_sat": 204.0
+    },
+    "amethyst": {
+     "pearson_sat_L": -0.598,
+     "achro_pct": 10.73,
+     "mean_sat": 79.0
+    }
+   },
+   "resolution": "colour term now scores reproduction of the live masked-interior values (pearson +-0.05, achro +-0.5 pp, mean sat +-5); the absolute bars are printed with their pass/fail for candidate and live, and are not scored"
+  },
+  {
+   "id": "F16.3",
+   "term": "veto fire_local_p90",
+   "finding": "every stone's fire local p90 is under the 12 deg veto line on this population (sapphire 6.88, citrine 10.63, amethyst 11.87; max 11.87 deg), so the absolute line fires on a byte-identical candidate and is not attainable at reference",
+   "values": {
+    "sapphire": 6.88,
+    "citrine": 10.63,
+    "amethyst": 11.87
+   },
+   "resolution": "fire veto is now relative to live: veto when the candidate p90 < live p90 - 2.0 deg OR < 0.75 x live p90. The absolute 12 deg line is still printed and recorded as unattainable at reference (F16.3)"
+  }
+ ],
+ "terms": [
+  {
+   "id": "photo",
+   "weight": 0.4,
+   "value": 1.0,
+   "population": "6 cells x 2 stones x 4 axes (24 checks)",
+   "bar": ">= 0.75 of 24 cell x axis checks reproduce the live per-axis delta from the photo anchor (bands L50<=2, L95<=2, sat<=1, hue<=1 deg/levels)",
+   "absolute": 0.0,
+   "reference_absolute": 0.0,
+   "absolute_bar": 0.75,
+   "cells_absolute": "0/6",
+   "reference_cells_absolute": "0/6",
+   "cells_reproduced": "6/6",
+   "axes_reproduced": "24/24",
+   "axes": {
+    "L50": "6/6",
+    "L95": "6/6",
+    "sat": "6/6",
+    "hue": "6/6"
+   },
+   "pass": true,
+   "verdict": "PASS",
+   "why": "6/6 cells and 24/24 axes reproduce the live delta; absolute standing (not scored, F16.1): candidate 0/6 cells, live 0/6",
+   "cells": [
+    {
+     "stone": "sapphire",
+     "id": "card-sapphire-xn030",
+     "measured": {
+      "file": "card-sapphire-xn030",
+      "n": 152274,
+      "L50": 111.39,
+      "L95": 185.99,
+      "sat": 187.25,
+      "hue": 219.17,
+      "achro": 2.58,
+      "glint": 2.66
+     },
+     "delta": {
+      "L50": 24.29,
+      "L95": 6.09,
+      "sat": -0.25,
+      "hue": 7.13
+     },
+     "gates": {
+      "L50": false,
+      "L95": true,
+      "sat": true,
+      "hue": true
+     },
+     "extra_gates": {
+      "achro": false,
+      "glint": false
+     },
+     "verdict": "FAIL",
+     "live_delta": {
+      "L50": 24.29,
+      "L95": 6.31,
+      "sat": -0.26,
+      "hue": 7.14
+     },
+     "live_gates": {
+      "L50": false,
+      "L95": true,
+      "sat": true,
+      "hue": true
+     },
+     "live_verdict": "FAIL",
+     "repro": {
+      "L50": {
+       "cand": 24.29,
+       "live": 24.29,
+       "diff": 0.0,
+       "band": 2.0,
+       "ok": true
+      },
+      "L95": {
+       "cand": 6.09,
+       "live": 6.31,
+       "diff": 0.22,
+       "band": 2.0,
+       "ok": true
+      },
+      "sat": {
+       "cand": -0.25,
+       "live": -0.26,
+       "diff": 0.01,
+       "band": 1.0,
+       "ok": true
+      },
+      "hue": {
+       "cand": 7.13,
+       "live": 7.14,
+       "diff": 0.01,
+       "band": 1.0,
+       "ok": true
+      }
+     },
+     "repro_verdict": "PASS"
+    },
+    {
+     "stone": "sapphire",
+     "id": "card-sapphire-x000",
+     "measured": {
+      "file": "card-sapphire-x000",
+      "n": 132542,
+      "L50": 90.86,
+      "L95": 253.94,
+      "sat": 187.0,
+      "hue": 223.44,
+      "achro": 5.92,
+      "glint": 6.01
+     },
+     "delta": {
+      "L50": 3.76,
+      "L95": 74.04,
+      "sat": -0.5,
+      "hue": 2.86
+     },
+     "gates": {
+      "L50": true,
+      "L95": false,
+      "sat": true,
+      "hue": true
+     },
+     "extra_gates": {
+      "achro": false,
+      "glint": false
+     },
+     "verdict": "FAIL",
+     "live_delta": {
+      "L50": 3.83,
+      "L95": 74.04,
+      "sat": -0.5,
+      "hue": 2.87
+     },
+     "live_gates": {
+      "L50": true,
+      "L95": false,
+      "sat": true,
+      "hue": true
+     },
+     "live_verdict": "FAIL",
+     "repro": {
+      "L50": {
+       "cand": 3.76,
+       "live": 3.83,
+       "diff": 0.07,
+       "band": 2.0,
+       "ok": true
+      },
+      "L95": {
+       "cand": 74.04,
+       "live": 74.04,
+       "diff": 0.0,
+       "band": 2.0,
+       "ok": true
+      },
+      "sat": {
+       "cand": -0.5,
+       "live": -0.5,
+       "diff": 0.0,
+       "band": 1.0,
+       "ok": true
+      },
+      "hue": {
+       "cand": 2.86,
+       "live": 2.87,
+       "diff": 0.01,
+       "band": 1.0,
+       "ok": true
+      }
+     },
+     "repro_verdict": "PASS"
+    },
+    {
+     "stone": "sapphire",
+     "id": "card-sapphire-x030",
+     "measured": {
+      "file": "card-sapphire-x030",
+      "n": 133926,
+      "L50": 117.62,
+      "L95": 255.0,
+      "sat": 185.45,
+      "hue": 221.61,
+      "achro": 10.39,
+      "glint": 11.57
+     },
+     "delta": {
+      "L50": 30.52,
+      "L95": 75.1,
+      "sat": -2.05,
+      "hue": 4.69
+     },
+     "gates": {
+      "L50": false,
+      "L95": false,
+      "sat": true,
+      "hue": true
+     },
+     "extra_gates": {
+      "achro": false,
+      "glint": false
+     },
+     "verdict": "FAIL",
+     "live_delta": {
+      "L50": 30.73,
+      "L95": 75.1,
+      "sat": -2.16,
+      "hue": 4.71
+     },
+     "live_gates": {
+      "L50": false,
+      "L95": false,
+      "sat": true,
+      "hue": true
+     },
+     "live_verdict": "FAIL",
+     "repro": {
+      "L50": {
+       "cand": 30.52,
+       "live": 30.73,
+       "diff": 0.21,
+       "band": 2.0,
+       "ok": true
+      },
+      "L95": {
+       "cand": 75.1,
+       "live": 75.1,
+       "diff": 0.0,
+       "band": 2.0,
+       "ok": true
+      },
+      "sat": {
+       "cand": -2.05,
+       "live": -2.16,
+       "diff": 0.11,
+       "band": 1.0,
+       "ok": true
+      },
+      "hue": {
+       "cand": 4.69,
+       "live": 4.71,
+       "diff": 0.02,
+       "band": 1.0,
+       "ok": true
+      }
+     },
+     "repro_verdict": "PASS"
+    },
+    {
+     "stone": "citrine",
+     "id": "card-citrine-xn030",
+     "measured": {
+      "file": "card-citrine-xn030",
+      "n": 152470,
+      "L50": 168.98,
+      "L95": 246.34,
+      "sat": 220.05,
+      "hue": 31.58,
+      "achro": 1.77,
+      "glint": 11.89
+     },
+     "delta": {
+      "L50": 61.18,
+      "L95": 75.04,
+      "sat": -0.15,
+      "hue": 6.68
+     },
+     "gates": {
+      "L50": false,
+      "L95": false,
+      "sat": true,
+      "hue": true
+     },
+     "extra_gates": {
+      "achro": true,
+      "glint": false
+     },
+     "verdict": "FAIL",
+     "live_delta": {
+      "L50": 61.47,
+      "L95": 75.04,
+      "sat": -0.15,
+      "hue": 6.68
+     },
+     "live_gates": {
+      "L50": false,
+      "L95": false,
+      "sat": true,
+      "hue": true
+     },
+     "live_verdict": "FAIL",
+     "repro": {
+      "L50": {
+       "cand": 61.18,
+       "live": 61.47,
+       "diff": 0.29,
+       "band": 2.0,
+       "ok": true
+      },
+      "L95": {
+       "cand": 75.04,
+       "live": 75.04,
+       "diff": 0.0,
+       "band": 2.0,
+       "ok": true
+      },
+      "sat": {
+       "cand": -0.15,
+       "live": -0.15,
+       "diff": 0.0,
+       "band": 1.0,
+       "ok": true
+      },
+      "hue": {
+       "cand": 6.68,
+       "live": 6.68,
+       "diff": 0.0,
+       "band": 1.0,
+       "ok": true
+      }
+     },
+     "repro_verdict": "PASS"
+    },
+    {
+     "stone": "citrine",
+     "id": "card-citrine-x000",
+     "measured": {
+      "file": "card-citrine-x000",
+      "n": 132593,
+      "L50": 152.91,
+      "L95": 250.23,
+      "sat": 220.02,
+      "hue": 26.74,
+      "achro": 4.93,
+      "glint": 9.12
+     },
+     "delta": {
+      "L50": 45.11,
+      "L95": 78.93,
+      "sat": -0.18,
+      "hue": 1.84
+     },
+     "gates": {
+      "L50": false,
+      "L95": false,
+      "sat": true,
+      "hue": true
+     },
+     "extra_gates": {
+      "achro": false,
+      "glint": false
+     },
+     "verdict": "FAIL",
+     "live_delta": {
+      "L50": 45.18,
+      "L95": 78.93,
+      "sat": -0.17,
+      "hue": 1.87
+     },
+     "live_gates": {
+      "L50": false,
+      "L95": false,
+      "sat": true,
+      "hue": true
+     },
+     "live_verdict": "FAIL",
+     "repro": {
+      "L50": {
+       "cand": 45.11,
+       "live": 45.18,
+       "diff": 0.07,
+       "band": 2.0,
+       "ok": true
+      },
+      "L95": {
+       "cand": 78.93,
+       "live": 78.93,
+       "diff": 0.0,
+       "band": 2.0,
+       "ok": true
+      },
+      "sat": {
+       "cand": -0.18,
+       "live": -0.17,
+       "diff": 0.01,
+       "band": 1.0,
+       "ok": true
+      },
+      "hue": {
+       "cand": 1.84,
+       "live": 1.87,
+       "diff": 0.03,
+       "band": 1.0,
+       "ok": true
+      }
+     },
+     "repro_verdict": "PASS"
+    },
+    {
+     "stone": "citrine",
+     "id": "card-citrine-x030",
+     "measured": {
+      "file": "card-citrine-x030",
+      "n": 134130,
+      "L50": 163.92,
+      "L95": 254.42,
+      "sat": 219.87,
+      "hue": 26.97,
+      "achro": 12.95,
+      "glint": 22.0
+     },
+     "delta": {
+      "L50": 56.12,
+      "L95": 83.12,
+      "sat": -0.33,
+      "hue": 2.07
+     },
+     "gates": {
+      "L50": false,
+      "L95": false,
+      "sat": true,
+      "hue": true
+     },
+     "extra_gates": {
+      "achro": false,
+      "glint": false
+     },
+     "verdict": "FAIL",
+     "live_delta": {
+      "L50": 56.54,
+      "L95": 83.19,
+      "sat": -0.37,
+      "hue": 2.07
+     },
+     "live_gates": {
+      "L50": false,
+      "L95": false,
+      "sat": true,
+      "hue": true
+     },
+     "live_verdict": "FAIL",
+     "repro": {
+      "L50": {
+       "cand": 56.12,
+       "live": 56.54,
+       "diff": 0.42,
+       "band": 2.0,
+       "ok": true
+      },
+      "L95": {
+       "cand": 83.12,
+       "live": 83.19,
+       "diff": 0.07,
+       "band": 2.0,
+       "ok": true
+      },
+      "sat": {
+       "cand": -0.33,
+       "live": -0.37,
+       "diff": 0.04,
+       "band": 1.0,
+       "ok": true
+      },
+      "hue": {
+       "cand": 2.07,
+       "live": 2.07,
+       "diff": 0.0,
+       "band": 1.0,
+       "ok": true
+      }
+     },
+     "repro_verdict": "PASS"
+    }
+   ]
+  },
+  {
+   "id": "structure",
+   "weight": 0.3,
+   "value": 0.8,
+   "population": "15 stone x detector pairs (level card cell)",
+   "bar": "each detector within +-10 % of the live build",
+   "pass": false,
+   "verdict": "FAIL",
+   "why": "12/15 detectors within +-10 %",
+   "detail": {
+    "sapphire": {
+     "plate_pct": {
+      "ref": 8.69,
+      "cand": 8.67,
+      "delta": -0.0023,
+      "within": true
+     },
+     "hp_sigma": {
+      "ref": 17.363,
+      "cand": 17.367,
+      "delta": 0.0002,
+      "within": true
+     },
+     "seg_z": {
+      "ref": 2.35,
+      "cand": 2.54,
+      "delta": 0.0809,
+      "within": true
+     },
+     "blotch_pct": {
+      "ref": 0.58,
+      "cand": 0.6,
+      "delta": 0.0345,
+      "within": true
+     },
+     "rim_alias_px": {
+      "ref": 0.1609,
+      "cand": 0.1615,
+      "delta": 0.0037,
+      "within": true
+     }
+    },
+    "citrine": {
+     "plate_pct": {
+      "ref": 4.58,
+      "cand": 4.57,
+      "delta": -0.0022,
+      "within": true
+     },
+     "hp_sigma": {
+      "ref": 17.97,
+      "cand": 17.957,
+      "delta": -0.0007,
+      "within": true
+     },
+     "seg_z": {
+      "ref": 1.41,
+      "cand": 1.3,
+      "delta": -0.078,
+      "within": true
+     },
+     "blotch_pct": {
+      "ref": 0.61,
+      "cand": 0.58,
+      "delta": -0.0492,
+      "within": true
+     },
+     "rim_alias_px": {
+      "ref": 0.0492,
+      "cand": 0.0417,
+      "delta": -0.1524,
+      "within": false
+     }
+    },
+    "amethyst": {
+     "plate_pct": {
+      "ref": 4.83,
+      "cand": 4.85,
+      "delta": 0.0041,
+      "within": true
+     },
+     "hp_sigma": {
+      "ref": 17.621,
+      "cand": 17.595,
+      "delta": -0.0015,
+      "within": true
+     },
+     "seg_z": {
+      "ref": 2.08,
+      "cand": 1.31,
+      "delta": -0.3702,
+      "within": false
+     },
+     "blotch_pct": {
+      "ref": 0.53,
+      "cand": 0.53,
+      "delta": 0.0,
+      "within": true
+     },
+     "rim_alias_px": {
+      "ref": 0.0578,
+      "cand": 0.0448,
+      "delta": -0.2249,
+      "within": false
+     }
+    }
+   }
+  },
+  {
+   "id": "colour",
+   "weight": 0.15,
+   "value": 1.0,
+   "population": "9 checks (3 stones, masked interior)",
+   "bar": "values reproduce the live build (pearson +-0.05, achro +-0.5 pp, sat +-5); the absolute bars are printed, not scored (F16.2)",
+   "pass": true,
+   "verdict": "PASS",
+   "why": "9/9 checks",
+   "detail": {
+    "sapphire": {
+     "pearson_sat_L": {
+      "ref": -0.729,
+      "cand": -0.729,
+      "delta": 0.0,
+      "tol": 0.05,
+      "within": true
+     },
+     "achro_pct": {
+      "ref": 5.93,
+      "cand": 5.92,
+      "delta": -0.01,
+      "tol": 0.5,
+      "within": true
+     },
+     "mean_sat": {
+      "ref": 169.7,
+      "cand": 169.7,
+      "delta": 0.0,
+      "tol": 5.0,
+      "within": true
+     },
+     "absolute": {
+      "cand": {
+       "pearson_sat_L": true,
+       "achro_pct": false,
+       "mean_sat": true
+      },
+      "live": {
+       "pearson_sat_L": true,
+       "achro_pct": false,
+       "mean_sat": true
+      },
+      "bars": {
+       "pearson_max": -0.5,
+       "achro_max_pct": 5.0,
+       "mean_sat_min": 110.0
+      }
+     }
+    },
+    "citrine": {
+     "pearson_sat_L": {
+      "ref": -0.516,
+      "cand": -0.517,
+      "delta": -0.001,
+      "tol": 0.05,
+      "within": true
+     },
+     "achro_pct": {
+      "ref": 4.92,
+      "cand": 4.97,
+      "delta": 0.05,
+      "tol": 0.5,
+      "within": true
+     },
+     "mean_sat": {
+      "ref": 204.1,
+      "cand": 204.0,
+      "delta": -0.1,
+      "tol": 5.0,
+      "within": true
+     },
+     "absolute": {
+      "cand": {
+       "pearson_sat_L": true,
+       "achro_pct": true,
+       "mean_sat": true
+      },
+      "live": {
+       "pearson_sat_L": true,
+       "achro_pct": true,
+       "mean_sat": true
+      },
+      "bars": {
+       "pearson_max": -0.5,
+       "achro_max_pct": 5.0,
+       "mean_sat_min": 110.0
+      }
+     }
+    },
+    "amethyst": {
+     "pearson_sat_L": {
+      "ref": -0.599,
+      "cand": -0.598,
+      "delta": 0.001,
+      "tol": 0.05,
+      "within": true
+     },
+     "achro_pct": {
+      "ref": 10.72,
+      "cand": 10.73,
+      "delta": 0.01,
+      "tol": 0.5,
+      "within": true
+     },
+     "mean_sat": {
+      "ref": 79.0,
+      "cand": 79.0,
+      "delta": 0.0,
+      "tol": 5.0,
+      "within": true
+     },
+     "absolute": {
+      "cand": {
+       "pearson_sat_L": true,
+       "achro_pct": false,
+       "mean_sat": false
+      },
+      "live": {
+       "pearson_sat_L": true,
+       "achro_pct": false,
+       "mean_sat": false
+      },
+      "bars": {
+       "pearson_max": -0.5,
+       "achro_max_pct": 5.0,
+       "mean_sat_min": 110.0
+      }
+     }
+    }
+   }
+  },
+  {
+   "id": "vision",
+   "weight": 0.15,
+   "value": null,
+   "population": "2x crops: photo | live | candidate",
+   "bar": "not worse on >= 4 of 5 axes",
+   "pass": null,
+   "verdict": "NOT CAPTURED",
+   "why": "no photo crops and no candidate build this round: the perceptual tiles are 640 px whole-stone renders with no photograph, and captures/ holds live baselines only"
+  }
+ ],
+ "not_captured": [
+  "vision: no photo crops and no candidate build this round: the perceptual tiles are 640 px whole-stone renders with no photograph, and captures/ holds live baselines only"
+ ]
+}

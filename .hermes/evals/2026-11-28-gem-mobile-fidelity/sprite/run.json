@@ -1,0 +1,585 @@
+{
+ "adapter": "ANGLE (Apple, ANGLE Metal Renderer: Apple M1 Max, Unspecified Version)",
+ "pages": {
+  "live": {
+   "dpr": 2,
+   "css": [
+    320,
+    320
+   ],
+   "buf": [
+    640,
+    640
+   ],
+   "spin": 0.35,
+   "sprite": {
+    "on": 0,
+    "ready": 0
+   },
+   "bloom": true,
+   "groupVisible": true,
+   "caustic": true
+  },
+  "sprite": {
+   "dpr": 1,
+   "css": [
+    320,
+    320
+   ],
+   "buf": [
+    320,
+    320
+   ],
+   "spin": 0.35,
+   "sprite": {
+    "on": 1,
+    "still": 0,
+    "ready": 1,
+    "yaw": 32,
+    "tilt": 5,
+    "res": 320,
+    "tex": 8,
+    "cap": 8,
+    "bound": 4,
+    "size": 2.2222,
+    "keep": [
+     "sapphire:2:2",
+     "sapphire:2:3",
+     "sapphire:3:2",
+     "sapphire:3:3"
+    ]
+   },
+   "bloom": true,
+   "groupVisible": false,
+   "caustic": true
+  },
+  "cost": {
+   "dpr": 1,
+   "css": [
+    620,
+    810
+   ],
+   "buf": [
+    620,
+    810
+   ],
+   "spin": 0.35,
+   "sprite": {
+    "on": 1,
+    "still": 0,
+    "ready": 1,
+    "yaw": 32,
+    "tilt": 5,
+    "res": 320,
+    "tex": 8,
+    "cap": 8,
+    "bound": 4,
+    "size": 2.2222,
+    "keep": [
+     "sapphire:2:3",
+     "sapphire:2:4",
+     "sapphire:3:3",
+     "sapphire:3:4"
+    ]
+   },
+   "bloom": true,
+   "groupVisible": false,
+   "caustic": true
+  },
+  "reduced": {
+   "dpr": 1,
+   "css": [
+    320,
+    320
+   ],
+   "buf": [
+    320,
+    320
+   ],
+   "spin": 0.35,
+   "sprite": {
+    "on": 1,
+    "still": 1,
+    "ready": 1,
+    "yaw": 32,
+    "tilt": 5,
+    "res": 320,
+    "tex": 2,
+    "cap": 8,
+    "bound": 1,
+    "size": 2.2222,
+    "keep": [
+     "sapphire:2:3",
+     "sapphire:2:4",
+     "sapphire:2:3",
+     "sapphire:2:4"
+    ]
+   },
+   "bloom": true,
+   "groupVisible": false,
+   "caustic": true
+  },
+  "motion": {
+   "dpr": 1,
+   "css": [
+    320,
+    320
+   ],
+   "buf": [
+    320,
+    320
+   ],
+   "spin": 0.35,
+   "sprite": {
+    "on": 1,
+    "still": 0,
+    "ready": 1,
+    "yaw": 32,
+    "tilt": 5,
+    "res": 320,
+    "tex": 8,
+    "cap": 8,
+    "bound": 4,
+    "size": 2.2222,
+    "keep": [
+     "sapphire:2:3",
+     "sapphire:2:4",
+     "sapphire:3:3",
+     "sapphire:3:4"
+    ]
+   },
+   "bloom": true,
+   "groupVisible": false,
+   "caustic": true
+  },
+  "inert": {
+   "dpr": 1,
+   "css": [
+    320,
+    320
+   ],
+   "buf": [
+    320,
+    320
+   ],
+   "spin": 0.35,
+   "sprite": {
+    "on": 0,
+    "ready": 0
+   },
+   "bloom": true,
+   "groupVisible": true,
+   "caustic": true
+  },
+  "entry": {
+   "dpr": 1,
+   "css": [
+    320,
+    320
+   ],
+   "buf": [
+    320,
+    320
+   ],
+   "spin": 0.35,
+   "sprite": {
+    "on": 1,
+    "still": 0,
+    "ready": 1,
+    "yaw": 32,
+    "tilt": 5,
+    "res": 320,
+    "tex": 8,
+    "cap": 8,
+    "bound": 4,
+    "size": 2.2222,
+    "keep": [
+     "sapphire:2:3",
+     "sapphire:2:4",
+     "sapphire:3:3",
+     "sapphire:3:4"
+    ]
+   },
+   "bloom": true,
+   "groupVisible": false,
+   "caustic": true
+  }
+ },
+ "poses": {
+  "live": {
+   "0": {
+    "w": 320,
+    "h": 320,
+    "buf": [
+     640,
+     640
+    ]
+   },
+   "0.05": {
+    "w": 320,
+    "h": 320,
+    "buf": [
+     640,
+     640
+    ]
+   },
+   "0.35": {
+    "w": 320,
+    "h": 320,
+    "buf": [
+     640,
+     640
+    ]
+   },
+   "0.65": {
+    "w": 320,
+    "h": 320,
+    "buf": [
+     640,
+     640
+    ]
+   },
+   "0.95": {
+    "w": 320,
+    "h": 320,
+    "buf": [
+     640,
+     640
+    ]
+   },
+   "1.25": {
+    "w": 320,
+    "h": 320,
+    "buf": [
+     640,
+     640
+    ]
+   },
+   "1.55": {
+    "w": 320,
+    "h": 320,
+    "buf": [
+     640,
+     640
+    ]
+   },
+   "1.85": {
+    "w": 320,
+    "h": 320,
+    "buf": [
+     640,
+     640
+    ]
+   },
+   "2.15": {
+    "w": 320,
+    "h": 320,
+    "buf": [
+     640,
+     640
+    ]
+   }
+  },
+  "sprite": {
+   "0": {
+    "w": 320,
+    "h": 320,
+    "buf": [
+     320,
+     320
+    ]
+   },
+   "0.05": {
+    "w": 320,
+    "h": 320,
+    "buf": [
+     320,
+     320
+    ]
+   },
+   "0.35": {
+    "w": 320,
+    "h": 320,
+    "buf": [
+     320,
+     320
+    ]
+   },
+   "0.65": {
+    "w": 320,
+    "h": 320,
+    "buf": [
+     320,
+     320
+    ]
+   },
+   "0.95": {
+    "w": 320,
+    "h": 320,
+    "buf": [
+     320,
+     320
+    ]
+   },
+   "1.25": {
+    "w": 320,
+    "h": 320,
+    "buf": [
+     320,
+     320
+    ]
+   },
+   "1.55": {
+    "w": 320,
+    "h": 320,
+    "buf": [
+     320,
+     320
+    ]
+   },
+   "1.85": {
+    "w": 320,
+    "h": 320,
+    "buf": [
+     320,
+     320
+    ]
+   },
+   "2.15": {
+    "w": 320,
+    "h": 320,
+    "buf": [
+     320,
+     320
+    ]
+   }
+  }
+ },
+ "info_live": {
+  "dpr": 2,
+  "css": [
+   320,
+   320
+  ],
+  "buf": [
+   640,
+   640
+  ],
+  "spin": 0,
+  "sprite": {
+   "on": 0,
+   "ready": 0
+  },
+  "bloom": true,
+  "groupVisible": true,
+  "caustic": false
+ },
+ "info_sprite": {
+  "dpr": 1,
+  "css": [
+   320,
+   320
+  ],
+  "buf": [
+   320,
+   320
+  ],
+  "spin": 0,
+  "sprite": {
+   "on": 1,
+   "still": 0,
+   "ready": 1,
+   "yaw": 32,
+   "tilt": 5,
+   "res": 320,
+   "tex": 8,
+   "cap": 8,
+   "bound": 4,
+   "size": 2.2222,
+   "keep": [
+    "sapphire:2:10",
+    "sapphire:2:11",
+    "sapphire:3:10",
+    "sapphire:3:11"
+   ]
+  },
+  "bloom": true,
+  "groupVisible": false,
+  "caustic": false
+ },
+ "idle": {
+  "radPerFrame": 0.009,
+  "stepDeg": 0.5157,
+  "yaws": [
+   0.1945,
+   0.2035,
+   0.2125
+  ],
+  "delta": [
+   {
+    "pair": 1,
+    "mean": 0.526,
+    "max": 9,
+    "pctOver2": 7.43,
+    "px": 102400
+   },
+   {
+    "pair": 2,
+    "mean": 0.734,
+    "max": 12,
+    "pctOver2": 10.69,
+    "px": 102400
+   }
+  ],
+  "frames": [
+   {
+    "w": 320,
+    "h": 320,
+    "buf": [
+     320,
+     320
+    ]
+   },
+   {
+    "w": 320,
+    "h": 320,
+    "buf": [
+     320,
+     320
+    ]
+   },
+   {
+    "w": 320,
+    "h": 320,
+    "buf": [
+     320,
+     320
+    ]
+   }
+  ]
+ },
+ "cost": {
+  "quadMs": 0.144,
+  "frameMs": 0.33,
+  "draws": 1,
+  "tris": 2,
+  "buf": [
+   620,
+   810
+  ],
+  "sprite": {
+   "on": 1,
+   "still": 0,
+   "ready": 1,
+   "yaw": 32,
+   "tilt": 5,
+   "res": 320,
+   "tex": 8,
+   "cap": 8,
+   "bound": 4,
+   "size": 2.2222,
+   "keep": [
+    "sapphire:2:3",
+    "sapphire:2:4",
+    "sapphire:3:3",
+    "sapphire:3:4"
+   ]
+  }
+ },
+ "reduced": {
+  "mediaMatches": true,
+  "still": true,
+  "binds": 1,
+  "stat": {
+   "on": 1,
+   "still": 1,
+   "ready": 1,
+   "yaw": 32,
+   "tilt": 5,
+   "res": 320,
+   "tex": 2,
+   "cap": 8,
+   "bound": 1,
+   "size": 2.2222,
+   "keep": [
+    "sapphire:2:3",
+    "sapphire:2:4",
+    "sapphire:2:3",
+    "sapphire:2:4"
+   ]
+  },
+  "groupVisible": false,
+  "canvas": [
+   320,
+   320
+  ],
+  "textureUnits": 1
+ },
+ "motion": {
+  "still": false,
+  "binds": 4,
+  "w": [
+   0.6484948363086565,
+   0.35150516369134355,
+   0,
+   0
+  ],
+  "stat": {
+   "on": 1,
+   "still": 0,
+   "ready": 1,
+   "yaw": 32,
+   "tilt": 5,
+   "res": 320,
+   "tex": 8,
+   "cap": 8,
+   "bound": 4,
+   "size": 2.2222,
+   "keep": [
+    "sapphire:2:3",
+    "sapphire:2:4",
+    "sapphire:3:3",
+    "sapphire:3:4"
+   ]
+  }
+ },
+ "activation": {
+  "high": {
+   "tier": "high",
+   "on": false,
+   "still": false,
+   "ready": 0,
+   "groupVisible": true,
+   "stat": {
+    "on": 0,
+    "ready": 0
+   }
+  },
+  "entry": {
+   "tier": "entry",
+   "on": true,
+   "still": false,
+   "ready": 1,
+   "groupVisible": false,
+   "stat": {
+    "on": 1,
+    "still": 0,
+    "ready": 1,
+    "yaw": 32,
+    "tilt": 5,
+    "res": 320,
+    "tex": 8,
+    "cap": 8,
+    "bound": 4,
+    "size": 2.2222,
+    "keep": [
+     "sapphire:2:2",
+     "sapphire:2:2",
+     "sapphire:3:1",
+     "sapphire:3:1"
+    ]
+   }
+  }
+ },
+ "errors": []
+}

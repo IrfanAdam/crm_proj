@@ -1,19 +1,10 @@
 /* ADAM/SHARED — src/components/GemReward/gem-perf.js · adaptive gem pixel ratio (option A) */
-// — Why: the phone surfaces (card 680x640, ceremony 786x640) run 1.6-2x over a 60 fps budget and no exact lever closes that,
-// — so the phone steps its own canvas resolution down until 60 fps holds. Desktop holds target AT the ceiling — same ratio, same pixels, byte-identical frames, zero calls: that is the hard law here, not a nicety.
-// — Contract (classic script, before gem3d.js): GEM_PERF.tick(rig, dtSeconds) · config() · set(partial) · pr(rig) · cap().
-// — Settings: min 1 · max 0 = AUTO min(dpr,2) · target 15.5 ms · down/upStep .2 (kept EQUAL: a 60 Hz rAF floor of 16.7 ms puts
-// — an up band under it out of reach, and a bigger downStep walks a rig down for the life of the page) · window 30 · cooldownMs 1200.
-// — Law: decide on the LAST full window only, dropping the 3 largest so one 40-50 ms stall cannot drag the median. Down above
-// — target*1.15; up when the trimmed median is within 3% of est (smallest sample over 4 ms) AND est <= target*1.10. Clamp [min,ceiling].
-// — MEMORY: a down-step records failAt/failT/failEst; up must aim elsewhere, or show the step BOUGHT NOTHING (est*1.03 >= failEst,
-// — fresh under 20 s), or show LARGE HEADROOM (m <= target*.6: the machine changed, not the ratio) — else one hitch ratchets a rig
-// — down forever. Climb needs 2 agreeing windows; every step is cooldown-spaced.
-// — Priority: ?gemdpr=N (fixed, adaptation off) > localStorage gemDpr (N fixed, {json} settings) > GEM_PERF_CONFIG > defaults.
-// — ?gemphone=1|1.5|2 is a PHONE CEILING over BOTH the auto ceiling and a fixed ?gemdpr=N (a URL ratio is capped, never raised):
-// — ceiling() = min(its own ceiling, gemphone), so the controller still steps DOWN from it and still climbs back to it. Absent →
-// — PHONE = 0 → ceiling() is byte-for-byte the old expression and no extra call lands (invisible when off; AUTO still calls nothing).
-// — 2 is the default ceiling already (base is min(dpr,2)): on a default config it only thins bloom (gem-bloom.js) and never lowers a ratio. ?gemperf=1 is read by gem-perf-hud.js (loaded right after this file); absent it costs one property test per tick.
+// — Contract (classic script, after gem-perf-ext.js, before gem3d.js): tick(rig, dt) · config() · set(p) · pr(rig) · cap() · tier() · tierTable() · phone().
+// — TIER rows are frozen here: high {max 2, bloom 1, msaa 4, live}, mid {1.5, bloom 1, msaa 4, rad}, entry {1.5, bloom 1, msaa 4, live; the sprite is OPT-IN via ?gemsprite=1 only, never a tier default — the composite REJECT'd it}. Bloom is never thinned — the rim gate
+// — rejected 0.75 (32.95 % of rim px >2/255) and 0.5 (38.09 %) and bloom+comp is 0.1-0.3 ms of a 12.4 ms frame; bloomScale 1 is policy metadata.
+// — Law: a phone holds 60 fps by stepping its own canvas down; desktop holds target AT the ceiling (same ratio, same pixels, ZERO calls). Down above
+// — t*1.15, up within 3% of est, last full window only; down-step memory stops one hitch ratcheting a rig down. Priority: ?gemdpr > gemDpr > CONFIG > defaults.
+// — ?gemquality=full → high; ?gemphone=N caps the ceiling, never raises a fixed ratio.
 (function () {
 const D = { min: 1, max: 0, target: 15.5, downStep: 0.2, upStep: 0.2, window: 30, cooldownMs: 1200 };
 const LS = 'gemDpr', live = [], qs = String((window.location && window.location.search) || '');
@@ -22,6 +13,16 @@ let cfg = {}, fixed = 0, QF = 0;
 function number(v) { const n = parseFloat(v); return isFinite(n) && n > 0 ? n : 0; }
 const PHONE = number(param('gemphone'));   // ?gemphone=1|1.5|2 — opt-in phone ceiling (0 = off; 2 == the default ceiling, so ratio-wise a no-op)
 function merge(o) { for (const k in D) if (o && typeof o[k] === 'number' && isFinite(o[k])) cfg[k] = o[k]; return cfg; }
+// — TIER TABLE: the one map gem-perf.js, gem-bloom.js and the rad/sprite lanes read. Frozen so a consumer cannot rewrite the law.
+const TT = {
+high: { max: 2, bloomScale: 1, msaa: 4, taps: 3, bounce: 5, bake: 'live' },
+mid: { max: 1.5, bloomScale: 1, msaa: 4, taps: 3, bounce: 5, bake: 'rad' },
+entry: { max: 1.5, bloomScale: 1, msaa: 4, taps: 3, bounce: 5, bake: 'live' } };
+for (const k in TT) Object.freeze(TT[k]); Object.freeze(TT);
+// — tier: gem-perf-ext.js owns the probe, the family table and classify(); absent it the pointer is the only signal → coarse mid, fine high.
+const X = window.GEM_PERF_EXT, QUAL = param('gemquality');
+const ENV = X && X.env ? X.env(QUAL) : { gpu: '', coarse: !!(window.matchMedia && window.matchMedia('(pointer:coarse)').matches), vw: Number(window.innerWidth) || 0 };
+const TIER = X && X.classify ? X.classify(ENV, QUAL) : (ENV.coarse ? 'mid' : 'high'), TC = TT[TIER] || TT.high;
 function boot() {
 for (const k in D) cfg[k] = D[k]; if (window.GEM_PERF_CONFIG && typeof window.GEM_PERF_CONFIG === 'object') merge(window.GEM_PERF_CONFIG);
 let raw = ''; try { raw = window.localStorage.getItem(LS) || ''; if (raw.charAt(0) === '{') merge(JSON.parse(raw)); else fixed = number(raw); } catch (e) { }
@@ -29,11 +30,13 @@ QF = number(param('gemdpr'));
 if (QF) fixed = QF;                                  // a URL ratio is the owner's base, permanent — the phone ceiling still caps it
 }
 const base = function () { return cfg.max > 0 ? cfg.max : Math.min(window.devicePixelRatio || 1, 2); };
-const cap = function (v) { return PHONE > 0 && PHONE < v ? PHONE : v; }, ceiling = function () { return cap(base()); };   // phone policy lowers a CEILING, and a fixed ratio above it
+const tbase = function () { return PHONE > 0 || TIER === 'high' ? base() : Math.min(base(), TC.max); };   // high and an explicit gemphone keep TODAY's expression, provably
+const cap = function (v) { return PHONE > 0 && PHONE < v ? PHONE : v; }, ceiling = function () { return cap(tbase()); };   // phone policy lowers a CEILING, and a fixed ratio above it
+const policy = function () { return PHONE > 0 || TIER !== 'high'; };   // does a ceiling exist that the rig has not been moved to yet? high: never
+const fix = function (v) { return PHONE > 0 ? cap(v) : (TIER === 'high' ? v : Math.min(v, TC.max)); };   // ?gemdpr is capped by the tier/phone, never raised
 const clamp = function (v) { return Math.max(cfg.min, Math.min(ceiling(), v)); };
-const pr = function (rig) { return fixed > 0 ? cap(fixed) : (rig && rig.gp ? rig.gp.ratio : ceiling()); }, config = function () { const o = {}; for (const k in D) o[k] = cfg[k]; return o; };
-// — apply: ONE realloc — setPixelRatio re-enters setSize (a double reset) and gem-rig's size early-returns on an unchanged box.
-function apply(st, ratio, step) {
+const pr = function (rig) { return fixed > 0 ? fix(fixed) : (rig && rig.gp ? rig.gp.ratio : ceiling()); }, config = function () { const o = {}; for (const k in D) o[k] = cfg[k]; o.tier = TIER; return o; };
+function apply(st, ratio, step) {   // ONE realloc: setPixelRatio re-enters setSize (a double reset); gem-rig's size early-returns on an unchanged box
 const r = st.r;
 if (!r.renderer || r.dead || !r.w || !r.h) return 0;
 ratio = Math.round(ratio * 100) / 100;
@@ -44,9 +47,7 @@ st.ratio = ratio;
 if (step) { st.steps++; st.n = 0; st.i = 0; st.ok = 0; st.skip = st.f + 8; st.t0 = performance.now(); }
 return 1;
 }
-// — stats: sort a COPY of the full ring, drop the `cut` largest, median the rest, est = smallest sample over 4 ms. buf + srt
-// — are the two per-rig buffers, allocated once at the first window — nothing is allocated per frame or per decision.
-function stats(st, cut) {
+function stats(st, cut) {   // sort a COPY of the full ring, drop the `cut` largest, median the rest, est = smallest sample over 4 ms
 const b = st.buf, s = st.srt, n = b.length;
 s.set(b); s.sort();
 let est = 0;
@@ -69,8 +70,8 @@ if (!rig || !rig.renderer || rig.dead) return;
 let st = rig.gp;
 if (!st) {
 st = rig.gp = { r: rig, buf: 0, srt: 0, n: 0, i: 0, f: 0, skip: 12, t0: -1e9, at: 0, ratio: 0, steps: 0, m: 0, est: 0, ok: 0, failAt: 1e9, failT: -1e9, failEst: 0 };
-live.push(st); st.ratio = fixed > 0 ? cap(fixed) : ceiling();
-if (fixed > 0 || cfg.max > 0 || PHONE > 0) apply(st, st.ratio, 0);   // explicit config lands once; the AUTO path calls nothing at all
+live.push(st); st.ratio = fixed > 0 ? fix(fixed) : ceiling();
+if (fixed > 0 || cfg.max > 0 || policy()) apply(st, st.ratio, 0);   // explicit config or a lowering tier lands once; the AUTO/high path calls nothing at all
 }
 st.tIn = performance.now(); if (window.GEM_PERF_HUD) window.GEM_PERF_HUD.frame(rig, st, st.m);   // HUD start clock; the panel self-throttles
 st.f++; if (st.f <= st.skip || !rig.w || !rig.h) return;   // 12 frames at start, 8 after a step: the realloc is not a signal
@@ -88,12 +89,11 @@ decide(st);
 function set(p) {
 merge(p); fixed = QF;                                // a persisted object replaces a bare-number gemDpr; the URL still wins
 try { window.localStorage.setItem(LS, JSON.stringify(cfg)); } catch (e) { }
-for (let i = 0; i < live.length; i++) { const st = live[i], t = fixed > 0 ? cap(fixed) : clamp(st.ratio);
+for (let i = 0; i < live.length; i++) { const st = live[i], t = fixed > 0 ? fix(fixed) : clamp(st.ratio);
 st.buf = 0, st.srt = 0, st.n = 0, st.i = 0, st.ok = 0, st.failAt = 1e9, st.failT = -1e9, st.skip = st.f + 8; if (fixed > 0 || t !== st.ratio) apply(st, t, 0); }
 return config();
 }
-window.GEM_PERF = { tick: tick, config: config, set: set, pr: pr, cap: ceiling, phone: function () { return PHONE; } };
+window.GEM_PERF = { tick: tick, config: config, set: set, pr: pr, cap: ceiling, tier: function () { return TIER; }, tierTable: function () { return TT; }, phone: function () { return PHONE; } };
 boot();
-// — ?gemtimer=1 (E5 device probe) is gem-perf-timer-ext.js, loaded before this file; absent the param this is one string test, nothing else.
 if (param('gemtimer') === '1' && window.GEM_PERF_TIMER_EXT) window.GEM_PERF_TIMER_EXT.arm(window.GEM_PERF);
 })();

@@ -1,0 +1,240 @@
+{
+ "plan": "2026-11-28_210000-gem-mobile-fidelity.md#task-6",
+ "base_commit": "d19a60a",
+ "instrument": "harness.mjs (CDP, headless=new, --use-angle=metal --enable-gpu --ignore-gpu-blocklist) on 127.0.0.1:5187/gallery.html?gemtimer=1, card surface, sapphire, pose tilt -0.15, buffer 465x607 (310x405 CSS @ dpr 1.5)",
+ "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M1 Max, Unspecified Version)",
+ "tier_selection": {
+  "ref/high": "Apple renderer + fine pointer => high",
+  "mid": "Apple renderer + (pointer:coarse) via touch emulation => mid",
+  "entry": "WEBGL_debug_renderer_info spoofed to 'Mali-G52 MC2' + coarse => entry"
+ },
+ "metric": {
+  "halo": "on - intensity0 (same A/B resample, bloom zeroed): the bloom chain's own contribution",
+  "rim": "dilate(stone mask,2) & ~erode(stone mask,2)",
+  "gate": "share of rim px with max-channel |halo_tier - halo_desktop| > 2/255; limit 0.05 %",
+  "area": "px in mask+8 with luma halo > 2/255",
+  "peak": "max luma halo in mask+8"
+ },
+ "buffers": {
+  "drawing": [
+   465,
+   607
+  ],
+  "drawing_px": 282255,
+  "mask_px": 71820,
+  "rim_px": 7068,
+  "near_px": 84202,
+  "note": "310*1.5=465 x 405*1.5=607.5 -> 607 (three floors); tiers.json's 465x608 is the ceiling form, 465 px2 more"
+ },
+ "targets": {
+  "desktop_at_tier_buffer": {
+   "tier": "high",
+   "a": [
+    465,
+    607
+   ],
+   "a_px": 282255,
+   "a_frac_of_buffer": 1.0,
+   "a_samples": 4,
+   "a_depth": true,
+   "b": [
+    232,
+    303
+   ],
+   "b_px": 70296,
+   "b_frac_of_buffer": 0.2491,
+   "res": 0.5,
+   "gain": 1
+  },
+  "mid": {
+   "tier": "mid",
+   "a": [
+    348,
+    455
+   ],
+   "a_px": 158340,
+   "a_frac_of_buffer": 0.561,
+   "a_samples": 2,
+   "a_depth": true,
+   "b": [
+    116,
+    151
+   ],
+   "b_px": 17516,
+   "b_frac_of_buffer": 0.0621,
+   "res": 0.25,
+   "gain": 0.95
+  },
+  "entry": {
+   "tier": "entry",
+   "a": [
+    348,
+    455
+   ],
+   "a_px": 158340,
+   "a_frac_of_buffer": 0.561,
+   "a_samples": 2,
+   "a_depth": true,
+   "b": [
+    116,
+    151
+   ],
+   "b_px": 17516,
+   "b_frac_of_buffer": 0.0621,
+   "res": 0.25,
+   "gain": 0.95,
+   "note": "tierTable says bloomScale 0.5; floored to 0.75 because 0.5x failed the rim gate (see rejected_0p5x)"
+  },
+  "rejected_0p5x": {
+   "tier": "entry",
+   "a": [
+    232,
+    303
+   ],
+   "a_px": 70296,
+   "a_frac_of_buffer": 0.2491,
+   "a_samples": 2,
+   "b": [
+    116,
+    151
+   ],
+   "b_px": 17516,
+   "res": 0.25,
+   "gain": 1.0
+  },
+  "high_own_buffer": {
+   "buffer": [
+    620,
+    810
+   ],
+   "buffer_px": 502200,
+   "a": [
+    620,
+    810
+   ],
+   "a_px": 502200,
+   "a_samples": 4,
+   "a_depth": true,
+   "b": [
+    310,
+    405
+   ],
+   "b_px": 125550,
+   "res": 0.5,
+   "gain": 1
+  }
+ },
+ "chain_pixels": {
+  "desktop_at_tier_buffer": 352551,
+  "tier": 175856,
+  "tier_vs_desktop": 0.4988
+ },
+ "halo": {
+  "desktop": {
+   "peak": 40.29,
+   "area": 9092,
+   "p99": 23.6
+  },
+  "tier_gain_0.95": {
+   "peak": 41.418,
+   "peak_ratio": 1.028,
+   "area": 8449,
+   "area_ratio": 0.9293,
+   "p99": 23.987
+  },
+  "tier_gain_1.60": {
+   "peak": 67.128,
+   "peak_ratio": 1.6661,
+   "area": 9444,
+   "area_ratio": 1.0387
+  },
+  "gain_fit": {
+   "sweep": [
+    0.8,
+    0.85,
+    0.9,
+    0.95,
+    1,
+    1.05,
+    1.1,
+    1.15,
+    1.2,
+    1.6
+   ],
+   "criterion": "min log(peak_ratio)^2 + log(area_ratio)^2",
+   "best": 0.95,
+   "best_err": 0.00614,
+   "err_at_1.6": 0.26204,
+   "note": "no gain matches both: the 0.25x B halo is sharper (area 0.93x, peak 1.03x at gain 0.95). Gain 1.6 (the ?gemphone value) overshoots peak to 1.67x."
+  }
+ },
+ "rim_gate": {
+  "limit_pct": 0.05,
+  "desktop_at_tier_buffer_vs_itself": {
+   "pct": 0.0,
+   "note": "identical config run (pre-edit dir): 0.0000 %"
+  },
+  "mid_a075_gain0.95": {
+   "pct": 32.9513,
+   "max_delta": 41,
+   "pass": false
+  },
+  "mid_a075_gain1.60": {
+   "pct": 35.0453,
+   "max_delta": 66,
+   "pass": false
+  },
+  "entry_a050_gain1.0": {
+   "pct": 38.0872,
+   "max_delta": 42,
+   "pass": false
+  },
+  "control_msaa2_only_a1": {
+   "halo_pct_gt2": 10.8517,
+   "halo_pct_gt8": 1.5705,
+   "halo_max": 19,
+   "on_pct_gt2": 17.275,
+   "on_pct_gt8": 8.8851,
+   "on_max": 104,
+   "pass": false
+  },
+  "appearance_rim_vs_desktop_frame": {
+   "mid_a075_gain0.95": {
+    "gt2_pct": 63.3277,
+    "gt8_pct": 45.8687,
+    "max": 197
+   },
+   "note": "whole tier frame vs desktop frame in the rim band: this is the A-resample cost, not the halo"
+  }
+ },
+ "high_identity": {
+  "buffer": [
+   620,
+   810
+  ],
+  "png_md5_HEAD": "20e6d76a8c49d1fac4c0e9082e8c8797",
+  "png_md5_task6": "20e6d76a8c49d1fac4c0e9082e8c8797",
+  "identical": true,
+  "off_md5_HEAD": "029680e81efb4bbae88a8dbebfb1ea0d",
+  "off_md5_task6": "029680e81efb4bbae88a8dbebfb1ea0d"
+ },
+ "capture_noise": {
+  "inter_launch_ref_band": "21507 px >2/255 in y 477-563 (the animated caustic floor), 0 px overlap with rim or mask+8, halo there 0.0 -> does not enter the gate",
+  "intra_launch": "on/off repeat md5-identical in all 4 scenarios (stable.on / stable.off true)"
+ },
+ "identical_control": {
+  "dir": "pre (HEAD, all tiers on the high chain)",
+  "mid_gate_pct": 0.0,
+  "entry_gate_pct": 0.0
+ },
+ "files": {
+  "gem-bloom.js": "99 lines (budget 99)",
+  "gem-bloom-ext.js": "20 lines, unchanged"
+ },
+ "exit_codes": {
+  "node --check gem-bloom.js": 0,
+  "harness.mjs ref,mid,entry,high": 0,
+  "analyse.py": 0,
+  "pass_budget.py": 0
+ }
+}

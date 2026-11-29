@@ -1,0 +1,2641 @@
+{
+ "schema": "gem-mobile-fidelity/sheet/v1",
+ "plan": ".hermes/plans/2026-11-28_210000-gem-mobile-fidelity.md \u00b7 Task 15 (phase 4)",
+ "head": "d19a60a14a204fcc83091173c5e5912e8fac75ed",
+ "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M1 Max, Unspecified Version)",
+ "render_flags": "headless=new --use-angle=metal --enable-gpu --ignore-gpu-blocklist",
+ "population": {
+  "stones": [
+   "sapphire",
+   "citrine",
+   "amethyst"
+  ],
+  "poses": [
+   {
+    "tilt": -0.3,
+    "spin": 0.0
+   },
+   {
+    "tilt": -0.15,
+    "spin": 0.0
+   },
+   {
+    "tilt": 0.0,
+    "spin": 0.0
+   },
+   {
+    "tilt": 0.15,
+    "spin": 0.0
+   },
+   {
+    "tilt": 0.3,
+    "spin": 0.0
+   },
+   {
+    "tilt": 0.28,
+    "spin": 0.35
+   },
+   {
+    "tilt": -0.35,
+    "spin": 0.9
+   }
+  ],
+  "sets": 21,
+  "tiles_per_set": 3,
+  "panel_px": 800,
+  "scale": 2
+ },
+ "atlas": {
+  "path": "public/gem-turn.bin",
+  "tile": 320,
+  "codec": "webp-lossless",
+  "yaw_views": 4,
+  "yaw_step_deg": 11.25,
+  "tilt_rows": [
+   -0.14,
+   -0.07,
+   0.0,
+   0.07,
+   0.14
+  ]
+ },
+ "composite_runs": {
+  "800": {
+   "json": "composite-800.json",
+   "mode": "identity",
+   "verdict": "FAIL (identity)",
+   "exit": 1,
+   "weighted": 0.7412,
+   "deciding_term": "structure",
+   "terms": {
+    "photo": {
+     "value": 1.0,
+     "verdict": "PASS",
+     "why": "6/6 cells and 24/24 axes reproduce the live delta; absolute standing (not scored, F16.1): candidate 0/6 cells, live 0/6"
+    },
+    "structure": {
+     "value": 0.2667,
+     "verdict": "FAIL",
+     "why": "4/15 detectors within +-10 %"
+    },
+    "colour": {
+     "value": 1.0,
+     "verdict": "PASS",
+     "why": "9/9 checks"
+    },
+    "vision": {
+     "value": null,
+     "verdict": "NOT CAPTURED",
+     "why": "no photo crops and no candidate build this round: the perceptual tiles are 640 px whole-stone renders with no photograph, and captures/ holds live baselines only"
+    }
+   },
+   "not_captured": [
+    "vision: no photo crops and no candidate build this round: the perceptual tiles are 640 px whole-stone renders with no photograph, and captures/ holds live baselines only"
+   ]
+  },
+  "640": {
+   "json": "composite-640.json",
+   "mode": "identity",
+   "verdict": "FAIL (identity)",
+   "exit": 1,
+   "weighted": 0.9294,
+   "deciding_term": "structure",
+   "terms": {
+    "photo": {
+     "value": 1.0,
+     "verdict": "PASS",
+     "why": "6/6 cells and 24/24 axes reproduce the live delta; absolute standing (not scored, F16.1): candidate 0/6 cells, live 0/6"
+    },
+    "structure": {
+     "value": 0.8,
+     "verdict": "FAIL",
+     "why": "12/15 detectors within +-10 %"
+    },
+    "colour": {
+     "value": 1.0,
+     "verdict": "PASS",
+     "why": "9/9 checks"
+    },
+    "vision": {
+     "value": null,
+     "verdict": "NOT CAPTURED",
+     "why": "no photo crops and no candidate build this round: the perceptual tiles are 640 px whole-stone renders with no photograph, and captures/ holds live baselines only"
+    }
+   },
+   "not_captured": [
+    "vision: no photo crops and no candidate build this round: the perceptual tiles are 640 px whole-stone renders with no photograph, and captures/ holds live baselines only"
+   ]
+  },
+  "640swift": {
+   "json": "composite-640swift.json",
+   "mode": "identity",
+   "verdict": "ACCEPT (identity)",
+   "exit": 0,
+   "weighted": 1.0,
+   "deciding_term": null,
+   "terms": {
+    "photo": {
+     "value": 1.0,
+     "verdict": "PASS",
+     "why": "6/6 cells and 24/24 axes reproduce the live delta; absolute standing (not scored, F16.1): candidate 0/6 cells, live 0/6"
+    },
+    "structure": {
+     "value": 1.0,
+     "verdict": "PASS",
+     "why": "15/15 detectors within +-10 %"
+    },
+    "colour": {
+     "value": 1.0,
+     "verdict": "PASS",
+     "why": "9/9 checks"
+    },
+    "vision": {
+     "value": null,
+     "verdict": "NOT CAPTURED",
+     "why": "no photo crops and no candidate build this round: the perceptual tiles are 640 px whole-stone renders with no photograph, and captures/ holds live baselines only"
+    }
+   },
+   "not_captured": [
+    "vision: no photo crops and no candidate build this round: the perceptual tiles are 640 px whole-stone renders with no photograph, and captures/ holds live baselines only"
+   ]
+  }
+ },
+ "structure_resolution_note": "the composite's identity structure term is population-resolution specific: the archived reference (captures/base-a) is 640x640 SwiftShader, the sheet's panels are 800x800 Metal. At 640+SwiftShader the same build reproduces 15/15 detectors (composite-640swift.json, ACCEPT identity, exit 0 \u2014 the harness proof); at 640+Metal 12/15; at 800+Metal 4/15. plate/hp sigma/seg z/blotch/rim alias all move with the drawing buffer, so the 800 FAIL is a capture-size + renderer effect, not a live-build regression. The per-cell numbers on the sheet are still the composite's own reads on the 800 cells.",
+ "sets": [
+  {
+   "index": 1,
+   "stone": "sapphire",
+   "tilt": -0.3,
+   "spin": 0.0,
+   "tier": {
+    "photo": "photograph (photo-gate anchor)",
+    "live": "live HEAD build (traced, 2x)",
+    "candidate": "entry sprite, 320 px tile, linear-in-angle"
+   },
+   "captures": {
+    "photo": "/Users/irfan/Documents/Portfolio Redo/crm_proj/.hermes/tmp/round6/refs/sapphire.jpg",
+    "live_png": "/Users/irfan/Documents/Portfolio Redo/crm_proj/.hermes/evals/2026-11-28-gem-mobile-fidelity/sheet/captures/live800/card-sapphire-xn030.png",
+    "live_mask": "/Users/irfan/Documents/Portfolio Redo/crm_proj/.hermes/evals/2026-11-28-gem-mobile-fidelity/sheet/captures/live800/card-sapphire-xn030-mask.png",
+    "candidate_png": "/Users/irfan/Documents/Portfolio Redo/crm_proj/.hermes/evals/2026-11-28-gem-mobile-fidelity/sheet/tiles/candidate/card-sapphire-xn030-sprite.png"
+   },
+   "photo": {
+    "info": {
+     "source": ".hermes/tmp/round6/refs/sapphire.jpg",
+     "native": [
+      202,
+      295
+     ],
+     "crop_px": [
+      172,
+      253
+     ],
+     "crop_box": [
+      18,
+      12,
+      190,
+      265
+     ],
+     "scale_to_800": 2.9565,
+     "mask_px": 24567,
+     "sha1": "4109e6e15aff"
+    },
+    "row": {
+     "file": ".hermes/tmp/round6/refs/sapphire.jpg",
+     "n": 24567,
+     "L50": 87.06,
+     "L95": 179.86,
+     "sat": 187.5,
+     "hue": 226.31,
+     "achro": 1.86,
+     "glint": 1.36
+    }
+   },
+   "live": {
+    "row": {
+     "file": "card-sapphire-xn030",
+     "n": 237898,
+     "L50": 111.39,
+     "L95": 185.71,
+     "sat": 187.25,
+     "hue": 219.17,
+     "achro": 2.59,
+     "glint": 2.7
+    },
+    "buffer": [
+     800,
+     800
+    ],
+    "md5": "9eb3a8935ab4e9180d1c516a3abd26cc"
+   },
+   "candidate": {
+    "row": {
+     "file": "card-sapphire-xn030-sprite",
+     "n": 220658,
+     "L50": 106.52,
+     "L95": 199.49,
+     "sat": 187.12,
+     "hue": 219.59,
+     "achro": 3.9,
+     "glint": 3.22
+    },
+    "native_px": 320,
+    "panel_px": 800,
+    "upscale": 2.5,
+    "sprite": {
+     "tilt_row": 0,
+     "tilt_row_rad": -0.14,
+     "views": [
+      0,
+      1
+     ],
+     "weight": 0.0
+    }
+   },
+   "meters": {
+    "structure": {
+     "plate_pct": 3.66,
+     "hp_sigma": 12.616,
+     "seg_z": 6.38,
+     "blotch_pct": 0.21,
+     "rim_alias_px": 0.2105,
+     "support": {
+      "interior_px": 235562,
+      "rim_px": 16509,
+      "segments": 44,
+      "segments_supported": 43,
+      "null_mean": 17.75,
+      "null_sd": 3.96
+     }
+    },
+    "colour": {
+     "pearson_sat_L": -0.651,
+     "achro_pct": 2.69,
+     "mean_sat": 177.3,
+     "interior_px": 233675,
+     "pass": {
+      "pearson_sat_L": true,
+      "achro_pct": true,
+      "mean_sat": true
+     }
+    },
+    "fire": {
+     "local_p90_deg": 4.66,
+     "local_p95_deg": 8.13,
+     "fire_px_frac_pct": 1.41,
+     "pool_px": 229417
+    },
+    "vision": "NOT CAPTURED"
+   },
+   "composite_cli_cell": false
+  },
+  {
+   "index": 2,
+   "stone": "sapphire",
+   "tilt": -0.15,
+   "spin": 0.0,
+   "tier": {
+    "photo": "photograph (photo-gate anchor)",
+    "live": "live HEAD build (traced, 2x)",
+    "candidate": "entry sprite, 320 px tile, linear-in-angle"
+   },
+   "captures": {
+    "photo": "/Users/irfan/Documents/Portfolio Redo/crm_proj/.hermes/tmp/round6/refs/sapphire.jpg",
+    "live_png": "/Users/irfan/Documents/Portfolio Redo/crm_proj/.hermes/evals/2026-11-28-gem-mobile-fidelity/sheet/captures/live800/card-sapphire-xn015.png",
+    "live_mask": "/Users/irfan/Documents/Portfolio Redo/crm_proj/.hermes/evals/2026-11-28-gem-mobile-fidelity/sheet/captures/live800/card-sapphire-xn015-mask.png",
+    "candidate_png": "/Users/irfan/Documents/Portfolio Redo/crm_proj/.hermes/evals/2026-11-28-gem-mobile-fidelity/sheet/tiles/candidate/card-sapphire-xn015-sprite.png"
+   },
+   "photo": {
+    "info": {
+     "source": ".hermes/tmp/round6/refs/sapphire.jpg",
+     "native": [
+      202,
+      295
+     ],
+     "crop_px": [
+      172,
+      253
+     ],
+     "crop_box": [
+      18,
+      12,
+      190,
+      265
+     ],
+     "scale_to_800": 2.9565,
+     "mask_px": 24567,
+     "sha1": "4109e6e15aff"
+    },
+    "row": {
+     "file": ".hermes/tmp/round6/refs/sapphire.jpg",
+     "n": 24567,
+     "L50": 87.06,
+     "L95": 179.86,
+     "sat": 187.5,
+     "hue": 226.31,
+     "achro": 1.86,
+     "glint": 1.36
+    }
+   },
+   "live": {
+    "row": {
+     "file": "card-sapphire-xn015",
+     "n": 220418,
+     "L50": 107.67,
+     "L95": 206.97,
+     "sat": 187.2,
+     "hue": 219.86,
+     "achro": 4.15,
+     "glint": 4.18
+    },
+    "buffer": [
+     800,
+     800
+    ],
+    "md5": "c1ad1e3c3bd24791e3c7832a98897a01"
+   },
+   "candidate": {
+    "row": {
+     "file": "card-sapphire-xn015-sprite",
+     "n": 220658,
+     "L50": 106.52,
+     "L95": 199.49,
+     "sat": 187.12,
+     "hue": 219.59,
+     "achro": 3.9,
+     "glint": 3.22
+    },
+    "native_px": 320,
+    "panel_px": 800,
+    "upscale": 2.5,
+    "sprite": {
+     "tilt_row": 0,
+     "tilt_row_rad": -0.14,
+     "views": [
+      0,
+      1
+     ],
+     "weight": 0.0
+    }
+   },
+   "meters": {
+    "structure": {
+     "plate_pct": 6.21,
+     "hp_sigma": 14.602,
+     "seg_z": 0.33,
+     "blotch_pct": 0.31,
+     "rim_alias_px": 0.1738,
+     "support": {
+      "interior_px": 218444,
+      "rim_px": 16136,
+      "segments": 31,
+      "segments_supported": 29,
+      "null_mean": 27.6,
+      "null_sd": 4.27
+     }
+    },
+    "colour": {
+     "pearson_sat_L": -0.688,
+     "achro_pct": 4.41,
+     "mean_sat": 173.9,
+     "interior_px": 216597,
+     "pass": {
+      "pearson_sat_L": true,
+      "achro_pct": true,
+      "mean_sat": true
+     }
+    },
+    "fire": {
+     "local_p90_deg": 5.66,
+     "local_p95_deg": 9.12,
+     "fire_px_frac_pct": 1.8,
+     "pool_px": 209103
+    },
+    "vision": "NOT CAPTURED"
+   },
+   "composite_cli_cell": false
+  },
+  {
+   "index": 3,
+   "stone": "sapphire",
+   "tilt": 0.0,
+   "spin": 0.0,
+   "tier": {
+    "photo": "photograph (photo-gate anchor)",
+    "live": "live HEAD build (traced, 2x)",
+    "candidate": "entry sprite, 320 px tile, linear-in-angle"
+   },
+   "captures": {
+    "photo": "/Users/irfan/Documents/Portfolio Redo/crm_proj/.hermes/tmp/round6/refs/sapphire.jpg",
+    "live_png": "/Users/irfan/Documents/Portfolio Redo/crm_proj/.hermes/evals/2026-11-28-gem-mobile-fidelity/sheet/captures/live800/card-sapphire-x000.png",
+    "live_mask": "/Users/irfan/Documents/Portfolio Redo/crm_proj/.hermes/evals/2026-11-28-gem-mobile-fidelity/sheet/captures/live800/card-sapphire-x000-mask.png",
+    "candidate_png": "/Users/irfan/Documents/Portfolio Redo/crm_proj/.hermes/evals/2026-11-28-gem-mobile-fidelity/sheet/tiles/candidate/card-sapphire-x000-sprite.png"
+   },
+   "photo": {
+    "info": {
+     "source": ".hermes/tmp/round6/refs/sapphire.jpg",
+     "native": [
+      202,
+      295
+     ],
+     "crop_px": [
+      172,
+      253
+     ],
+     "crop_box": [
+      18,
+      12,
+      190,
+      265
+     ],
+     "scale_to_800": 2.9565,
+     "mask_px": 24567,
+     "sha1": "4109e6e15aff"
+    },
+    "row": {
+     "file": ".hermes/tmp/round6/refs/sapphire.jpg",
+     "n": 24567,
+     "L50": 87.06,
+     "L95": 179.86,
+     "sat": 187.5,
+     "hue": 226.31,
+     "achro": 1.86,
+     "glint": 1.36
+    }
+   },
+   "live": {
+    "row": {
+     "file": "card-sapphire-x000",
+     "n": 206989,
+     "L50": 90.86,
+     "L95": 254.79,
+     "sat": 187.0,
+     "hue": 223.48,
+     "achro": 5.92,
+     "glint": 6.05
+    },
+    "buffer": [
+     800,
+     800
+    ],
+    "md5": "87ebd899660224545ff18bb9597b41ca"
+   },
+   "candidate": {
+    "row": {
+     "file": "card-sapphire-x000-sprite",
+     "n": 208133,
+     "L50": 91.17,
+     "L95": 242.05,
+     "sat": 186.88,
+     "hue": 222.96,
+     "achro": 6.11,
+     "glint": 5.36
+    },
+    "native_px": 320,
+    "panel_px": 800,
+    "upscale": 2.5,
+    "sprite": {
+     "tilt_row": 2,
+     "tilt_row_rad": 0.0,
+     "views": [
+      0,
+      1
+     ],
+     "weight": 0.0
+    }
+   },
+   "meters": {
+    "structure": {
+     "plate_pct": 9.69,
+     "hp_sigma": 15.665,
+     "seg_z": 1.54,
+     "blotch_pct": 0.41,
+     "rim_alias_px": 0.1595,
+     "support": {
+      "interior_px": 204201,
+      "rim_px": 15793,
+      "segments": 60,
+      "segments_supported": 59,
+      "null_mean": 49.85,
+      "null_sd": 5.94
+     }
+    },
+    "colour": {
+     "pearson_sat_L": -0.73,
+     "achro_pct": 5.94,
+     "mean_sat": 169.8,
+     "interior_px": 202430,
+     "pass": {
+      "pearson_sat_L": true,
+      "achro_pct": false,
+      "mean_sat": true
+     }
+    },
+    "fire": {
+     "local_p90_deg": 6.27,
+     "local_p95_deg": 9.72,
+     "fire_px_frac_pct": 2.06,
+     "pool_px": 192381
+    },
+    "vision": "NOT CAPTURED"
+   },
+   "composite_cli_cell": true
+  },
+  {
+   "index": 4,
+   "stone": "sapphire",
+   "tilt": 0.15,
+   "spin": 0.0,
+   "tier": {
+    "photo": "photograph (photo-gate anchor)",
+    "live": "live HEAD build (traced, 2x)",
+    "candidate": "entry sprite, 320 px tile, linear-in-angle"
+   },
+   "captures": {
+    "photo": "/Users/irfan/Documents/Portfolio Redo/crm_proj/.hermes/tmp/round6/refs/sapphire.jpg",
+    "live_png": "/Users/irfan/Documents/Portfolio Redo/crm_proj/.hermes/evals/2026-11-28-gem-mobile-fidelity/sheet/captures/live800/card-sapphire-x015.png",
+    "live_mask": "/Users/irfan/Documents/Portfolio Redo/crm_proj/.hermes/evals/2026-11-28-gem-mobile-fidelity/sheet/captures/live800/card-sapphire-x015-mask.png",
+    "candidate_png": "/Users/irfan/Documents/Portfolio Redo/crm_proj/.hermes/evals/2026-11-28-gem-mobile-fidelity/sheet/tiles/candidate/card-sapphire-x015-sprite.png"
+   },
+   "photo": {
+    "info": {
+     "source": ".hermes/tmp/round6/refs/sapphire.jpg",
+     "native": [
+      202,
+      295
+     ],
+     "crop_px": [
+      172,
+      253
+     ],
+     "crop_box": [
+      18,
+      12,
+      190,
+      265
+     ],
+     "scale_to_800": 2.9565,
+     "mask_px": 24567,
+     "sha1": "4109e6e15aff"
+    },
+    "row": {
+     "file": ".hermes/tmp/round6/refs/sapphire.jpg",
+     "n": 24567,
+     "L50": 87.06,
+     "L95": 179.86,
+     "sat": 187.5,
+     "hue": 226.31,
+     "achro": 1.86,
+     "glint": 1.36
+    }
+   },
+   "live": {
+    "row": {
+     "file": "card-sapphire-x015",
+     "n": 201493,
+     "L50": 81.92,
+     "L95": 249.9,
+     "sat": 186.87,
+     "hue": 224.69,
+     "achro": 7.61,
+     "glint": 8.2
+    },
+    "buffer": [
+     800,
+     800
+    ],
+    "md5": "c6a87e9f4567d3c6fa663d171c291274"
+   },
+   "candidate": {
+    "row": {
+     "file": "card-sapphire-x015-sprite",
+     "n": 202065,
+     "L50": 84.09,
+     "L95": 250.03,
+     "sat": 186.47,
+     "hue": 224.05,
+     "achro": 8.39,
+     "glint": 7.92
+    },
+    "native_px": 320,
+    "panel_px": 800,
+    "upscale": 2.5,
+    "sprite": {
+     "tilt_row": 4,
+     "tilt_row_rad": 0.14,
+     "views": [
+      0,
+      1
+     ],
+     "weight": 0.0
+    }
+   },
+   "meters": {
+    "structure": {
+     "plate_pct": 7.27,
+     "hp_sigma": 17.581,
+     "seg_z": 3.48,
+     "blotch_pct": 0.33,
+     "rim_alias_px": 0.1671,
+     "support": {
+      "interior_px": 198524,
+      "rim_px": 15704,
+      "segments": 68,
+      "segments_supported": 66,
+      "null_mean": 46.5,
+      "null_sd": 5.6
+     }
+    },
+    "colour": {
+     "pearson_sat_L": -0.793,
+     "achro_pct": 7.66,
+     "mean_sat": 164.4,
+     "interior_px": 196900,
+     "pass": {
+      "pearson_sat_L": true,
+      "achro_pct": false,
+      "mean_sat": true
+     }
+    },
+    "fire": {
+     "local_p90_deg": 7.27,
+     "local_p95_deg": 10.94,
+     "fire_px_frac_pct": 2.64,
+     "pool_px": 184385
+    },
+    "vision": "NOT CAPTURED"
+   },
+   "composite_cli_cell": false
+  },
+  {
+   "index": 5,
+   "stone": "sapphire",
+   "tilt": 0.3,
+   "spin": 0.0,
+   "tier": {
+    "photo": "photograph (photo-gate anchor)",
+    "live": "live HEAD build (traced, 2x)",
+    "candidate": "entry sprite, 320 px tile, linear-in-angle"
+   },
+   "captures": {
+    "photo": "/Users/irfan/Documents/Portfolio Redo/crm_proj/.hermes/tmp/round6/refs/sapphire.jpg",
+    "live_png": "/Users/irfan/Documents/Portfolio Redo/crm_proj/.hermes/evals/2026-11-28-gem-mobile-fidelity/sheet/captures/live800/card-sapphire-x030.png",
+    "live_mask": "/Users/irfan/Documents/Portfolio Redo/crm_proj/.hermes/evals/2026-11-28-gem-mobile-fidelity/sheet/captures/live800/card-sapphire-x030-mask.png",
+    "candidate_png": "/Users/irfan/Documents/Portfolio Redo/crm_proj/.hermes/evals/2026-11-28-gem-mobile-fidelity/sheet/tiles/candidate/card-sapphire-x030-sprite.png"
+   },
+   "photo": {
+    "info": {
+     "source": ".hermes/tmp/round6/refs/sapphire.jpg",
+     "native": [
+      202,
+      295
+     ],
+     "crop_px": [
+      172,
+      253
+     ],
+     "crop_box": [
+      18,
+      12,
+      190,
+      265
+     ],
+     "scale_to_800": 2.9565,
+     "mask_px": 24567,
+     "sha1": "4109e6e15aff"
+    },
+    "row": {
+     "file": ".hermes/tmp/round6/refs/sapphire.jpg",
+     "n": 24567,
+     "L50": 87.06,
+     "L95": 179.86,
+     "sat": 187.5,
+     "hue": 226.31,
+     "achro": 1.86,
+     "glint": 1.36
+    }
+   },
+   "live": {
+    "row": {
+     "file": "card-sapphire-x030",
+     "n": 209101,
+     "L50": 117.04,
+     "L95": 255.0,
+     "sat": 185.45,
+     "hue": 221.66,
+     "achro": 10.54,
+     "glint": 11.72
+    },
+    "buffer": [
+     800,
+     800
+    ],
+    "md5": "48f742241724296ca3699d9684da98c0"
+   },
+   "candidate": {
+    "row": {
+     "file": "card-sapphire-x030-sprite",
+     "n": 202065,
+     "L50": 84.09,
+     "L95": 250.03,
+     "sat": 186.47,
+     "hue": 224.05,
+     "achro": 8.39,
+     "glint": 7.92
+    },
+    "native_px": 320,
+    "panel_px": 800,
+    "upscale": 2.5,
+    "sprite": {
+     "tilt_row": 4,
+     "tilt_row_rad": 0.14,
+     "views": [
+      0,
+      1
+     ],
+     "weight": 0.0
+    }
+   },
+   "meters": {
+    "structure": {
+     "plate_pct": 7.49,
+     "hp_sigma": 17.217,
+     "seg_z": 0.54,
+     "blotch_pct": 0.3,
+     "rim_alias_px": 0.1966,
+     "support": {
+      "interior_px": 208253,
+      "rim_px": 15783,
+      "segments": 60,
+      "segments_supported": 59,
+      "null_mean": 55.3,
+      "null_sd": 6.87
+     }
+    },
+    "colour": {
+     "pearson_sat_L": -0.811,
+     "achro_pct": 11.44,
+     "mean_sat": 152.9,
+     "interior_px": 206663,
+     "pass": {
+      "pearson_sat_L": true,
+      "achro_pct": false,
+      "mean_sat": true
+     }
+    },
+    "fire": {
+     "local_p90_deg": 6.94,
+     "local_p95_deg": 10.79,
+     "fire_px_frac_pct": 2.78,
+     "pool_px": 185714
+    },
+    "vision": "NOT CAPTURED"
+   },
+   "composite_cli_cell": false
+  },
+  {
+   "index": 6,
+   "stone": "sapphire",
+   "tilt": 0.28,
+   "spin": 0.35,
+   "tier": {
+    "photo": "photograph (photo-gate anchor)",
+    "live": "live HEAD build (traced, 2x)",
+    "candidate": "entry sprite, 320 px tile, linear-in-angle"
+   },
+   "captures": {
+    "photo": "/Users/irfan/Documents/Portfolio Redo/crm_proj/.hermes/tmp/round6/refs/sapphire.jpg",
+    "live_png": "/Users/irfan/Documents/Portfolio Redo/crm_proj/.hermes/evals/2026-11-28-gem-mobile-fidelity/sheet/captures/live800/card-sapphire-x028-y035.png",
+    "live_mask": "/Users/irfan/Documents/Portfolio Redo/crm_proj/.hermes/evals/2026-11-28-gem-mobile-fidelity/sheet/captures/live800/card-sapphire-x028-y035-mask.png",
+    "candidate_png": "/Users/irfan/Documents/Portfolio Redo/crm_proj/.hermes/evals/2026-11-28-gem-mobile-fidelity/sheet/tiles/candidate/card-sapphire-x028-y035-sprite.png"
+   },
+   "photo": {
+    "info": {
+     "source": ".hermes/tmp/round6/refs/sapphire.jpg",
+     "native": [
+      202,
+      295
+     ],
+     "crop_px": [
+      172,
+      253
+     ],
+     "crop_box": [
+      18,
+      12,
+      190,
+      265
+     ],
+     "scale_to_800": 2.9565,
+     "mask_px": 24567,
+     "sha1": "4109e6e15aff"
+    },
+    "row": {
+     "file": ".hermes/tmp/round6/refs/sapphire.jpg",
+     "n": 24567,
+     "L50": 87.06,
+     "L95": 179.86,
+     "sat": 187.5,
+     "hue": 226.31,
+     "achro": 1.86,
+     "glint": 1.36
+    }
+   },
+   "live": {
+    "row": {
+     "file": "card-sapphire-x028-y035",
+     "n": 209131,
+     "L50": 133.0,
+     "L95": 255.0,
+     "sat": 182.0,
+     "hue": 219.92,
+     "achro": 13.17,
+     "glint": 14.35
+    },
+    "buffer": [
+     800,
+     800
+    ],
+    "md5": "9d723db22c2b4cea8db7674990abfe76"
+   },
+   "candidate": {
+    "row": {
+     "file": "card-sapphire-x028-y035-sprite",
+     "n": 201294,
+     "L50": 82.57,
+     "L95": 215.26,
+     "sat": 185.88,
+     "hue": 222.07,
+     "achro": 5.57,
+     "glint": 2.49
+    },
+    "native_px": 320,
+    "panel_px": 800,
+    "upscale": 2.5,
+    "sprite": {
+     "tilt_row": 4,
+     "tilt_row_rad": 0.14,
+     "views": [
+      1,
+      2
+     ],
+     "weight": 0.7825
+    }
+   },
+   "meters": {
+    "structure": {
+     "plate_pct": 7.48,
+     "hp_sigma": 17.629,
+     "seg_z": 1.52,
+     "blotch_pct": 0.56,
+     "rim_alias_px": 0.1788,
+     "support": {
+      "interior_px": 207931,
+      "rim_px": 15838,
+      "segments": 60,
+      "segments_supported": 56,
+      "null_mean": 47.95,
+      "null_sd": 5.31
+     }
+    },
+    "colour": {
+     "pearson_sat_L": -0.819,
+     "achro_pct": 13.99,
+     "mean_sat": 148.7,
+     "interior_px": 206346,
+     "pass": {
+      "pearson_sat_L": true,
+      "achro_pct": false,
+      "mean_sat": true
+     }
+    },
+    "fire": {
+     "local_p90_deg": 7.17,
+     "local_p95_deg": 11.67,
+     "fire_px_frac_pct": 3.21,
+     "pool_px": 180172
+    },
+    "vision": "NOT CAPTURED"
+   },
+   "composite_cli_cell": false
+  },
+  {
+   "index": 7,
+   "stone": "sapphire",
+   "tilt": -0.35,
+   "spin": 0.9,
+   "tier": {
+    "photo": "photograph (photo-gate anchor)",
+    "live": "live HEAD build (traced, 2x)",
+    "candidate": "entry sprite, 320 px tile, linear-in-angle"
+   },
+   "captures": {
+    "photo": "/Users/irfan/Documents/Portfolio Redo/crm_proj/.hermes/tmp/round6/refs/sapphire.jpg",
+    "live_png": "/Users/irfan/Documents/Portfolio Redo/crm_proj/.hermes/evals/2026-11-28-gem-mobile-fidelity/sheet/captures/live800/card-sapphire-xn035-y090.png",
+    "live_mask": "/Users/irfan/Documents/Portfolio Redo/crm_proj/.hermes/evals/2026-11-28-gem-mobile-fidelity/sheet/captures/live800/card-sapphire-xn035-y090-mask.png",
+    "candidate_png": "/Users/irfan/Documents/Portfolio Redo/crm_proj/.hermes/evals/2026-11-28-gem-mobile-fidelity/sheet/tiles/candidate/card-sapphire-xn035-y090-sprite.png"
+   },
+   "photo": {
+    "info": {
+     "source": ".hermes/tmp/round6/refs/sapphire.jpg",
+     "native": [
+      202,
+      295
+     ],
+     "crop_px": [
+      172,
+      253
+     ],
+     "crop_box": [
+      18,
+      12,
+      190,
+      265
+     ],
+     "scale_to_800": 2.9565,
+     "mask_px": 24567,
+     "sha1": "4109e6e15aff"
+    },
+    "row": {
+     "file": ".hermes/tmp/round6/refs/sapphire.jpg",
+     "n": 24567,
+     "L50": 87.06,
+     "L95": 179.86,
+     "sat": 187.5,
+     "hue": 226.31,
+     "achro": 1.86,
+     "glint": 1.36
+    }
+   },
+   "live": {
+    "row": {
+     "file": "card-sapphire-xn035-y090",
+     "n": 245812,
+     "L50": 107.6,
+     "L95": 185.76,
+     "sat": 187.24,
+     "hue": 219.59,
+     "achro": 2.41,
+     "glint": 2.52
+    },
+    "buffer": [
+     800,
+     800
+    ],
+    "md5": "d27d4d9f997f47bbef225bd2d32660e0"
+   },
+   "candidate": {
+    "row": {
+     "file": "card-sapphire-xn035-y090-sprite",
+     "n": 221555,
+     "L50": 100.74,
+     "L95": 187.36,
+     "sat": 186.92,
+     "hue": 218.44,
+     "achro": 2.08,
+     "glint": 0.9
+    },
+    "native_px": 320,
+    "panel_px": 800,
+    "upscale": 2.5,
+    "sprite": {
+     "tilt_row": 0,
+     "tilt_row_rad": -0.14,
+     "views": [
+      0,
+      1
+     ],
+     "weight": 0.5837
+    }
+   },
+   "meters": {
+    "structure": {
+     "plate_pct": 3.42,
+     "hp_sigma": 13.148,
+     "seg_z": 6.79,
+     "blotch_pct": 0.23,
+     "rim_alias_px": 0.1799,
+     "support": {
+      "interior_px": 243403,
+      "rim_px": 16668,
+      "segments": 47,
+      "segments_supported": 43,
+      "null_mean": 17.85,
+      "null_sd": 3.7
+     }
+    },
+    "colour": {
+     "pearson_sat_L": -0.648,
+     "achro_pct": 2.32,
+     "mean_sat": 178.2,
+     "interior_px": 241527,
+     "pass": {
+      "pearson_sat_L": true,
+      "achro_pct": true,
+      "mean_sat": true
+     }
+    },
+    "fire": {
+     "local_p90_deg": 4.53,
+     "local_p95_deg": 7.77,
+     "fire_px_frac_pct": 1.3,
+     "pool_px": 238209
+    },
+    "vision": "NOT CAPTURED"
+   },
+   "composite_cli_cell": false
+  },
+  {
+   "index": 8,
+   "stone": "citrine",
+   "tilt": -0.3,
+   "spin": 0.0,
+   "tier": {
+    "photo": "photograph (photo-gate anchor)",
+    "live": "live HEAD build (traced, 2x)",
+    "candidate": "entry sprite, 320 px tile, linear-in-angle"
+   },
+   "captures": {
+    "photo": "/Users/irfan/Documents/Portfolio Redo/crm_proj/.hermes/tmp/round6/refs/citrine.jpg",
+    "live_png": "/Users/irfan/Documents/Portfolio Redo/crm_proj/.hermes/evals/2026-11-28-gem-mobile-fidelity/sheet/captures/live800/card-citrine-xn030.png",
+    "live_mask": "/Users/irfan/Documents/Portfolio Redo/crm_proj/.hermes/evals/2026-11-28-gem-mobile-fidelity/sheet/captures/live800/card-citrine-xn030-mask.png",
+    "candidate_png": "/Users/irfan/Documents/Portfolio Redo/crm_proj/.hermes/evals/2026-11-28-gem-mobile-fidelity/sheet/tiles/candidate/card-citrine-xn030-sprite.png"
+   },
+   "photo": {
+    "info": {
+     "source": ".hermes/tmp/round6/refs/citrine.jpg",
+     "native": [
+      500,
+      500
+     ],
+     "crop_px": [
+      357,
+      358
+     ],
+     "crop_box": [
+      72,
+      74,
+      429,
+      432
+     ],
+     "scale_to_800": 2.0894,
+     "mask_px": 80170,
+     "sha1": "212fd64669c4"
+    },
+    "row": {
+     "file": ".hermes/tmp/round6/refs/citrine.jpg",
+     "n": 80170,
+     "L50": 107.8,
+     "L95": 171.25,
+     "sat": 220.23,
+     "hue": 24.92,
+     "achro": 1.09,
+     "glint": 0.35
+    }
+   },
+   "live": {
+    "row": {
+     "file": "card-citrine-xn030",
+     "n": 238084,
+     "L50": 168.55,
+     "L95": 246.41,
+     "sat": 220.08,
+     "hue": 31.56,
+     "achro": 1.81,
+     "glint": 12.09
+    },
+    "buffer": [
+     800,
+     800
+    ],
+    "md5": "238c709822071681585d112292ec331c"
+   },
+   "candidate": {
+    "row": {
+     "file": "card-citrine-xn030-sprite",
+     "n": 221453,
+     "L50": 151.11,
+     "L95": 232.8,
+     "sat": 220.09,
+     "hue": 30.04,
+     "achro": 2.8,
+     "glint": 4.83
+    },
+    "native_px": 320,
+    "panel_px": 800,
+    "upscale": 2.5,
+    "sprite": {
+     "tilt_row": 0,
+     "tilt_row_rad": -0.14,
+     "views": [
+      0,
+      1
+     ],
+     "weight": 0.0
+    }
+   },
+   "meters": {
+    "structure": {
+     "plate_pct": 2.1,
+     "hp_sigma": 12.15,
+     "seg_z": 2.21,
+     "blotch_pct": 0.28,
+     "rim_alias_px": 0.2747,
+     "support": {
+      "interior_px": 235841,
+      "rim_px": 16534,
+      "segments": 31,
+      "segments_supported": 30,
+      "null_mean": 20.85,
+      "null_sd": 4.13
+     }
+    },
+    "colour": {
+     "pearson_sat_L": -0.579,
+     "achro_pct": 1.84,
+     "mean_sat": 205.8,
+     "interior_px": 233969,
+     "pass": {
+      "pearson_sat_L": true,
+      "achro_pct": true,
+      "mean_sat": true
+     }
+    },
+    "fire": {
+     "local_p90_deg": 6.36,
+     "local_p95_deg": 10.59,
+     "fire_px_frac_pct": 2.63,
+     "pool_px": 232144
+    },
+    "vision": "NOT CAPTURED"
+   },
+   "composite_cli_cell": false
+  },
+  {
+   "index": 9,
+   "stone": "citrine",
+   "tilt": -0.15,
+   "spin": 0.0,
+   "tier": {
+    "photo": "photograph (photo-gate anchor)",
+    "live": "live HEAD build (traced, 2x)",
+    "candidate": "entry sprite, 320 px tile, linear-in-angle"
+   },
+   "captures": {
+    "photo": "/Users/irfan/Documents/Portfolio Redo/crm_proj/.hermes/tmp/round6/refs/citrine.jpg",
+    "live_png": "/Users/irfan/Documents/Portfolio Redo/crm_proj/.hermes/evals/2026-11-28-gem-mobile-fidelity/sheet/captures/live800/card-citrine-xn015.png",
+    "live_mask": "/Users/irfan/Documents/Portfolio Redo/crm_proj/.hermes/evals/2026-11-28-gem-mobile-fidelity/sheet/captures/live800/card-citrine-xn015-mask.png",
+    "candidate_png": "/Users/irfan/Documents/Portfolio Redo/crm_proj/.hermes/evals/2026-11-28-gem-mobile-fidelity/sheet/tiles/candidate/card-citrine-xn015-sprite.png"
+   },
+   "photo": {
+    "info": {
+     "source": ".hermes/tmp/round6/refs/citrine.jpg",
+     "native": [
+      500,
+      500
+     ],
+     "crop_px": [
+      357,
+      358
+     ],
+     "crop_box": [
+      72,
+      74,
+      429,
+      432
+     ],
+     "scale_to_800": 2.0894,
+     "mask_px": 80170,
+     "sha1": "212fd64669c4"
+    },
+    "row": {
+     "file": ".hermes/tmp/round6/refs/citrine.jpg",
+     "n": 80170,
+     "L50": 107.8,
+     "L95": 171.25,
+     "sat": 220.23,
+     "hue": 24.92,
+     "achro": 1.09,
+     "glint": 0.35
+    }
+   },
+   "live": {
+    "row": {
+     "file": "card-citrine-xn015",
+     "n": 221084,
+     "L50": 152.35,
+     "L95": 244.17,
+     "sat": 220.13,
+     "hue": 29.65,
+     "achro": 2.48,
+     "glint": 6.6
+    },
+    "buffer": [
+     800,
+     800
+    ],
+    "md5": "d6a26615f477557927e6f18282834c03"
+   },
+   "candidate": {
+    "row": {
+     "file": "card-citrine-xn015-sprite",
+     "n": 221453,
+     "L50": 151.11,
+     "L95": 232.8,
+     "sat": 220.09,
+     "hue": 30.04,
+     "achro": 2.8,
+     "glint": 4.83
+    },
+    "native_px": 320,
+    "panel_px": 800,
+    "upscale": 2.5,
+    "sprite": {
+     "tilt_row": 0,
+     "tilt_row_rad": -0.14,
+     "views": [
+      0,
+      1
+     ],
+     "weight": 0.0
+    }
+   },
+   "meters": {
+    "structure": {
+     "plate_pct": 4.97,
+     "hp_sigma": 14.33,
+     "seg_z": 5.55,
+     "blotch_pct": 0.35,
+     "rim_alias_px": 0.1864,
+     "support": {
+      "interior_px": 218696,
+      "rim_px": 16175,
+      "segments": 45,
+      "segments_supported": 45,
+      "null_mean": 23.5,
+      "null_sd": 3.87
+     }
+    },
+    "colour": {
+     "pearson_sat_L": -0.492,
+     "achro_pct": 2.5,
+     "mean_sat": 209.3,
+     "interior_px": 216881,
+     "pass": {
+      "pearson_sat_L": false,
+      "achro_pct": true,
+      "mean_sat": true
+     }
+    },
+    "fire": {
+     "local_p90_deg": 8.12,
+     "local_p95_deg": 12.92,
+     "fire_px_frac_pct": 3.89,
+     "pool_px": 213393
+    },
+    "vision": "NOT CAPTURED"
+   },
+   "composite_cli_cell": false
+  },
+  {
+   "index": 10,
+   "stone": "citrine",
+   "tilt": 0.0,
+   "spin": 0.0,
+   "tier": {
+    "photo": "photograph (photo-gate anchor)",
+    "live": "live HEAD build (traced, 2x)",
+    "candidate": "entry sprite, 320 px tile, linear-in-angle"
+   },
+   "captures": {
+    "photo": "/Users/irfan/Documents/Portfolio Redo/crm_proj/.hermes/tmp/round6/refs/citrine.jpg",
+    "live_png": "/Users/irfan/Documents/Portfolio Redo/crm_proj/.hermes/evals/2026-11-28-gem-mobile-fidelity/sheet/captures/live800/card-citrine-x000.png",
+    "live_mask": "/Users/irfan/Documents/Portfolio Redo/crm_proj/.hermes/evals/2026-11-28-gem-mobile-fidelity/sheet/captures/live800/card-citrine-x000-mask.png",
+    "candidate_png": "/Users/irfan/Documents/Portfolio Redo/crm_proj/.hermes/evals/2026-11-28-gem-mobile-fidelity/sheet/tiles/candidate/card-citrine-x000-sprite.png"
+   },
+   "photo": {
+    "info": {
+     "source": ".hermes/tmp/round6/refs/citrine.jpg",
+     "native": [
+      500,
+      500
+     ],
+     "crop_px": [
+      357,
+      358
+     ],
+     "crop_box": [
+      72,
+      74,
+      429,
+      432
+     ],
+     "scale_to_800": 2.0894,
+     "mask_px": 80170,
+     "sha1": "212fd64669c4"
+    },
+    "row": {
+     "file": ".hermes/tmp/round6/refs/citrine.jpg",
+     "n": 80170,
+     "L50": 107.8,
+     "L95": 171.25,
+     "sat": 220.23,
+     "hue": 24.92,
+     "achro": 1.09,
+     "glint": 0.35
+    }
+   },
+   "live": {
+    "row": {
+     "file": "card-citrine-x000",
+     "n": 207056,
+     "L50": 152.91,
+     "L95": 250.16,
+     "sat": 220.04,
+     "hue": 26.71,
+     "achro": 4.9,
+     "glint": 9.1
+    },
+    "buffer": [
+     800,
+     800
+    ],
+    "md5": "24070ed1dcfd9ac224aec4029aa30078"
+   },
+   "candidate": {
+    "row": {
+     "file": "card-citrine-x000-sprite",
+     "n": 208433,
+     "L50": 151.33,
+     "L95": 247.58,
+     "sat": 219.96,
+     "hue": 27.32,
+     "achro": 5.01,
+     "glint": 8.1
+    },
+    "native_px": 320,
+    "panel_px": 800,
+    "upscale": 2.5,
+    "sprite": {
+     "tilt_row": 2,
+     "tilt_row_rad": 0.0,
+     "views": [
+      0,
+      1
+     ],
+     "weight": 0.0
+    }
+   },
+   "meters": {
+    "structure": {
+     "plate_pct": 5.05,
+     "hp_sigma": 16.627,
+     "seg_z": 1.06,
+     "blotch_pct": 0.46,
+     "rim_alias_px": 0.1065,
+     "support": {
+      "interior_px": 204562,
+      "rim_px": 15885,
+      "segments": 54,
+      "segments_supported": 54,
+      "null_mean": 44.9,
+      "null_sd": 8.56
+     }
+    },
+    "colour": {
+     "pearson_sat_L": -0.514,
+     "achro_pct": 4.93,
+     "mean_sat": 204.3,
+     "interior_px": 202822,
+     "pass": {
+      "pearson_sat_L": true,
+      "achro_pct": true,
+      "mean_sat": true
+     }
+    },
+    "fire": {
+     "local_p90_deg": 9.92,
+     "local_p95_deg": 15.79,
+     "fire_px_frac_pct": 5.43,
+     "pool_px": 194983
+    },
+    "vision": "NOT CAPTURED"
+   },
+   "composite_cli_cell": true
+  },
+  {
+   "index": 11,
+   "stone": "citrine",
+   "tilt": 0.15,
+   "spin": 0.0,
+   "tier": {
+    "photo": "photograph (photo-gate anchor)",
+    "live": "live HEAD build (traced, 2x)",
+    "candidate": "entry sprite, 320 px tile, linear-in-angle"
+   },
+   "captures": {
+    "photo": "/Users/irfan/Documents/Portfolio Redo/crm_proj/.hermes/tmp/round6/refs/citrine.jpg",
+    "live_png": "/Users/irfan/Documents/Portfolio Redo/crm_proj/.hermes/evals/2026-11-28-gem-mobile-fidelity/sheet/captures/live800/card-citrine-x015.png",
+    "live_mask": "/Users/irfan/Documents/Portfolio Redo/crm_proj/.hermes/evals/2026-11-28-gem-mobile-fidelity/sheet/captures/live800/card-citrine-x015-mask.png",
+    "candidate_png": "/Users/irfan/Documents/Portfolio Redo/crm_proj/.hermes/evals/2026-11-28-gem-mobile-fidelity/sheet/tiles/candidate/card-citrine-x015-sprite.png"
+   },
+   "photo": {
+    "info": {
+     "source": ".hermes/tmp/round6/refs/citrine.jpg",
+     "native": [
+      500,
+      500
+     ],
+     "crop_px": [
+      357,
+      358
+     ],
+     "crop_box": [
+      72,
+      74,
+      429,
+      432
+     ],
+     "scale_to_800": 2.0894,
+     "mask_px": 80170,
+     "sha1": "212fd64669c4"
+    },
+    "row": {
+     "file": ".hermes/tmp/round6/refs/citrine.jpg",
+     "n": 80170,
+     "L50": 107.8,
+     "L95": 171.25,
+     "sat": 220.23,
+     "hue": 24.92,
+     "achro": 1.09,
+     "glint": 0.35
+    }
+   },
+   "live": {
+    "row": {
+     "file": "card-citrine-x015",
+     "n": 201446,
+     "L50": 142.07,
+     "L95": 252.55,
+     "sat": 219.89,
+     "hue": 24.7,
+     "achro": 7.05,
+     "glint": 17.95
+    },
+    "buffer": [
+     800,
+     800
+    ],
+    "md5": "c01f64d4c7e121d514e6dd36c0c79bc9"
+   },
+   "candidate": {
+    "row": {
+     "file": "card-citrine-x015-sprite",
+     "n": 202401,
+     "L50": 143.36,
+     "L95": 250.06,
+     "sat": 219.77,
+     "hue": 25.64,
+     "achro": 5.63,
+     "glint": 14.28
+    },
+    "native_px": 320,
+    "panel_px": 800,
+    "upscale": 2.5,
+    "sprite": {
+     "tilt_row": 4,
+     "tilt_row_rad": 0.14,
+     "views": [
+      0,
+      1
+     ],
+     "weight": 0.0
+    }
+   },
+   "meters": {
+    "structure": {
+     "plate_pct": 6.6,
+     "hp_sigma": 14.912,
+     "seg_z": -0.99,
+     "blotch_pct": 0.31,
+     "rim_alias_px": 0.1931,
+     "support": {
+      "interior_px": 199031,
+      "rim_px": 15765,
+      "segments": 45,
+      "segments_supported": 44,
+      "null_mean": 48.95,
+      "null_sd": 4.98
+     }
+    },
+    "colour": {
+     "pearson_sat_L": -0.635,
+     "achro_pct": 7.13,
+     "mean_sat": 193.1,
+     "interior_px": 197447,
+     "pass": {
+      "pearson_sat_L": true,
+      "achro_pct": false,
+      "mean_sat": true
+     }
+    },
+    "fire": {
+     "local_p90_deg": 8.21,
+     "local_p95_deg": 12.9,
+     "fire_px_frac_pct": 3.67,
+     "pool_px": 185922
+    },
+    "vision": "NOT CAPTURED"
+   },
+   "composite_cli_cell": false
+  },
+  {
+   "index": 12,
+   "stone": "citrine",
+   "tilt": 0.3,
+   "spin": 0.0,
+   "tier": {
+    "photo": "photograph (photo-gate anchor)",
+    "live": "live HEAD build (traced, 2x)",
+    "candidate": "entry sprite, 320 px tile, linear-in-angle"
+   },
+   "captures": {
+    "photo": "/Users/irfan/Documents/Portfolio Redo/crm_proj/.hermes/tmp/round6/refs/citrine.jpg",
+    "live_png": "/Users/irfan/Documents/Portfolio Redo/crm_proj/.hermes/evals/2026-11-28-gem-mobile-fidelity/sheet/captures/live800/card-citrine-x030.png",
+    "live_mask": "/Users/irfan/Documents/Portfolio Redo/crm_proj/.hermes/evals/2026-11-28-gem-mobile-fidelity/sheet/captures/live800/card-citrine-x030-mask.png",
+    "candidate_png": "/Users/irfan/Documents/Portfolio Redo/crm_proj/.hermes/evals/2026-11-28-gem-mobile-fidelity/sheet/tiles/candidate/card-citrine-x030-sprite.png"
+   },
+   "photo": {
+    "info": {
+     "source": ".hermes/tmp/round6/refs/citrine.jpg",
+     "native": [
+      500,
+      500
+     ],
+     "crop_px": [
+      357,
+      358
+     ],
+     "crop_box": [
+      72,
+      74,
+      429,
+      432
+     ],
+     "scale_to_800": 2.0894,
+     "mask_px": 80170,
+     "sha1": "212fd64669c4"
+    },
+    "row": {
+     "file": ".hermes/tmp/round6/refs/citrine.jpg",
+     "n": 80170,
+     "L50": 107.8,
+     "L95": 171.25,
+     "sat": 220.23,
+     "hue": 24.92,
+     "achro": 1.09,
+     "glint": 0.35
+    }
+   },
+   "live": {
+    "row": {
+     "file": "card-citrine-x030",
+     "n": 209755,
+     "L50": 163.7,
+     "L95": 254.64,
+     "sat": 219.87,
+     "hue": 26.96,
+     "achro": 13.21,
+     "glint": 22.25
+    },
+    "buffer": [
+     800,
+     800
+    ],
+    "md5": "feb860b6b19621c64bd3ab030035f100"
+   },
+   "candidate": {
+    "row": {
+     "file": "card-citrine-x030-sprite",
+     "n": 202401,
+     "L50": 143.36,
+     "L95": 250.06,
+     "sat": 219.77,
+     "hue": 25.64,
+     "achro": 5.63,
+     "glint": 14.28
+    },
+    "native_px": 320,
+    "panel_px": 800,
+    "upscale": 2.5,
+    "sprite": {
+     "tilt_row": 4,
+     "tilt_row_rad": 0.14,
+     "views": [
+      0,
+      1
+     ],
+     "weight": 0.0
+    }
+   },
+   "meters": {
+    "structure": {
+     "plate_pct": 7.31,
+     "hp_sigma": 14.185,
+     "seg_z": -0.63,
+     "blotch_pct": 0.28,
+     "rim_alias_px": 0.3152,
+     "support": {
+      "interior_px": 208396,
+      "rim_px": 15812,
+      "segments": 38,
+      "segments_supported": 37,
+      "null_mean": 41.05,
+      "null_sd": 6.44
+     }
+    },
+    "colour": {
+     "pearson_sat_L": -0.673,
+     "achro_pct": 13.88,
+     "mean_sat": 180.2,
+     "interior_px": 206785,
+     "pass": {
+      "pearson_sat_L": true,
+      "achro_pct": false,
+      "mean_sat": true
+     }
+    },
+    "fire": {
+     "local_p90_deg": 7.25,
+     "local_p95_deg": 12.06,
+     "fire_px_frac_pct": 3.38,
+     "pool_px": 181037
+    },
+    "vision": "NOT CAPTURED"
+   },
+   "composite_cli_cell": false
+  },
+  {
+   "index": 13,
+   "stone": "citrine",
+   "tilt": 0.28,
+   "spin": 0.35,
+   "tier": {
+    "photo": "photograph (photo-gate anchor)",
+    "live": "live HEAD build (traced, 2x)",
+    "candidate": "entry sprite, 320 px tile, linear-in-angle"
+   },
+   "captures": {
+    "photo": "/Users/irfan/Documents/Portfolio Redo/crm_proj/.hermes/tmp/round6/refs/citrine.jpg",
+    "live_png": "/Users/irfan/Documents/Portfolio Redo/crm_proj/.hermes/evals/2026-11-28-gem-mobile-fidelity/sheet/captures/live800/card-citrine-x028-y035.png",
+    "live_mask": "/Users/irfan/Documents/Portfolio Redo/crm_proj/.hermes/evals/2026-11-28-gem-mobile-fidelity/sheet/captures/live800/card-citrine-x028-y035-mask.png",
+    "candidate_png": "/Users/irfan/Documents/Portfolio Redo/crm_proj/.hermes/evals/2026-11-28-gem-mobile-fidelity/sheet/tiles/candidate/card-citrine-x028-y035-sprite.png"
+   },
+   "photo": {
+    "info": {
+     "source": ".hermes/tmp/round6/refs/citrine.jpg",
+     "native": [
+      500,
+      500
+     ],
+     "crop_px": [
+      357,
+      358
+     ],
+     "crop_box": [
+      72,
+      74,
+      429,
+      432
+     ],
+     "scale_to_800": 2.0894,
+     "mask_px": 80170,
+     "sha1": "212fd64669c4"
+    },
+    "row": {
+     "file": ".hermes/tmp/round6/refs/citrine.jpg",
+     "n": 80170,
+     "L50": 107.8,
+     "L95": 171.25,
+     "sat": 220.23,
+     "hue": 24.92,
+     "achro": 1.09,
+     "glint": 0.35
+    }
+   },
+   "live": {
+    "row": {
+     "file": "card-citrine-x028-y035",
+     "n": 208615,
+     "L50": 157.91,
+     "L95": 255.0,
+     "sat": 219.9,
+     "hue": 27.02,
+     "achro": 12.85,
+     "glint": 20.07
+    },
+    "buffer": [
+     800,
+     800
+    ],
+    "md5": "86a8d9901725f8ab9be5fc29bcea4110"
+   },
+   "candidate": {
+    "row": {
+     "file": "card-citrine-x028-y035-sprite",
+     "n": 201646,
+     "L50": 134.9,
+     "L95": 246.42,
+     "sat": 219.73,
+     "hue": 25.43,
+     "achro": 4.5,
+     "glint": 9.1
+    },
+    "native_px": 320,
+    "panel_px": 800,
+    "upscale": 2.5,
+    "sprite": {
+     "tilt_row": 4,
+     "tilt_row_rad": 0.14,
+     "views": [
+      1,
+      2
+     ],
+     "weight": 0.7825
+    }
+   },
+   "meters": {
+    "structure": {
+     "plate_pct": 8.36,
+     "hp_sigma": 14.315,
+     "seg_z": 2.28,
+     "blotch_pct": 0.38,
+     "rim_alias_px": 0.2132,
+     "support": {
+      "interior_px": 208430,
+      "rim_px": 15836,
+      "segments": 56,
+      "segments_supported": 55,
+      "null_mean": 42.0,
+      "null_sd": 5.69
+     }
+    },
+    "colour": {
+     "pearson_sat_L": -0.677,
+     "achro_pct": 13.91,
+     "mean_sat": 182.2,
+     "interior_px": 206865,
+     "pass": {
+      "pearson_sat_L": true,
+      "achro_pct": false,
+      "mean_sat": true
+     }
+    },
+    "fire": {
+     "local_p90_deg": 7.15,
+     "local_p95_deg": 12.38,
+     "fire_px_frac_pct": 3.76,
+     "pool_px": 180423
+    },
+    "vision": "NOT CAPTURED"
+   },
+   "composite_cli_cell": false
+  },
+  {
+   "index": 14,
+   "stone": "citrine",
+   "tilt": -0.35,
+   "spin": 0.9,
+   "tier": {
+    "photo": "photograph (photo-gate anchor)",
+    "live": "live HEAD build (traced, 2x)",
+    "candidate": "entry sprite, 320 px tile, linear-in-angle"
+   },
+   "captures": {
+    "photo": "/Users/irfan/Documents/Portfolio Redo/crm_proj/.hermes/tmp/round6/refs/citrine.jpg",
+    "live_png": "/Users/irfan/Documents/Portfolio Redo/crm_proj/.hermes/evals/2026-11-28-gem-mobile-fidelity/sheet/captures/live800/card-citrine-xn035-y090.png",
+    "live_mask": "/Users/irfan/Documents/Portfolio Redo/crm_proj/.hermes/evals/2026-11-28-gem-mobile-fidelity/sheet/captures/live800/card-citrine-xn035-y090-mask.png",
+    "candidate_png": "/Users/irfan/Documents/Portfolio Redo/crm_proj/.hermes/evals/2026-11-28-gem-mobile-fidelity/sheet/tiles/candidate/card-citrine-xn035-y090-sprite.png"
+   },
+   "photo": {
+    "info": {
+     "source": ".hermes/tmp/round6/refs/citrine.jpg",
+     "native": [
+      500,
+      500
+     ],
+     "crop_px": [
+      357,
+      358
+     ],
+     "crop_box": [
+      72,
+      74,
+      429,
+      432
+     ],
+     "scale_to_800": 2.0894,
+     "mask_px": 80170,
+     "sha1": "212fd64669c4"
+    },
+    "row": {
+     "file": ".hermes/tmp/round6/refs/citrine.jpg",
+     "n": 80170,
+     "L50": 107.8,
+     "L95": 171.25,
+     "sat": 220.23,
+     "hue": 24.92,
+     "achro": 1.09,
+     "glint": 0.35
+    }
+   },
+   "live": {
+    "row": {
+     "file": "card-citrine-xn035-y090",
+     "n": 246324,
+     "L50": 175.55,
+     "L95": 244.68,
+     "sat": 220.18,
+     "hue": 32.78,
+     "achro": 1.9,
+     "glint": 7.4
+    },
+    "buffer": [
+     800,
+     800
+    ],
+    "md5": "7c94484e99ceb64bc5ccf3bc6c1fdb13"
+   },
+   "candidate": {
+    "row": {
+     "file": "card-citrine-xn035-y090-sprite",
+     "n": 221841,
+     "L50": 150.0,
+     "L95": 212.34,
+     "sat": 220.02,
+     "hue": 31.27,
+     "achro": 1.19,
+     "glint": 0.83
+    },
+    "native_px": 320,
+    "panel_px": 800,
+    "upscale": 2.5,
+    "sprite": {
+     "tilt_row": 0,
+     "tilt_row_rad": -0.14,
+     "views": [
+      0,
+      1
+     ],
+     "weight": 0.5837
+    }
+   },
+   "meters": {
+    "structure": {
+     "plate_pct": 1.83,
+     "hp_sigma": 13.421,
+     "seg_z": 4.17,
+     "blotch_pct": 0.33,
+     "rim_alias_px": 0.1932,
+     "support": {
+      "interior_px": 243543,
+      "rim_px": 16718,
+      "segments": 43,
+      "segments_supported": 41,
+      "null_mean": 23.25,
+      "null_sd": 4.25
+     }
+    },
+    "colour": {
+     "pearson_sat_L": -0.48,
+     "achro_pct": 1.84,
+     "mean_sat": 209.6,
+     "interior_px": 241701,
+     "pass": {
+      "pearson_sat_L": false,
+      "achro_pct": true,
+      "mean_sat": true
+     }
+    },
+    "fire": {
+     "local_p90_deg": 6.86,
+     "local_p95_deg": 11.48,
+     "fire_px_frac_pct": 3.05,
+     "pool_px": 239641
+    },
+    "vision": "NOT CAPTURED"
+   },
+   "composite_cli_cell": false
+  },
+  {
+   "index": 15,
+   "stone": "amethyst",
+   "tilt": -0.3,
+   "spin": 0.0,
+   "tier": {
+    "photo": "photograph (photo-gate anchor)",
+    "live": "live HEAD build (traced, 2x)",
+    "candidate": "entry sprite, 320 px tile, linear-in-angle"
+   },
+   "captures": {
+    "photo": null,
+    "live_png": "/Users/irfan/Documents/Portfolio Redo/crm_proj/.hermes/evals/2026-11-28-gem-mobile-fidelity/sheet/captures/live800/card-amethyst-xn030.png",
+    "live_mask": "/Users/irfan/Documents/Portfolio Redo/crm_proj/.hermes/evals/2026-11-28-gem-mobile-fidelity/sheet/captures/live800/card-amethyst-xn030-mask.png",
+    "candidate_png": "/Users/irfan/Documents/Portfolio Redo/crm_proj/.hermes/evals/2026-11-28-gem-mobile-fidelity/sheet/tiles/candidate/card-amethyst-xn030-sprite.png"
+   },
+   "photo": {
+    "info": null,
+    "row": null,
+    "why": "no photo target for this stone in prototype/gems/audit-thresholds.json (photo.targets has ['citrine', 'sapphire'])"
+   },
+   "live": {
+    "row": {
+     "file": "card-amethyst-xn030",
+     "n": 231818,
+     "L50": 164.46,
+     "L95": 255.0,
+     "sat": 88.74,
+     "hue": 287.61,
+     "achro": 12.43,
+     "glint": 10.24
+    },
+    "buffer": [
+     800,
+     800
+    ],
+    "md5": "ebe2a159b15ac97b0330d1d9f58f5bc2"
+   },
+   "candidate": {
+    "row": {
+     "file": "card-amethyst-xn030-sprite",
+     "n": 216301,
+     "L50": 147.83,
+     "L95": 226.66,
+     "sat": 88.71,
+     "hue": 287.09,
+     "achro": 8.41,
+     "glint": 3.39
+    },
+    "native_px": 320,
+    "panel_px": 800,
+    "upscale": 2.5,
+    "sprite": {
+     "tilt_row": 0,
+     "tilt_row_rad": -0.14,
+     "views": [
+      0,
+      1
+     ],
+     "weight": 0.0
+    }
+   },
+   "meters": {
+    "structure": {
+     "plate_pct": 3.17,
+     "hp_sigma": 12.083,
+     "seg_z": -0.31,
+     "blotch_pct": 0.27,
+     "rim_alias_px": 0.2189,
+     "support": {
+      "interior_px": 235843,
+      "rim_px": 16538,
+      "segments": 27,
+      "segments_supported": 27,
+      "null_mean": 28.85,
+      "null_sd": 5.91
+     }
+    },
+    "colour": {
+     "pearson_sat_L": -0.682,
+     "achro_pct": 14.69,
+     "mean_sat": 76.0,
+     "interior_px": 233977,
+     "pass": {
+      "pearson_sat_L": true,
+      "achro_pct": false,
+      "mean_sat": false
+     }
+    },
+    "fire": {
+     "local_p90_deg": 6.08,
+     "local_p95_deg": 12.5,
+     "fire_px_frac_pct": 4.2,
+     "pool_px": 202309
+    },
+    "vision": "NOT CAPTURED"
+   },
+   "composite_cli_cell": false
+  },
+  {
+   "index": 16,
+   "stone": "amethyst",
+   "tilt": -0.15,
+   "spin": 0.0,
+   "tier": {
+    "photo": "photograph (photo-gate anchor)",
+    "live": "live HEAD build (traced, 2x)",
+    "candidate": "entry sprite, 320 px tile, linear-in-angle"
+   },
+   "captures": {
+    "photo": null,
+    "live_png": "/Users/irfan/Documents/Portfolio Redo/crm_proj/.hermes/evals/2026-11-28-gem-mobile-fidelity/sheet/captures/live800/card-amethyst-xn015.png",
+    "live_mask": "/Users/irfan/Documents/Portfolio Redo/crm_proj/.hermes/evals/2026-11-28-gem-mobile-fidelity/sheet/captures/live800/card-amethyst-xn015-mask.png",
+    "candidate_png": "/Users/irfan/Documents/Portfolio Redo/crm_proj/.hermes/evals/2026-11-28-gem-mobile-fidelity/sheet/tiles/candidate/card-amethyst-xn015-sprite.png"
+   },
+   "photo": {
+    "info": null,
+    "row": null,
+    "why": "no photo target for this stone in prototype/gems/audit-thresholds.json (photo.targets has ['citrine', 'sapphire'])"
+   },
+   "live": {
+    "row": {
+     "file": "card-amethyst-xn015",
+     "n": 215466,
+     "L50": 149.03,
+     "L95": 237.84,
+     "sat": 88.82,
+     "hue": 286.99,
+     "achro": 7.35,
+     "glint": 5.32
+    },
+    "buffer": [
+     800,
+     800
+    ],
+    "md5": "e393c61e7b196faa28ce69525ec72167"
+   },
+   "candidate": {
+    "row": {
+     "file": "card-amethyst-xn015-sprite",
+     "n": 216301,
+     "L50": 147.83,
+     "L95": 226.66,
+     "sat": 88.71,
+     "hue": 287.09,
+     "achro": 8.41,
+     "glint": 3.39
+    },
+    "native_px": 320,
+    "panel_px": 800,
+    "upscale": 2.5,
+    "sprite": {
+     "tilt_row": 0,
+     "tilt_row_rad": -0.14,
+     "views": [
+      0,
+      1
+     ],
+     "weight": 0.0
+    }
+   },
+   "meters": {
+    "structure": {
+     "plate_pct": 5.5,
+     "hp_sigma": 13.925,
+     "seg_z": 3.56,
+     "blotch_pct": 0.36,
+     "rim_alias_px": 0.1927,
+     "support": {
+      "interior_px": 218730,
+      "rim_px": 16186,
+      "segments": 49,
+      "segments_supported": 49,
+      "null_mean": 30.9,
+      "null_sd": 5.08
+     }
+    },
+    "colour": {
+     "pearson_sat_L": -0.595,
+     "achro_pct": 9.46,
+     "mean_sat": 80.9,
+     "interior_px": 216904,
+     "pass": {
+      "pearson_sat_L": true,
+      "achro_pct": false,
+      "mean_sat": false
+     }
+    },
+    "fire": {
+     "local_p90_deg": 9.65,
+     "local_p95_deg": 19.55,
+     "fire_px_frac_pct": 6.61,
+     "pool_px": 199162
+    },
+    "vision": "NOT CAPTURED"
+   },
+   "composite_cli_cell": false
+  },
+  {
+   "index": 17,
+   "stone": "amethyst",
+   "tilt": 0.0,
+   "spin": 0.0,
+   "tier": {
+    "photo": "photograph (photo-gate anchor)",
+    "live": "live HEAD build (traced, 2x)",
+    "candidate": "entry sprite, 320 px tile, linear-in-angle"
+   },
+   "captures": {
+    "photo": null,
+    "live_png": "/Users/irfan/Documents/Portfolio Redo/crm_proj/.hermes/evals/2026-11-28-gem-mobile-fidelity/sheet/captures/live800/card-amethyst-x000.png",
+    "live_mask": "/Users/irfan/Documents/Portfolio Redo/crm_proj/.hermes/evals/2026-11-28-gem-mobile-fidelity/sheet/captures/live800/card-amethyst-x000-mask.png",
+    "candidate_png": "/Users/irfan/Documents/Portfolio Redo/crm_proj/.hermes/evals/2026-11-28-gem-mobile-fidelity/sheet/tiles/candidate/card-amethyst-x000-sprite.png"
+   },
+   "photo": {
+    "info": null,
+    "row": null,
+    "why": "no photo target for this stone in prototype/gems/audit-thresholds.json (photo.targets has ['citrine', 'sapphire'])"
+   },
+   "live": {
+    "row": {
+     "file": "card-amethyst-x000",
+     "n": 203940,
+     "L50": 146.96,
+     "L95": 255.0,
+     "sat": 88.7,
+     "hue": 285.96,
+     "achro": 9.36,
+     "glint": 7.68
+    },
+    "buffer": [
+     800,
+     800
+    ],
+    "md5": "014124baebc297363c7a3ba5c0b7bb56"
+   },
+   "candidate": {
+    "row": {
+     "file": "card-amethyst-x000-sprite",
+     "n": 204423,
+     "L50": 145.82,
+     "L95": 253.97,
+     "sat": 88.32,
+     "hue": 286.11,
+     "achro": 10.79,
+     "glint": 6.96
+    },
+    "native_px": 320,
+    "panel_px": 800,
+    "upscale": 2.5,
+    "sprite": {
+     "tilt_row": 2,
+     "tilt_row_rad": 0.0,
+     "views": [
+      0,
+      1
+     ],
+     "weight": 0.0
+    }
+   },
+   "meters": {
+    "structure": {
+     "plate_pct": 5.55,
+     "hp_sigma": 16.173,
+     "seg_z": 0.09,
+     "blotch_pct": 0.41,
+     "rim_alias_px": 0.0945,
+     "support": {
+      "interior_px": 204645,
+      "rim_px": 15892,
+      "segments": 49,
+      "segments_supported": 49,
+      "null_mean": 48.4,
+      "null_sd": 6.78
+     }
+    },
+    "colour": {
+     "pearson_sat_L": -0.597,
+     "achro_pct": 10.6,
+     "mean_sat": 79.2,
+     "interior_px": 202910,
+     "pass": {
+      "pearson_sat_L": true,
+      "achro_pct": false,
+      "mean_sat": false
+     }
+    },
+    "fire": {
+     "local_p90_deg": 11.54,
+     "local_p95_deg": 22.27,
+     "fire_px_frac_pct": 7.63,
+     "pool_px": 183979
+    },
+    "vision": "NOT CAPTURED"
+   },
+   "composite_cli_cell": true
+  },
+  {
+   "index": 18,
+   "stone": "amethyst",
+   "tilt": 0.15,
+   "spin": 0.0,
+   "tier": {
+    "photo": "photograph (photo-gate anchor)",
+    "live": "live HEAD build (traced, 2x)",
+    "candidate": "entry sprite, 320 px tile, linear-in-angle"
+   },
+   "captures": {
+    "photo": null,
+    "live_png": "/Users/irfan/Documents/Portfolio Redo/crm_proj/.hermes/evals/2026-11-28-gem-mobile-fidelity/sheet/captures/live800/card-amethyst-x015.png",
+    "live_mask": "/Users/irfan/Documents/Portfolio Redo/crm_proj/.hermes/evals/2026-11-28-gem-mobile-fidelity/sheet/captures/live800/card-amethyst-x015-mask.png",
+    "candidate_png": "/Users/irfan/Documents/Portfolio Redo/crm_proj/.hermes/evals/2026-11-28-gem-mobile-fidelity/sheet/tiles/candidate/card-amethyst-x015-sprite.png"
+   },
+   "photo": {
+    "info": null,
+    "row": null,
+    "why": "no photo target for this stone in prototype/gems/audit-thresholds.json (photo.targets has ['citrine', 'sapphire'])"
+   },
+   "live": {
+    "row": {
+     "file": "card-amethyst-x015",
+     "n": 196010,
+     "L50": 134.39,
+     "L95": 255.0,
+     "sat": 88.27,
+     "hue": 285.08,
+     "achro": 19.9,
+     "glint": 16.2
+    },
+    "buffer": [
+     800,
+     800
+    ],
+    "md5": "25bf62f1a13fa80dfea3e1568fe461a0"
+   },
+   "candidate": {
+    "row": {
+     "file": "card-amethyst-x015-sprite",
+     "n": 197044,
+     "L50": 138.31,
+     "L95": 255.0,
+     "sat": 87.87,
+     "hue": 285.09,
+     "achro": 19.83,
+     "glint": 13.56
+    },
+    "native_px": 320,
+    "panel_px": 800,
+    "upscale": 2.5,
+    "sprite": {
+     "tilt_row": 4,
+     "tilt_row_rad": 0.14,
+     "views": [
+      0,
+      1
+     ],
+     "weight": 0.0
+    }
+   },
+   "meters": {
+    "structure": {
+     "plate_pct": 9.08,
+     "hp_sigma": 14.737,
+     "seg_z": -1.59,
+     "blotch_pct": 0.26,
+     "rim_alias_px": 0.1977,
+     "support": {
+      "interior_px": 199121,
+      "rim_px": 15749,
+      "segments": 49,
+      "segments_supported": 46,
+      "null_mean": 56.9,
+      "null_sd": 6.86
+     }
+    },
+    "colour": {
+     "pearson_sat_L": -0.753,
+     "achro_pct": 22.02,
+     "mean_sat": 69.7,
+     "interior_px": 197541,
+     "pass": {
+      "pearson_sat_L": true,
+      "achro_pct": false,
+      "mean_sat": false
+     }
+    },
+    "fire": {
+     "local_p90_deg": 8.01,
+     "local_p95_deg": 16.49,
+     "fire_px_frac_pct": 5.46,
+     "pool_px": 157270
+    },
+    "vision": "NOT CAPTURED"
+   },
+   "composite_cli_cell": false
+  },
+  {
+   "index": 19,
+   "stone": "amethyst",
+   "tilt": 0.3,
+   "spin": 0.0,
+   "tier": {
+    "photo": "photograph (photo-gate anchor)",
+    "live": "live HEAD build (traced, 2x)",
+    "candidate": "entry sprite, 320 px tile, linear-in-angle"
+   },
+   "captures": {
+    "photo": null,
+    "live_png": "/Users/irfan/Documents/Portfolio Redo/crm_proj/.hermes/evals/2026-11-28-gem-mobile-fidelity/sheet/captures/live800/card-amethyst-x030.png",
+    "live_mask": "/Users/irfan/Documents/Portfolio Redo/crm_proj/.hermes/evals/2026-11-28-gem-mobile-fidelity/sheet/captures/live800/card-amethyst-x030-mask.png",
+    "candidate_png": "/Users/irfan/Documents/Portfolio Redo/crm_proj/.hermes/evals/2026-11-28-gem-mobile-fidelity/sheet/tiles/candidate/card-amethyst-x030-sprite.png"
+   },
+   "photo": {
+    "info": null,
+    "row": null,
+    "why": "no photo target for this stone in prototype/gems/audit-thresholds.json (photo.targets has ['citrine', 'sapphire'])"
+   },
+   "live": {
+    "row": {
+     "file": "card-amethyst-x030",
+     "n": 161516,
+     "L50": 130.84,
+     "L95": 210.66,
+     "sat": 88.7,
+     "hue": 285.89,
+     "achro": 4.86,
+     "glint": 1.33
+    },
+    "buffer": [
+     800,
+     800
+    ],
+    "md5": "45db227f6c377deb27c8bcdd46858387"
+   },
+   "candidate": {
+    "row": {
+     "file": "card-amethyst-x030-sprite",
+     "n": 197044,
+     "L50": 138.31,
+     "L95": 255.0,
+     "sat": 87.87,
+     "hue": 285.09,
+     "achro": 19.83,
+     "glint": 13.56
+    },
+    "native_px": 320,
+    "panel_px": 800,
+    "upscale": 2.5,
+    "sprite": {
+     "tilt_row": 4,
+     "tilt_row_rad": 0.14,
+     "views": [
+      0,
+      1
+     ],
+     "weight": 0.0
+    }
+   },
+   "meters": {
+    "structure": {
+     "plate_pct": 7.38,
+     "hp_sigma": 14.127,
+     "seg_z": -1.6,
+     "blotch_pct": 0.28,
+     "rim_alias_px": 0.2741,
+     "support": {
+      "interior_px": 208625,
+      "rim_px": 15811,
+      "segments": 39,
+      "segments_supported": 38,
+      "null_mean": 49.5,
+      "null_sd": 7.19
+     }
+    },
+    "colour": {
+     "pearson_sat_L": -0.766,
+     "achro_pct": 27.15,
+     "mean_sat": 65.0,
+     "interior_px": 207021,
+     "pass": {
+      "pearson_sat_L": true,
+      "achro_pct": false,
+      "mean_sat": false
+     }
+    },
+    "fire": {
+     "local_p90_deg": 7.39,
+     "local_p95_deg": 15.65,
+     "fire_px_frac_pct": 5.21,
+     "pool_px": 153490
+    },
+    "vision": "NOT CAPTURED"
+   },
+   "composite_cli_cell": false
+  },
+  {
+   "index": 20,
+   "stone": "amethyst",
+   "tilt": 0.28,
+   "spin": 0.35,
+   "tier": {
+    "photo": "photograph (photo-gate anchor)",
+    "live": "live HEAD build (traced, 2x)",
+    "candidate": "entry sprite, 320 px tile, linear-in-angle"
+   },
+   "captures": {
+    "photo": null,
+    "live_png": "/Users/irfan/Documents/Portfolio Redo/crm_proj/.hermes/evals/2026-11-28-gem-mobile-fidelity/sheet/captures/live800/card-amethyst-x028-y035.png",
+    "live_mask": "/Users/irfan/Documents/Portfolio Redo/crm_proj/.hermes/evals/2026-11-28-gem-mobile-fidelity/sheet/captures/live800/card-amethyst-x028-y035-mask.png",
+    "candidate_png": "/Users/irfan/Documents/Portfolio Redo/crm_proj/.hermes/evals/2026-11-28-gem-mobile-fidelity/sheet/tiles/candidate/card-amethyst-x028-y035-sprite.png"
+   },
+   "photo": {
+    "info": null,
+    "row": null,
+    "why": "no photo target for this stone in prototype/gems/audit-thresholds.json (photo.targets has ['citrine', 'sapphire'])"
+   },
+   "live": {
+    "row": {
+     "file": "card-amethyst-x028-y035",
+     "n": 155892,
+     "L50": 129.03,
+     "L95": 206.81,
+     "sat": 88.74,
+     "hue": 286.73,
+     "achro": 3.96,
+     "glint": 1.42
+    },
+    "buffer": [
+     800,
+     800
+    ],
+    "md5": "b9f66e48d4b432d550f3539a84b7078f"
+   },
+   "candidate": {
+    "row": {
+     "file": "card-amethyst-x028-y035-sprite",
+     "n": 194288,
+     "L50": 128.15,
+     "L95": 249.22,
+     "sat": 87.61,
+     "hue": 285.81,
+     "achro": 18.51,
+     "glint": 8.04
+    },
+    "native_px": 320,
+    "panel_px": 800,
+    "upscale": 2.5,
+    "sprite": {
+     "tilt_row": 4,
+     "tilt_row_rad": 0.14,
+     "views": [
+      1,
+      2
+     ],
+     "weight": 0.7825
+    }
+   },
+   "meters": {
+    "structure": {
+     "plate_pct": 8.65,
+     "hp_sigma": 14.425,
+     "seg_z": 0.94,
+     "blotch_pct": 0.35,
+     "rim_alias_px": 0.2072,
+     "support": {
+      "interior_px": 208636,
+      "rim_px": 15866,
+      "segments": 56,
+      "segments_supported": 55,
+      "null_mean": 49.1,
+      "null_sd": 6.29
+     }
+    },
+    "colour": {
+     "pearson_sat_L": -0.763,
+     "achro_pct": 23.28,
+     "mean_sat": 67.8,
+     "interior_px": 207043,
+     "pass": {
+      "pearson_sat_L": true,
+      "achro_pct": false,
+      "mean_sat": false
+     }
+    },
+    "fire": {
+     "local_p90_deg": 6.42,
+     "local_p95_deg": 14.69,
+     "fire_px_frac_pct": 4.91,
+     "pool_px": 161868
+    },
+    "vision": "NOT CAPTURED"
+   },
+   "composite_cli_cell": false
+  },
+  {
+   "index": 21,
+   "stone": "amethyst",
+   "tilt": -0.35,
+   "spin": 0.9,
+   "tier": {
+    "photo": "photograph (photo-gate anchor)",
+    "live": "live HEAD build (traced, 2x)",
+    "candidate": "entry sprite, 320 px tile, linear-in-angle"
+   },
+   "captures": {
+    "photo": null,
+    "live_png": "/Users/irfan/Documents/Portfolio Redo/crm_proj/.hermes/evals/2026-11-28-gem-mobile-fidelity/sheet/captures/live800/card-amethyst-xn035-y090.png",
+    "live_mask": "/Users/irfan/Documents/Portfolio Redo/crm_proj/.hermes/evals/2026-11-28-gem-mobile-fidelity/sheet/captures/live800/card-amethyst-xn035-y090-mask.png",
+    "candidate_png": "/Users/irfan/Documents/Portfolio Redo/crm_proj/.hermes/evals/2026-11-28-gem-mobile-fidelity/sheet/tiles/candidate/card-amethyst-xn035-y090-sprite.png"
+   },
+   "photo": {
+    "info": null,
+    "row": null,
+    "why": "no photo target for this stone in prototype/gems/audit-thresholds.json (photo.targets has ['citrine', 'sapphire'])"
+   },
+   "live": {
+    "row": {
+     "file": "card-amethyst-xn035-y090",
+     "n": 243875,
+     "L50": 177.87,
+     "L95": 255.0,
+     "sat": 88.77,
+     "hue": 287.81,
+     "achro": 9.86,
+     "glint": 7.51
+    },
+    "buffer": [
+     800,
+     800
+    ],
+    "md5": "439395d330f655e55bff0b549fb1015c"
+   },
+   "candidate": {
+    "row": {
+     "file": "card-amethyst-xn035-y090-sprite",
+     "n": 216942,
+     "L50": 145.79,
+     "L95": 215.11,
+     "sat": 88.46,
+     "hue": 286.95,
+     "achro": 12.78,
+     "glint": 0.73
+    },
+    "native_px": 320,
+    "panel_px": 800,
+    "upscale": 2.5,
+    "sprite": {
+     "tilt_row": 0,
+     "tilt_row_rad": -0.14,
+     "views": [
+      0,
+      1
+     ],
+     "weight": 0.5837
+    }
+   },
+   "meters": {
+    "structure": {
+     "plate_pct": 2.53,
+     "hp_sigma": 13.191,
+     "seg_z": 2.12,
+     "blotch_pct": 0.3,
+     "rim_alias_px": 0.1773,
+     "support": {
+      "interior_px": 243603,
+      "rim_px": 16743,
+      "segments": 40,
+      "segments_supported": 37,
+      "null_mean": 26.0,
+      "null_sd": 5.18
+     }
+    },
+    "colour": {
+     "pearson_sat_L": -0.593,
+     "achro_pct": 10.46,
+     "mean_sat": 79.4,
+     "interior_px": 241738,
+     "pass": {
+      "pearson_sat_L": true,
+      "achro_pct": false,
+      "mean_sat": false
+     }
+    },
+    "fire": {
+     "local_p90_deg": 6.88,
+     "local_p95_deg": 14.63,
+     "fire_px_frac_pct": 4.84,
+     "pool_px": 219733
+    },
+    "vision": "NOT CAPTURED"
+   },
+   "composite_cli_cell": false
+  }
+ ],
+ "not_captured": [
+  {
+   "what": "photo tile \u00b7 amethyst",
+   "why": "audit-thresholds.json photo.targets has only ['citrine', 'sapphire']; amethyst has a reference jpg but no photo gate target, so the tile is labelled NOT CAPTURED rather than inventing an image"
+  },
+  {
+   "what": "photo term \u00b7 composite CLI",
+   "why": "only cells whose id exists on both sides are compared; the 800 px cells share the oracle ids (card-<stone>-x<tag>) so 6 cells (sapphire/citrine \u00d7 tilt 0/\u00b10.3) are in the photo population; amethyst and the two spin poses have no target"
+  },
+  {
+   "what": "vision term \u00b7 every set",
+   "why": "no stored 2x vision read this round; the composite prints NOT CAPTURED and a vision read can never pass or fail"
+  }
+ ],
+ "verify": {
+  "meter_equality_failures": [],
+  "meter_equality_checks": 33
+ }
+}

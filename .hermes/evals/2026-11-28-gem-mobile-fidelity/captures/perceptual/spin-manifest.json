@@ -1,0 +1,350 @@
+{
+ "tool": "scratch/gemrad-r1/gate/spinposes.mjs",
+ "method": "pixel-oracle code path (bootBrowser + PAGE + png) with the shipped loop’s yaw write applied after api.pose(tilt)",
+ "renderer": {
+  "vendor": "Google Inc. (Google)",
+  "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver)"
+ },
+ "poses": [
+  {
+   "tilt": 0.28,
+   "spin": 0.35
+  },
+  {
+   "tilt": -0.35,
+   "spin": 0.9
+  }
+ ],
+ "stones": [
+  "sapphire",
+  "citrine",
+  "amethyst",
+  "redberyl"
+ ],
+ "surfaces": [
+  "card",
+  "ceremony"
+ ],
+ "captures": [
+  {
+   "id": "card-sapphire-t028-y035",
+   "surface": "card",
+   "stone": "sapphire",
+   "tilt": 0.28,
+   "spin": 0.35,
+   "t": 0,
+   "png": "card-sapphire-t028-y035.png",
+   "mask_png": "card-sapphire-t028-y035-mask.png",
+   "buffer": [
+    640,
+    640
+   ],
+   "mask_px": 132972,
+   "md5": "802021fc104f509ae07c9e628e5519fc",
+   "stable": true,
+   "render_md5_a": "5a10b53fb102deab676e5bb5c33731e9",
+   "render_md5_b": "5a10b53fb102deab676e5bb5c33731e9",
+   "valid": true
+  },
+  {
+   "id": "card-sapphire-tn035-y09",
+   "surface": "card",
+   "stone": "sapphire",
+   "tilt": -0.35,
+   "spin": 0.9,
+   "t": 0,
+   "png": "card-sapphire-tn035-y09.png",
+   "mask_png": "card-sapphire-tn035-y09-mask.png",
+   "buffer": [
+    640,
+    640
+   ],
+   "mask_px": 157510,
+   "md5": "65bab27d1e61b8f2791e147af544186f",
+   "stable": true,
+   "render_md5_a": "a6188bad20438327c5d9bba2a60dd7d4",
+   "render_md5_b": "a6188bad20438327c5d9bba2a60dd7d4",
+   "valid": true
+  },
+  {
+   "id": "card-citrine-t028-y035",
+   "surface": "card",
+   "stone": "citrine",
+   "tilt": 0.28,
+   "spin": 0.35,
+   "t": 0,
+   "png": "card-citrine-t028-y035.png",
+   "mask_png": "card-citrine-t028-y035-mask.png",
+   "buffer": [
+    640,
+    640
+   ],
+   "mask_px": 133374,
+   "md5": "80afa57a129fed028c8a7082f5755f61",
+   "stable": true,
+   "render_md5_a": "f73d84bd1c6089dbd453db6821f4ad10",
+   "render_md5_b": "f73d84bd1c6089dbd453db6821f4ad10",
+   "valid": true
+  },
+  {
+   "id": "card-citrine-tn035-y09",
+   "surface": "card",
+   "stone": "citrine",
+   "tilt": -0.35,
+   "spin": 0.9,
+   "t": 0,
+   "png": "card-citrine-tn035-y09.png",
+   "mask_png": "card-citrine-tn035-y09-mask.png",
+   "buffer": [
+    640,
+    640
+   ],
+   "mask_px": 155007,
+   "md5": "6dc3235e345fb0996ecc3fae69c71f49",
+   "stable": true,
+   "render_md5_a": "b1dc02a25283b241ae25bb6adb471ba8",
+   "render_md5_b": "b1dc02a25283b241ae25bb6adb471ba8",
+   "valid": true
+  },
+  {
+   "id": "card-amethyst-t028-y035",
+   "surface": "card",
+   "stone": "amethyst",
+   "tilt": 0.28,
+   "spin": 0.35,
+   "t": 0,
+   "png": "card-amethyst-t028-y035.png",
+   "mask_png": "card-amethyst-t028-y035-mask.png",
+   "buffer": [
+    640,
+    640
+   ],
+   "mask_px": 134439,
+   "md5": "acf45d640fb09b858e5aa084a7c52eea",
+   "stable": true,
+   "render_md5_a": "1651f94fcb9f9eac906c3ddecbfe49ae",
+   "render_md5_b": "1651f94fcb9f9eac906c3ddecbfe49ae",
+   "valid": true
+  },
+  {
+   "id": "card-amethyst-tn035-y09",
+   "surface": "card",
+   "stone": "amethyst",
+   "tilt": -0.35,
+   "spin": 0.9,
+   "t": 0,
+   "png": "card-amethyst-tn035-y09.png",
+   "mask_png": "card-amethyst-tn035-y09-mask.png",
+   "buffer": [
+    640,
+    640
+   ],
+   "mask_px": 156325,
+   "md5": "960d4e99f9b40b15a0b2fe3c50e7eb91",
+   "stable": true,
+   "render_md5_a": "6d482a4a8a95f91b2f58f1fea7e489f0",
+   "render_md5_b": "6d482a4a8a95f91b2f58f1fea7e489f0",
+   "valid": true
+  },
+  {
+   "id": "card-redberyl-t028-y035",
+   "surface": "card",
+   "stone": "redberyl",
+   "tilt": 0.28,
+   "spin": 0.35,
+   "t": 0,
+   "png": "card-redberyl-t028-y035.png",
+   "mask_png": "card-redberyl-t028-y035-mask.png",
+   "buffer": [
+    640,
+    640
+   ],
+   "mask_px": 134636,
+   "md5": "fe1ca5208b7e69c3e6643a87659998c7",
+   "stable": true,
+   "render_md5_a": "6d5f4f49778100f2a5466fd8802831af",
+   "render_md5_b": "6d5f4f49778100f2a5466fd8802831af",
+   "valid": true
+  },
+  {
+   "id": "card-redberyl-tn035-y09",
+   "surface": "card",
+   "stone": "redberyl",
+   "tilt": -0.35,
+   "spin": 0.9,
+   "t": 0,
+   "png": "card-redberyl-tn035-y09.png",
+   "mask_png": "card-redberyl-tn035-y09-mask.png",
+   "buffer": [
+    640,
+    640
+   ],
+   "mask_px": 157276,
+   "md5": "d5d5c375cc65f90f38784dcfd2891f2c",
+   "stable": true,
+   "render_md5_a": "18576d5b843458a630b56f7f0b5eb4ca",
+   "render_md5_b": "18576d5b843458a630b56f7f0b5eb4ca",
+   "valid": true
+  },
+  {
+   "id": "ceremony-sapphire-t028-y035",
+   "surface": "ceremony",
+   "stone": "sapphire",
+   "tilt": 0.28,
+   "spin": 0.35,
+   "t": 0,
+   "png": "ceremony-sapphire-t028-y035.png",
+   "mask_png": "ceremony-sapphire-t028-y035-mask.png",
+   "buffer": [
+    786,
+    640
+   ],
+   "mask_px": 203041,
+   "md5": "1785e136c37095a4f467ab9f761fc15d",
+   "stable": true,
+   "render_md5_a": "61703c5bd65fac535295b45685e14865",
+   "render_md5_b": "61703c5bd65fac535295b45685e14865",
+   "valid": true
+  },
+  {
+   "id": "ceremony-sapphire-tn035-y09",
+   "surface": "ceremony",
+   "stone": "sapphire",
+   "tilt": -0.35,
+   "spin": 0.9,
+   "t": 0,
+   "png": "ceremony-sapphire-tn035-y09.png",
+   "mask_png": "ceremony-sapphire-tn035-y09-mask.png",
+   "buffer": [
+    786,
+    640
+   ],
+   "mask_px": 248877,
+   "md5": "5c780ef28e29dfbe2b39ed170df70da8",
+   "stable": true,
+   "render_md5_a": "50a6244938af947a5c23541ab8584ebb",
+   "render_md5_b": "50a6244938af947a5c23541ab8584ebb",
+   "valid": true
+  },
+  {
+   "id": "ceremony-citrine-t028-y035",
+   "surface": "ceremony",
+   "stone": "citrine",
+   "tilt": 0.28,
+   "spin": 0.35,
+   "t": 0,
+   "png": "ceremony-citrine-t028-y035.png",
+   "mask_png": "ceremony-citrine-t028-y035-mask.png",
+   "buffer": [
+    786,
+    640
+   ],
+   "mask_px": 201726,
+   "md5": "d4e2d8b4dff8c59f18feecfc2c40c041",
+   "stable": true,
+   "render_md5_a": "95cc5aecf4b51476da61b75cc7989662",
+   "render_md5_b": "95cc5aecf4b51476da61b75cc7989662",
+   "valid": true
+  },
+  {
+   "id": "ceremony-citrine-tn035-y09",
+   "surface": "ceremony",
+   "stone": "citrine",
+   "tilt": -0.35,
+   "spin": 0.9,
+   "t": 0,
+   "png": "ceremony-citrine-tn035-y09.png",
+   "mask_png": "ceremony-citrine-tn035-y09-mask.png",
+   "buffer": [
+    786,
+    640
+   ],
+   "mask_px": 246200,
+   "md5": "446f984204844cbf2314c29bcd0701c3",
+   "stable": true,
+   "render_md5_a": "94430aeddebfd82e28f9bcafaf4a3f0b",
+   "render_md5_b": "94430aeddebfd82e28f9bcafaf4a3f0b",
+   "valid": true
+  },
+  {
+   "id": "ceremony-amethyst-t028-y035",
+   "surface": "ceremony",
+   "stone": "amethyst",
+   "tilt": 0.28,
+   "spin": 0.35,
+   "t": 0,
+   "png": "ceremony-amethyst-t028-y035.png",
+   "mask_png": "ceremony-amethyst-t028-y035-mask.png",
+   "buffer": [
+    786,
+    640
+   ],
+   "mask_px": 202569,
+   "md5": "113a5703fd0ea6ee775a594fa584bdc5",
+   "stable": true,
+   "render_md5_a": "797f5dc9595c2fc153390b15f3bcc82a",
+   "render_md5_b": "797f5dc9595c2fc153390b15f3bcc82a",
+   "valid": true
+  },
+  {
+   "id": "ceremony-amethyst-tn035-y09",
+   "surface": "ceremony",
+   "stone": "amethyst",
+   "tilt": -0.35,
+   "spin": 0.9,
+   "t": 0,
+   "png": "ceremony-amethyst-tn035-y09.png",
+   "mask_png": "ceremony-amethyst-tn035-y09-mask.png",
+   "buffer": [
+    786,
+    640
+   ],
+   "mask_px": 245354,
+   "md5": "1ec715d1232777750d9482e064107252",
+   "stable": true,
+   "render_md5_a": "37d4da8de111e00ac6269911c190d2d0",
+   "render_md5_b": "37d4da8de111e00ac6269911c190d2d0",
+   "valid": true
+  },
+  {
+   "id": "ceremony-redberyl-t028-y035",
+   "surface": "ceremony",
+   "stone": "redberyl",
+   "tilt": 0.28,
+   "spin": 0.35,
+   "t": 0,
+   "png": "ceremony-redberyl-t028-y035.png",
+   "mask_png": "ceremony-redberyl-t028-y035-mask.png",
+   "buffer": [
+    786,
+    640
+   ],
+   "mask_px": 202893,
+   "md5": "d03e59a59da609d8ecb9d2983f8a5e87",
+   "stable": true,
+   "render_md5_a": "0ccb03abe48f95bddbf1464159ea56fc",
+   "render_md5_b": "0ccb03abe48f95bddbf1464159ea56fc",
+   "valid": true
+  },
+  {
+   "id": "ceremony-redberyl-tn035-y09",
+   "surface": "ceremony",
+   "stone": "redberyl",
+   "tilt": -0.35,
+   "spin": 0.9,
+   "t": 0,
+   "png": "ceremony-redberyl-tn035-y09.png",
+   "mask_png": "ceremony-redberyl-tn035-y09-mask.png",
+   "buffer": [
+    786,
+    640
+   ],
+   "mask_px": 248699,
+   "md5": "9990a272d8ca68df852591ac72a372d6",
+   "stable": true,
+   "render_md5_a": "005c6f383d99fec9525bbb12a0e21532",
+   "render_md5_b": "005c6f383d99fec9525bbb12a0e21532",
+   "valid": true
+  }
+ ]
+}

@@ -1,0 +1,188 @@
+{
+ "tool": "prototype/gems/pixel-oracle.mjs",
+ "generated": "2026-11-28T15:42:41.564Z",
+ "sha": "d19a60a14a204fcc83091173c5e5912e8fac75ed",
+ "root": "/Users/irfan/Documents/Portfolio Redo/crm_proj",
+ "base": "http://127.0.0.1:5320",
+ "mode": "capture",
+ "render": "headless=new --disable-gpu --enable-unsafe-swiftshader --disable-accelerated-2d-canvas",
+ "mask": {
+  "rule": "abs(L(head)-L(no-gem))>6",
+  "min_px": 20000
+ },
+ "tilts": [
+  -0.3,
+  0,
+  0.3
+ ],
+ "stones": [
+  "redberyl"
+ ],
+ "surfaces": [
+  "ceremony"
+ ],
+ "captures": [
+  {
+   "id": "ceremony-redberyl-xn030",
+   "surface": "ceremony",
+   "stone": "redberyl",
+   "tilt": -0.3,
+   "spin": 0,
+   "t": 0,
+   "url": "http://127.0.0.1:5320/index.html?app=fullscreen",
+   "buffer": [
+    786,
+    640
+   ],
+   "png": "ceremony-redberyl-xn030.png",
+   "mask_png": "ceremony-redberyl-xn030-mask.png",
+   "md5": "314510ade59878243b248c802e9d3d6b",
+   "mask_md5": "40aa29108d0f5d61c32b7094cca6af7e",
+   "mask_px": 241406,
+   "valid": true,
+   "stable": true,
+   "unstable": false,
+   "render_md5_a": "895705306ec6019ee2f9561a435abd4f",
+   "render_md5_b": "895705306ec6019ee2f9561a435abd4f",
+   "render_diff_px": 0,
+   "render_pairs": 1,
+   "invalid_reason": null,
+   "checks": {
+    "program_errors": 0,
+    "link_fail": 0,
+    "lost": false,
+    "mask_px": 241406,
+    "mask_min": 20000,
+    "mask_ok": true,
+    "buffer_ok": true,
+    "buffer_want": [
+     786,
+     640
+    ],
+    "buffer_got": [
+     786,
+     640
+    ],
+    "stable": true,
+    "render_pairs": 1,
+    "render_diff_px": 0,
+    "console_total": 0,
+    "console": []
+   },
+   "choice": "const",
+   "planes": 170,
+   "bloom": false,
+   "mats": 1,
+   "floors": true,
+   "ms": 6569
+  },
+  {
+   "id": "ceremony-redberyl-x000",
+   "surface": "ceremony",
+   "stone": "redberyl",
+   "tilt": 0,
+   "spin": 0,
+   "t": 0,
+   "url": "http://127.0.0.1:5320/index.html?app=fullscreen",
+   "buffer": [
+    786,
+    640
+   ],
+   "png": "ceremony-redberyl-x000.png",
+   "mask_png": "ceremony-redberyl-x000-mask.png",
+   "md5": "557d33592b0e3e26b78e13359c28a0c1",
+   "mask_md5": "4dbe1f864beddbfd3202740f9df9ad89",
+   "mask_px": 206290,
+   "valid": true,
+   "stable": true,
+   "unstable": false,
+   "render_md5_a": "272a6cda320dc472e3152b32ee642096",
+   "render_md5_b": "272a6cda320dc472e3152b32ee642096",
+   "render_diff_px": 0,
+   "render_pairs": 1,
+   "invalid_reason": null,
+   "checks": {
+    "program_errors": 0,
+    "link_fail": 0,
+    "lost": false,
+    "mask_px": 206290,
+    "mask_min": 20000,
+    "mask_ok": true,
+    "buffer_ok": true,
+    "buffer_want": [
+     786,
+     640
+    ],
+    "buffer_got": [
+     786,
+     640
+    ],
+    "stable": true,
+    "render_pairs": 1,
+    "render_diff_px": 0,
+    "console_total": 0,
+    "console": []
+   },
+   "choice": "const",
+   "planes": 170,
+   "bloom": false,
+   "mats": 1,
+   "floors": true,
+   "ms": 5537
+  },
+  {
+   "id": "ceremony-redberyl-x030",
+   "surface": "ceremony",
+   "stone": "redberyl",
+   "tilt": 0.3,
+   "spin": 0,
+   "t": 0,
+   "url": "http://127.0.0.1:5320/index.html?app=fullscreen",
+   "buffer": [
+    786,
+    640
+   ],
+   "png": "ceremony-redberyl-x030.png",
+   "mask_png": "ceremony-redberyl-x030-mask.png",
+   "md5": "7fc41e4eb19c02d1e391942bf22c2dea",
+   "mask_md5": "96fa8c1f5316ab187bf636c8de81a0aa",
+   "mask_px": 199325,
+   "valid": true,
+   "stable": true,
+   "unstable": false,
+   "render_md5_a": "70e03da5681faa8386d7b59caa162392",
+   "render_md5_b": "70e03da5681faa8386d7b59caa162392",
+   "render_diff_px": 0,
+   "render_pairs": 1,
+   "invalid_reason": null,
+   "checks": {
+    "program_errors": 0,
+    "link_fail": 0,
+    "lost": false,
+    "mask_px": 199325,
+    "mask_min": 20000,
+    "mask_ok": true,
+    "buffer_ok": true,
+    "buffer_want": [
+     786,
+     640
+    ],
+    "buffer_got": [
+     786,
+     640
+    ],
+    "stable": true,
+    "render_pairs": 1,
+    "render_diff_px": 0,
+    "console_total": 0,
+    "console": []
+   },
+   "choice": "const",
+   "planes": 170,
+   "bloom": false,
+   "mats": 1,
+   "floors": true,
+   "ms": 4864
+  }
+ ]
+}

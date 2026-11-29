@@ -86,5 +86,9 @@
   "2026-11-16_000000-lump-sum-builds.md": {
     "title": "Lump-sum builds — week of Nov 16 (gem crease sharpness)",
     "purpose": "weekly catch-all + gem creases"
+  },
+  "2026-11-28_210000-gem-mobile-fidelity.md": {
+    "title": "Gem on a mid-range phone — desktop fidelity at 60 fps",
+    "purpose": "capability tiers + fidelity"
   }
 }

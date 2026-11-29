@@ -1,0 +1,348 @@
+{
+ "probe": "proxy_verify/1",
+ "plan": "2026-11-28_210000-gem-mobile-fidelity.md#phase-6",
+ "task": "Task 22 \u2014 Proxy re-measure",
+ "generated_at": "2026-11-29T14:42:23+05:30",
+ "repo_head": "d19a60a",
+ "instrument": {
+  "harness": "prototype/gems/mobile-cost.mjs (scratch copy: SIZES per buffer, renderer field added)",
+  "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M1 Max, Unspecified Version)",
+  "chrome": "headless=new, --use-angle=metal, --enable-gpu --ignore-gpu-blocklist",
+  "cpu_throttle": 4,
+  "frames_per_batch": 40,
+  "batches_per_buffer": 3,
+  "pixel_ratio": 1,
+  "url": "http://127.0.0.1:5196/gallery.html",
+  "server": "vite 127.0.0.1:5196 --strictPort (owner :5173 untouched)"
+ },
+ "formula": "phone_ms = fill_ms * mult + 3.2 ms; fill_ms = ns_px * px / 1e6",
+ "loadavg": {
+  "start": [
+   3.84,
+   3.78,
+   4.06
+  ],
+  "end": [
+   3.13,
+   4.06,
+   4.19
+  ]
+ },
+ "fit": {
+  "fixed_ms": 1.943,
+  "ns_px": 5.959,
+  "method": "marginal ns/px from budget.json 3-buffer bloom-on fit (R2 0.9998), fixed term anchored to this run at 465x608",
+  "run_two_point": {
+   "fixed_ms": 1.7,
+   "ns_px": 6.821
+  },
+  "high_control": {
+   "measured_ms": 5.125,
+   "predicted_ms": 4.936,
+   "residual_pct": 3.8
+  }
+ },
+ "buffers": {
+  "entry_mid": {
+   "w": 465,
+   "h": 608,
+   "px": 282720
+  },
+  "high": {
+   "w": 620,
+   "h": 810,
+   "px": 502200
+  }
+ },
+ "rows": [
+  {
+   "tier": "entry",
+   "buffer": "465x608",
+   "px": 282720,
+   "proxy_ms": 3.628,
+   "proxy_runs": [
+    3.607,
+    3.628,
+    3.745
+   ],
+   "fill_ms": 1.685,
+   "mult": 89,
+   "fixed_phone_ms": 3.2,
+   "projected_ms": 153.14,
+   "target_ms": 33,
+   "verdict": "FAIL",
+   "ms_short": 120.1,
+   "drift_span_pct": 3.8,
+   "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M1 Max, Unspecified Version)",
+   "bloom": true
+  },
+  {
+   "tier": "mid",
+   "buffer": "465x608",
+   "px": 282720,
+   "proxy_ms": 3.628,
+   "proxy_runs": [
+    3.607,
+    3.628,
+    3.745
+   ],
+   "fill_ms": 1.685,
+   "mult": 7,
+   "fixed_phone_ms": 3.2,
+   "projected_ms": 14.99,
+   "target_ms": 16.7,
+   "verdict": "PASS",
+   "ms_short": 0.0,
+   "drift_span_pct": 3.8,
+   "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M1 Max, Unspecified Version)",
+   "bloom": true
+  },
+  {
+   "tier": "high",
+   "buffer": "620x810",
+   "px": 502200,
+   "proxy_ms": 5.125,
+   "proxy_runs": [
+    4.995,
+    5.125,
+    5.147
+   ],
+   "fill_ms": 2.993,
+   "mult": 1,
+   "fixed_phone_ms": 3.2,
+   "projected_ms": 6.19,
+   "target_ms": 8,
+   "verdict": "PASS",
+   "ms_short": 0.0,
+   "drift_span_pct": 3.0,
+   "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M1 Max, Unspecified Version)",
+   "bloom": true
+  }
+ ],
+ "sprite": {
+  "buffer": "465x608",
+  "proxy_ms": 0.272,
+  "proxy_runs": [
+   0.25,
+   0.272,
+   0.45
+  ],
+  "mult": 89,
+  "fill_projected_ms": 24.21,
+  "fixed_phone_ms": 3.2,
+  "projected_ms": 27.41,
+  "target_ms": 33,
+  "cost_verdict": "PASS",
+  "role": "opt-in only; NOT the entry verdict (composite rejected the sprite)",
+  "pass_note": "whole-frame renderer.render with the stone replaced; Task 18 measured the isolated overlay pass at 0.04-0.14 ms at 620x810",
+  "sprite_state": {
+   "on": 1,
+   "still": 0,
+   "ready": 1,
+   "yaw": 4,
+   "tilt": 5,
+   "res": 320,
+   "tex": 7,
+   "cap": 8,
+   "bound": 4,
+   "size": 0,
+   "keep": [
+    "sapphire:2:0",
+    "sapphire:2:0",
+    "sapphire:2:0",
+    "sapphire:2:0"
+   ]
+  },
+  "drift_span_pct": 80.0,
+  "bloom": true,
+  "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M1 Max, Unspecified Version)",
+  "capture": "/Users/irfan/.hermes/cache/scratch/gemrad-r1/proxy22/cap-sprite-465x608"
+ },
+ "verdicts": {
+  "entry": "FAIL \u2014 120.1 ms short",
+  "mid": "PASS",
+  "high": "PASS"
+ },
+ "captures": {
+  "entry": {
+   "dir": "/Users/irfan/.hermes/cache/scratch/gemrad-r1/proxy22/cap-entry-465x608",
+   "commands": [
+    "node /Users/irfan/.hermes/cache/scratch/gemrad-r1/proxy22/mobile-cost-465x608.mjs --url http://127.0.0.1:5196/gallery.html --cpu 4 --out /Users/irfan/.hermes/cache/scratch/gemrad-r1/proxy22/cap-entry-465x608/try1"
+   ],
+   "exit": 0,
+   "seconds": 71.7,
+   "tries": [
+    {
+     "attempt": 1,
+     "ms": 3.628,
+     "runs": [
+      3.607,
+      3.628,
+      3.745
+     ],
+     "span": 0.0383,
+     "loadavg_before": [
+      3.84,
+      3.78,
+      4.06
+     ],
+     "loadavg_after": [
+      4.36,
+      4.14,
+      4.18
+     ]
+    }
+   ],
+   "loadavg_before": [
+    3.84,
+    3.78,
+    4.06
+   ],
+   "loadavg_after": [
+    4.36,
+    4.14,
+    4.18
+   ],
+   "sprite_state": {
+    "on": 0,
+    "ready": 0
+   },
+   "batch_span_pct": 3.8,
+   "discarded_and_repeated": false,
+   "repeat_still_over_20pct": false
+  },
+  "high": {
+   "dir": "/Users/irfan/.hermes/cache/scratch/gemrad-r1/proxy22/cap-high-620x810",
+   "commands": [
+    "node /Users/irfan/.hermes/cache/scratch/gemrad-r1/proxy22/mobile-cost-620x810.mjs --url http://127.0.0.1:5196/gallery.html --cpu 4 --out /Users/irfan/.hermes/cache/scratch/gemrad-r1/proxy22/cap-high-620x810/try1"
+   ],
+   "exit": 0,
+   "seconds": 72.3,
+   "tries": [
+    {
+     "attempt": 1,
+     "ms": 5.125,
+     "runs": [
+      4.995,
+      5.125,
+      5.147
+     ],
+     "span": 0.0304,
+     "loadavg_before": [
+      4.36,
+      4.14,
+      4.18
+     ],
+     "loadavg_after": [
+      4.97,
+      4.64,
+      4.38
+     ]
+    }
+   ],
+   "loadavg_before": [
+    4.36,
+    4.14,
+    4.18
+   ],
+   "loadavg_after": [
+    4.97,
+    4.64,
+    4.38
+   ],
+   "sprite_state": {
+    "on": 0,
+    "ready": 0
+   },
+   "batch_span_pct": 3.0,
+   "discarded_and_repeated": false,
+   "repeat_still_over_20pct": false
+  },
+  "sprite": {
+   "dir": "/Users/irfan/.hermes/cache/scratch/gemrad-r1/proxy22/cap-sprite-465x608",
+   "commands": [
+    "node /Users/irfan/.hermes/cache/scratch/gemrad-r1/proxy22/mobile-cost-465x608.mjs --url http://127.0.0.1:5196/gallery.html?gemsprite=1 --cpu 4 --out /Users/irfan/.hermes/cache/scratch/gemrad-r1/proxy22/cap-sprite-465x608/try2"
+   ],
+   "exit": 0,
+   "seconds": 70.4,
+   "tries": [
+    {
+     "attempt": 1,
+     "ms": 0.29,
+     "runs": [
+      0.267,
+      0.29,
+      0.34
+     ],
+     "span": 0.2734,
+     "loadavg_before": [
+      4.97,
+      4.64,
+      4.38
+     ],
+     "loadavg_after": [
+      3.99,
+      4.4,
+      4.31
+     ]
+    },
+    {
+     "attempt": 2,
+     "ms": 0.272,
+     "runs": [
+      0.25,
+      0.272,
+      0.45
+     ],
+     "span": 0.8,
+     "loadavg_before": [
+      3.99,
+      4.4,
+      4.31
+     ],
+     "loadavg_after": [
+      3.13,
+      4.06,
+      4.19
+     ]
+    }
+   ],
+   "loadavg_before": [
+    3.99,
+    4.4,
+    4.31
+   ],
+   "loadavg_after": [
+    3.13,
+    4.06,
+    4.19
+   ],
+   "sprite_state": {
+    "on": 1,
+    "still": 0,
+    "ready": 1,
+    "yaw": 4,
+    "tilt": 5,
+    "res": 320,
+    "tex": 7,
+    "cap": 8,
+    "bound": 4,
+    "size": 0,
+    "keep": [
+     "sapphire:2:0",
+     "sapphire:2:0",
+     "sapphire:2:0",
+     "sapphire:2:0"
+    ]
+   },
+   "batch_span_pct": 80.0,
+   "discarded_and_repeated": true,
+   "repeat_still_over_20pct": true
+  }
+ },
+ "notes": [
+  "Entry is expected to miss: the tier ships the live march at dpr 1.5 and the sprite was rejected by the Task 16 composite (weighted 0.4723, vetoes girdle_band + rim_aliasing). The sprite row is opt-in evidence only.",
+  "The 3.2 ms fixed term is the measured handset js reading and is added after the multiplier; the multiplier acts on fill only.",
+  "Every number is an M1 proxy projection, not a handset measurement."
+ ]
+}

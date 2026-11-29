@@ -1,0 +1,777 @@
+{
+ "plan": "2026-11-28_210000-gem-mobile-fidelity.md#task-6",
+ "method": "40 rendered frames per run, 3 runs, median of runs, readPixels sync after each run; rig parked, fixed pose, fixed buffer; load average printed beside every row (host also runs the owner's dev server and other agents)",
+ "caveat": "every delta below is inside this instrument's noise: the run-to-run spread exceeds the bloom/composite delta, and the bloom-on frame often measures FASTER than bloom-off (the same artefact FINDINGS F1.2 records). No timing win is claimed from these numbers.",
+ "buffers": {
+  "tier": [
+   465,
+   607
+  ],
+  "high": [
+   620,
+   810
+  ]
+ },
+ "pass_budget": {
+  "command": "python3 prototype/gems/pass_budget.py .hermes/evals/2026-11-28-gem-mobile-fidelity/captures --out <scratch>/pass_budget-round.json",
+  "exit": 0,
+  "capture": "captures/capture-r1.json",
+  "loadavg": [
+   19.751,
+   33.494,
+   29.612
+  ],
+  "rows": [
+   {
+    "buffer": "812x356",
+    "px": 289072,
+    "bloom_ms": 0.0,
+    "comp_ms": 0.271,
+    "total_ms": 3.866
+   },
+   {
+    "buffer": "786x1000",
+    "px": 786000,
+    "bloom_ms": 0.0,
+    "comp_ms": 0.115,
+    "total_ms": 6.565
+   },
+   {
+    "buffer": "1179x1500",
+    "px": 1768500,
+    "bloom_ms": 0.049,
+    "comp_ms": 0.245,
+    "total_ms": 12.684
+   }
+  ],
+  "reading": "bloom 0.00-0.05 ms + composite 0.12-0.27 ms = 0.1-0.3 ms of a 12.4 ms frame at 1.77 Mpx (about 2 %), NOT 33 %"
+ },
+ "ladders": {
+  "pre/full-chain-a100": {
+   "ref": {
+    "tier": "high",
+    "buffer": [
+     465,
+     607
+    ],
+    "a": [
+     465,
+     607
+    ],
+    "res": 0.5,
+    "gain": 1,
+    "loadavg": [
+     7.89,
+     6.69,
+     10.19
+    ],
+    "cells": [
+     {
+      "state": "off",
+      "res": null,
+      "med_ms": 4.293,
+      "runs": [
+       3.83,
+       4.293,
+       4.92
+      ]
+     },
+     {
+      "state": "on",
+      "res": 0.5,
+      "med_ms": 4.287,
+      "runs": [
+       4.173,
+       4.287,
+       4.36
+      ]
+     },
+     {
+      "state": "on",
+      "res": 0.5,
+      "med_ms": 4.202,
+      "runs": [
+       4.18,
+       4.202,
+       4.26
+      ]
+     },
+     {
+      "state": "on",
+      "res": 0.02,
+      "med_ms": 4.442,
+      "runs": [
+       4.313,
+       4.442,
+       4.568
+      ]
+     }
+    ]
+   },
+   "mid": {
+    "tier": "mid",
+    "buffer": [
+     465,
+     607
+    ],
+    "a": [
+     465,
+     607
+    ],
+    "res": 0.5,
+    "gain": 1,
+    "loadavg": [
+     7.66,
+     6.66,
+     10.16
+    ],
+    "cells": [
+     {
+      "state": "off",
+      "res": null,
+      "med_ms": 4.38,
+      "runs": [
+       4.275,
+       4.38,
+       4.412
+      ]
+     },
+     {
+      "state": "on",
+      "res": 0.5,
+      "med_ms": 4.372,
+      "runs": [
+       4.215,
+       4.372,
+       4.375
+      ]
+     },
+     {
+      "state": "on",
+      "res": 0.5,
+      "med_ms": 4.295,
+      "runs": [
+       4.117,
+       4.295,
+       4.33
+      ]
+     },
+     {
+      "state": "on",
+      "res": 0.02,
+      "med_ms": 4.3,
+      "runs": [
+       4.19,
+       4.3,
+       4.38
+      ]
+     }
+    ]
+   },
+   "entry": {
+    "tier": "entry",
+    "buffer": [
+     465,
+     607
+    ],
+    "a": [
+     465,
+     607
+    ],
+    "res": 0.5,
+    "gain": 1,
+    "loadavg": [
+     7.84,
+     6.71,
+     10.16
+    ],
+    "cells": [
+     {
+      "state": "off",
+      "res": null,
+      "med_ms": 4.6,
+      "runs": [
+       3.8,
+       4.6,
+       4.772
+      ]
+     },
+     {
+      "state": "on",
+      "res": 0.5,
+      "med_ms": 4.228,
+      "runs": [
+       4.21,
+       4.228,
+       4.343
+      ]
+     },
+     {
+      "state": "on",
+      "res": 0.5,
+      "med_ms": 4.272,
+      "runs": [
+       4.257,
+       4.272,
+       4.388
+      ]
+     },
+     {
+      "state": "on",
+      "res": 0.02,
+      "med_ms": 4.28,
+      "runs": [
+       4.267,
+       4.28,
+       4.36
+      ]
+     }
+    ]
+   },
+   "high": {
+    "tier": "high",
+    "buffer": [
+     620,
+     810
+    ],
+    "a": [
+     620,
+     810
+    ],
+    "res": 0.5,
+    "gain": 1,
+    "loadavg": [
+     8.06,
+     6.8,
+     10.15
+    ],
+    "cells": [
+     {
+      "state": "off",
+      "res": null,
+      "med_ms": 6.48,
+      "runs": [
+       5.055,
+       6.48,
+       6.678
+      ]
+     },
+     {
+      "state": "on",
+      "res": 0.5,
+      "med_ms": 5.828,
+      "runs": [
+       5.747,
+       5.828,
+       5.845
+      ]
+     },
+     {
+      "state": "on",
+      "res": 0.5,
+      "med_ms": 5.785,
+      "runs": [
+       5.76,
+       5.785,
+       5.84
+      ]
+     },
+     {
+      "state": "on",
+      "res": 0.02,
+      "med_ms": 5.84,
+      "runs": [
+       5.825,
+       5.84,
+       5.888
+      ]
+     }
+    ]
+   }
+  },
+  "r3/a075-g0.95": {
+   "ref": {
+    "tier": "high",
+    "buffer": [
+     465,
+     607
+    ],
+    "a": [
+     465,
+     607
+    ],
+    "res": 0.5,
+    "gain": 1,
+    "loadavg": [
+     5.5,
+     6.33,
+     8.51
+    ],
+    "cells": [
+     {
+      "state": "off",
+      "res": null,
+      "med_ms": 3.688,
+      "runs": [
+       3.645,
+       3.688,
+       3.77
+      ]
+     },
+     {
+      "state": "on",
+      "res": 0.5,
+      "med_ms": 3.93,
+      "runs": [
+       3.817,
+       3.93,
+       4.072
+      ]
+     },
+     {
+      "state": "on",
+      "res": 0.5,
+      "med_ms": 3.882,
+      "runs": [
+       3.88,
+       3.882,
+       4.047
+      ]
+     },
+     {
+      "state": "on",
+      "res": 0.02,
+      "med_ms": 3.86,
+      "runs": [
+       3.67,
+       3.86,
+       3.95
+      ]
+     }
+    ]
+   },
+   "mid": {
+    "tier": "mid",
+    "buffer": [
+     465,
+     607
+    ],
+    "a": [
+     348,
+     455
+    ],
+    "res": 0.25,
+    "gain": 0.95,
+    "loadavg": [
+     5.46,
+     6.31,
+     8.49
+    ],
+    "cells": [
+     {
+      "state": "off",
+      "res": null,
+      "med_ms": 3.965,
+      "runs": [
+       3.87,
+       3.965,
+       4.138
+      ]
+     },
+     {
+      "state": "on",
+      "res": 0.25,
+      "med_ms": 3.66,
+      "runs": [
+       3.578,
+       3.66,
+       3.81
+      ]
+     },
+     {
+      "state": "on",
+      "res": 0.5,
+      "med_ms": 3.65,
+      "runs": [
+       3.447,
+       3.65,
+       3.71
+      ]
+     },
+     {
+      "state": "on",
+      "res": 0.02,
+      "med_ms": 3.628,
+      "runs": [
+       3.565,
+       3.628,
+       3.71
+      ]
+     }
+    ]
+   },
+   "entry": {
+    "tier": "entry",
+    "buffer": [
+     465,
+     607
+    ],
+    "a": [
+     348,
+     455
+    ],
+    "res": 0.25,
+    "gain": 0.95,
+    "loadavg": [
+     6.06,
+     6.41,
+     8.5
+    ],
+    "cells": [
+     {
+      "state": "off",
+      "res": null,
+      "med_ms": 3.728,
+      "runs": [
+       3.643,
+       3.728,
+       4.057
+      ]
+     },
+     {
+      "state": "on",
+      "res": 0.25,
+      "med_ms": 3.628,
+      "runs": [
+       3.555,
+       3.628,
+       3.933
+      ]
+     },
+     {
+      "state": "on",
+      "res": 0.5,
+      "med_ms": 3.545,
+      "runs": [
+       3.492,
+       3.545,
+       3.678
+      ]
+     },
+     {
+      "state": "on",
+      "res": 0.02,
+      "med_ms": 3.57,
+      "runs": [
+       3.438,
+       3.57,
+       3.6
+      ]
+     }
+    ]
+   },
+   "high": {
+    "tier": "high",
+    "buffer": [
+     620,
+     810
+    ],
+    "a": [
+     620,
+     810
+    ],
+    "res": 0.5,
+    "gain": 1,
+    "loadavg": [
+     6.54,
+     6.5,
+     8.52
+    ],
+    "cells": [
+     {
+      "state": "off",
+      "res": null,
+      "med_ms": 5.153,
+      "runs": [
+       5.132,
+       5.153,
+       5.38
+      ]
+     },
+     {
+      "state": "on",
+      "res": 0.5,
+      "med_ms": 5.442,
+      "runs": [
+       5.383,
+       5.442,
+       5.605
+      ]
+     },
+     {
+      "state": "on",
+      "res": 0.5,
+      "med_ms": 5.325,
+      "runs": [
+       5.195,
+       5.325,
+       5.55
+      ]
+     },
+     {
+      "state": "on",
+      "res": 0.02,
+      "med_ms": 5.355,
+      "runs": [
+       5.342,
+       5.355,
+       5.61
+      ]
+     }
+    ]
+   }
+  },
+  "r2/a075-sweep-run": {
+   "ref": {
+    "tier": "high",
+    "buffer": [
+     465,
+     607
+    ],
+    "a": [
+     465,
+     607
+    ],
+    "res": 0.5,
+    "gain": 1,
+    "loadavg": [
+     7.93,
+     6.84,
+     8.85
+    ],
+    "cells": [
+     {
+      "state": "off",
+      "res": null,
+      "med_ms": 3.715,
+      "runs": [
+       3.658,
+       3.715,
+       3.765
+      ]
+     },
+     {
+      "state": "on",
+      "res": 0.5,
+      "med_ms": 3.92,
+      "runs": [
+       3.813,
+       3.92,
+       3.928
+      ]
+     },
+     {
+      "state": "on",
+      "res": 0.5,
+      "med_ms": 4.085,
+      "runs": [
+       3.84,
+       4.085,
+       4.168
+      ]
+     },
+     {
+      "state": "on",
+      "res": 0.02,
+      "med_ms": 3.875,
+      "runs": [
+       3.795,
+       3.875,
+       3.928
+      ]
+     }
+    ]
+   },
+   "mid": {
+    "tier": "mid",
+    "buffer": [
+     465,
+     607
+    ],
+    "a": [
+     348,
+     455
+    ],
+    "res": 0.25,
+    "gain": 1,
+    "loadavg": [
+     7.25,
+     6.73,
+     8.79
+    ],
+    "cells": [
+     {
+      "state": "off",
+      "res": null,
+      "med_ms": 3.89,
+      "runs": [
+       3.853,
+       3.89,
+       4.08
+      ]
+     },
+     {
+      "state": "on",
+      "res": 0.25,
+      "med_ms": 3.653,
+      "runs": [
+       3.462,
+       3.653,
+       3.712
+      ]
+     },
+     {
+      "state": "on",
+      "res": 0.5,
+      "med_ms": 3.737,
+      "runs": [
+       3.688,
+       3.737,
+       3.878
+      ]
+     },
+     {
+      "state": "on",
+      "res": 0.02,
+      "med_ms": 3.635,
+      "runs": [
+       3.555,
+       3.635,
+       3.703
+      ]
+     }
+    ]
+   },
+   "entry": {
+    "tier": "entry",
+    "buffer": [
+     465,
+     607
+    ],
+    "a": [
+     348,
+     455
+    ],
+    "res": 0.25,
+    "gain": 1,
+    "loadavg": [
+     6.91,
+     6.67,
+     8.75
+    ],
+    "cells": [
+     {
+      "state": "off",
+      "res": null,
+      "med_ms": 3.862,
+      "runs": [
+       3.755,
+       3.862,
+       4.037
+      ]
+     },
+     {
+      "state": "on",
+      "res": 0.25,
+      "med_ms": 3.78,
+      "runs": [
+       3.518,
+       3.78,
+       3.845
+      ]
+     },
+     {
+      "state": "on",
+      "res": 0.5,
+      "med_ms": 3.71,
+      "runs": [
+       3.558,
+       3.71,
+       3.772
+      ]
+     },
+     {
+      "state": "on",
+      "res": 0.02,
+      "med_ms": 3.58,
+      "runs": [
+       3.485,
+       3.58,
+       3.732
+      ]
+     }
+    ]
+   },
+   "high": {
+    "tier": "high",
+    "buffer": [
+     620,
+     810
+    ],
+    "a": [
+     620,
+     810
+    ],
+    "res": 0.5,
+    "gain": 1,
+    "loadavg": [
+     6.47,
+     6.58,
+     8.7
+    ],
+    "cells": [
+     {
+      "state": "off",
+      "res": null,
+      "med_ms": 5.157,
+      "runs": [
+       4.985,
+       5.157,
+       5.465
+      ]
+     },
+     {
+      "state": "on",
+      "res": 0.5,
+      "med_ms": 5.5,
+      "runs": [
+       5.255,
+       5.5,
+       5.568
+      ]
+     },
+     {
+      "state": "on",
+      "res": 0.5,
+      "med_ms": 5.355,
+      "runs": [
+       5.247,
+       5.355,
+       5.525
+      ]
+     },
+     {
+      "state": "on",
+      "res": 0.02,
+      "med_ms": 5.43,
+      "runs": [
+       5.218,
+       5.43,
+       5.622
+      ]
+     }
+    ]
+   }
+  }
+ }
+}

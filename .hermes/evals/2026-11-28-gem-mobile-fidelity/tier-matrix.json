@@ -1,0 +1,883 @@
+{
+  "plan": ".hermes/plans/2026-11-28_210000-gem-mobile-fidelity.md#phase-2",
+  "task": "Task 4 — Capability tier, not a UA sniff",
+  "written": "2026-11-28T16:34:09.227Z",
+  "base_commit": "d19a60a",
+  "instrument": "headless Chrome (--headless=new --use-angle=metal --enable-gpu --ignore-gpu-blocklist) over CDP against a private static server 127.0.0.1:5184 (repo root, no Vite plugins)",
+  "adapter": "ANGLE (Apple, ANGLE Metal Renderer: Apple M1 Max, Unspecified Version)",
+  "method": "Per row: spoof UNMASKED_RENDERER_WEBGL via WebGLRenderingContext/WebGL2RenderingContext.prototype.getParameter and (pointer:coarse) via matchMedia at document start, set viewport/dpr, load the real gallery.html + gem-perf.js, then GEM_PERF.tick() a stub rig whose canvas starts at 7x11 — so 0 calls means apply() never ran, not that a same-size early return hid a call. Only gem-perf.js calls setDrawingBufferSize anywhere in src (grep). Parity loads HEAD:src/components/GemReward/gem-perf.js beside the working copy on a bare page.",
+  "table": {
+    "high": {
+      "max": 2,
+      "bloomScale": 1,
+      "msaa": 4,
+      "taps": 3,
+      "bounce": 5,
+      "bake": "live"
+    },
+    "mid": {
+      "max": 1.5,
+      "bloomScale": 1,
+      "msaa": 4,
+      "taps": 3,
+      "bounce": 5,
+      "bake": "rad"
+    },
+    "entry": {
+      "max": 1.5,
+      "bloomScale": 1,
+      "msaa": 4,
+      "taps": 3,
+      "bounce": 5,
+      "bake": "sprite"
+    }
+  },
+  "rows": [
+    {
+      "name": "high · desktop ANGLE/Metal, fine pointer, wide",
+      "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M1, Unspecified Version)",
+      "pointer": "fine",
+      "viewport": "1440x900",
+      "dpr": 2,
+      "query": "(none)",
+      "resolvedTier": "high",
+      "configTier": "high",
+      "ceiling": 2,
+      "ratio": 2,
+      "setDrawingBufferCalls": 0,
+      "callRatios": [],
+      "stubBuffer": [
+        7,
+        11
+      ],
+      "bloomScale": 1,
+      "tierRow": {
+        "max": 2,
+        "bloomScale": 1,
+        "msaa": 4,
+        "taps": 3,
+        "bounce": 5,
+        "bake": "live"
+      },
+      "hudLine": "",
+      "realRigCount": 0,
+      "realRigs": [],
+      "phone": 0,
+      "expected": {
+        "tier": "high",
+        "ratio": 2,
+        "calls": 0,
+        "bloom": 1
+      },
+      "pass": true,
+      "tierTable": {
+        "high": {
+          "max": 2,
+          "bloomScale": 1,
+          "msaa": 4,
+          "taps": 3,
+          "bounce": 5,
+          "bake": "live"
+        },
+        "mid": {
+          "max": 1.5,
+          "bloomScale": 1,
+          "msaa": 4,
+          "taps": 3,
+          "bounce": 5,
+          "bake": "rad"
+        },
+        "entry": {
+          "max": 1.5,
+          "bloomScale": 1,
+          "msaa": 4,
+          "taps": 3,
+          "bounce": 5,
+          "bake": "sprite"
+        }
+      }
+    },
+    {
+      "name": "high · desktop at dpr 3 (ceiling stays min(dpr,2))",
+      "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M1, Unspecified Version)",
+      "pointer": "fine",
+      "viewport": "1440x900",
+      "dpr": 3,
+      "query": "(none)",
+      "resolvedTier": "high",
+      "configTier": "high",
+      "ceiling": 2,
+      "ratio": 2,
+      "setDrawingBufferCalls": 0,
+      "callRatios": [],
+      "stubBuffer": [
+        7,
+        11
+      ],
+      "bloomScale": 1,
+      "tierRow": {
+        "max": 2,
+        "bloomScale": 1,
+        "msaa": 4,
+        "taps": 3,
+        "bounce": 5,
+        "bake": "live"
+      },
+      "hudLine": "",
+      "realRigCount": 0,
+      "realRigs": [],
+      "phone": 0,
+      "expected": {
+        "tier": "high",
+        "ratio": 2,
+        "calls": 0,
+        "bloom": 1
+      },
+      "pass": true
+    },
+    {
+      "name": "mid · Mali-G57 MC5, coarse, 390px @3x",
+      "renderer": "Mali-G57 MC5",
+      "pointer": "coarse",
+      "viewport": "390x844",
+      "dpr": 3,
+      "query": "(none)",
+      "resolvedTier": "mid",
+      "configTier": "mid",
+      "ceiling": 1.5,
+      "ratio": 1.5,
+      "setDrawingBufferCalls": 1,
+      "callRatios": [
+        1.5
+      ],
+      "stubBuffer": [
+        465,
+        607
+      ],
+      "bloomScale": 1,
+      "tierRow": {
+        "max": 1.5,
+        "bloomScale": 1,
+        "msaa": 4,
+        "taps": 3,
+        "bounce": 5,
+        "bake": "rad"
+      },
+      "hudLine": "",
+      "realRigCount": 1,
+      "realRigs": [
+        {
+          "w": 276,
+          "h": 121,
+          "ratio": 1.5,
+          "buffer": [
+            414,
+            181
+          ],
+          "steps": 0
+        }
+      ],
+      "phone": 0,
+      "expected": {
+        "tier": "mid",
+        "ratio": 1.5,
+        "calls": 1,
+        "bloom": 1
+      },
+      "pass": true
+    },
+    {
+      "name": "entry · Mali-G52 MC2, coarse, 390px @3x",
+      "renderer": "Mali-G52 MC2",
+      "pointer": "coarse",
+      "viewport": "390x844",
+      "dpr": 3,
+      "query": "(none)",
+      "resolvedTier": "entry",
+      "configTier": "entry",
+      "ceiling": 1.5,
+      "ratio": 1.5,
+      "setDrawingBufferCalls": 1,
+      "callRatios": [
+        1.5
+      ],
+      "stubBuffer": [
+        465,
+        607
+      ],
+      "bloomScale": 1,
+      "tierRow": {
+        "max": 1.5,
+        "bloomScale": 1,
+        "msaa": 4,
+        "taps": 3,
+        "bounce": 5,
+        "bake": "sprite"
+      },
+      "hudLine": "",
+      "realRigCount": 1,
+      "realRigs": [
+        {
+          "w": 276,
+          "h": 121,
+          "ratio": 1.5,
+          "buffer": [
+            414,
+            181
+          ],
+          "steps": 0
+        }
+      ],
+      "phone": 0,
+      "expected": {
+        "tier": "entry",
+        "ratio": 1.5,
+        "calls": 1,
+        "bloom": 1
+      },
+      "pass": true
+    },
+    {
+      "name": "entry · Adreno 610, coarse",
+      "renderer": "Adreno (TM) 610",
+      "pointer": "coarse",
+      "viewport": "390x844",
+      "dpr": 3,
+      "query": "(none)",
+      "resolvedTier": "entry",
+      "configTier": "entry",
+      "ceiling": 1.5,
+      "ratio": 1.5,
+      "setDrawingBufferCalls": 1,
+      "callRatios": [
+        1.5
+      ],
+      "stubBuffer": [
+        465,
+        607
+      ],
+      "bloomScale": 1,
+      "tierRow": {
+        "max": 1.5,
+        "bloomScale": 1,
+        "msaa": 4,
+        "taps": 3,
+        "bounce": 5,
+        "bake": "sprite"
+      },
+      "hudLine": "",
+      "realRigCount": 0,
+      "realRigs": [],
+      "phone": 0,
+      "expected": {
+        "tier": "entry",
+        "ratio": 1.5,
+        "calls": 1,
+        "bloom": 1
+      },
+      "pass": true
+    },
+    {
+      "name": "mid · Adreno 640, coarse",
+      "renderer": "Adreno (TM) 640",
+      "pointer": "coarse",
+      "viewport": "390x844",
+      "dpr": 3,
+      "query": "(none)",
+      "resolvedTier": "mid",
+      "configTier": "mid",
+      "ceiling": 1.5,
+      "ratio": 1.5,
+      "setDrawingBufferCalls": 1,
+      "callRatios": [
+        1.5
+      ],
+      "stubBuffer": [
+        465,
+        607
+      ],
+      "bloomScale": 1,
+      "tierRow": {
+        "max": 1.5,
+        "bloomScale": 1,
+        "msaa": 4,
+        "taps": 3,
+        "bounce": 5,
+        "bake": "rad"
+      },
+      "hudLine": "",
+      "realRigCount": 0,
+      "realRigs": [],
+      "phone": 0,
+      "expected": {
+        "tier": "mid",
+        "ratio": 1.5,
+        "calls": 1,
+        "bloom": 1
+      },
+      "pass": true
+    },
+    {
+      "name": "mid · Mali-G710 MC10, coarse",
+      "renderer": "Mali-G710 MC10",
+      "pointer": "coarse",
+      "viewport": "390x844",
+      "dpr": 3,
+      "query": "(none)",
+      "resolvedTier": "mid",
+      "configTier": "mid",
+      "ceiling": 1.5,
+      "ratio": 1.5,
+      "setDrawingBufferCalls": 1,
+      "callRatios": [
+        1.5
+      ],
+      "stubBuffer": [
+        465,
+        607
+      ],
+      "bloomScale": 1,
+      "tierRow": {
+        "max": 1.5,
+        "bloomScale": 1,
+        "msaa": 4,
+        "taps": 3,
+        "bounce": 5,
+        "bake": "rad"
+      },
+      "hudLine": "",
+      "realRigCount": 0,
+      "realRigs": [],
+      "phone": 0,
+      "expected": {
+        "tier": "mid",
+        "ratio": 1.5,
+        "calls": 1,
+        "bloom": 1
+      },
+      "pass": true
+    },
+    {
+      "name": "entry · PowerVR Rogue GE8320, coarse",
+      "renderer": "PowerVR Rogue GE8320",
+      "pointer": "coarse",
+      "viewport": "412x915",
+      "dpr": 2.6,
+      "query": "(none)",
+      "resolvedTier": "entry",
+      "configTier": "entry",
+      "ceiling": 1.5,
+      "ratio": 1.5,
+      "setDrawingBufferCalls": 1,
+      "callRatios": [
+        1.5
+      ],
+      "stubBuffer": [
+        465,
+        607
+      ],
+      "bloomScale": 1,
+      "tierRow": {
+        "max": 1.5,
+        "bloomScale": 1,
+        "msaa": 4,
+        "taps": 3,
+        "bounce": 5,
+        "bake": "sprite"
+      },
+      "hudLine": "",
+      "realRigCount": 0,
+      "realRigs": [],
+      "phone": 0,
+      "expected": {
+        "tier": "entry",
+        "ratio": 1.5,
+        "calls": 1,
+        "bloom": 1
+      },
+      "pass": true
+    },
+    {
+      "name": "SPOOF GUARD · Mali-G52 on a fine pointer + wide viewport",
+      "renderer": "Mali-G52 MC2",
+      "pointer": "fine",
+      "viewport": "1280x800",
+      "dpr": 2,
+      "query": "(none)",
+      "resolvedTier": "high",
+      "configTier": "high",
+      "ceiling": 2,
+      "ratio": 2,
+      "setDrawingBufferCalls": 0,
+      "callRatios": [],
+      "stubBuffer": [
+        7,
+        11
+      ],
+      "bloomScale": 1,
+      "tierRow": {
+        "max": 2,
+        "bloomScale": 1,
+        "msaa": 4,
+        "taps": 3,
+        "bounce": 5,
+        "bake": "live"
+      },
+      "hudLine": "",
+      "realRigCount": 0,
+      "realRigs": [],
+      "phone": 0,
+      "expected": {
+        "tier": "high",
+        "ratio": 2,
+        "calls": 0,
+        "bloom": 1
+      },
+      "pass": true
+    },
+    {
+      "name": "unknown renderer · coarse pointer",
+      "renderer": "Mystery GPU 9000",
+      "pointer": "coarse",
+      "viewport": "390x844",
+      "dpr": 3,
+      "query": "(none)",
+      "resolvedTier": "mid",
+      "configTier": "mid",
+      "ceiling": 1.5,
+      "ratio": 1.5,
+      "setDrawingBufferCalls": 1,
+      "callRatios": [
+        1.5
+      ],
+      "stubBuffer": [
+        465,
+        607
+      ],
+      "bloomScale": 1,
+      "tierRow": {
+        "max": 1.5,
+        "bloomScale": 1,
+        "msaa": 4,
+        "taps": 3,
+        "bounce": 5,
+        "bake": "rad"
+      },
+      "hudLine": "",
+      "realRigCount": 0,
+      "realRigs": [],
+      "phone": 0,
+      "expected": {
+        "tier": "mid",
+        "ratio": 1.5,
+        "calls": 1,
+        "bloom": 1
+      },
+      "pass": true
+    },
+    {
+      "name": "unknown renderer · fine pointer, wide",
+      "renderer": "Mystery GPU 9000",
+      "pointer": "fine",
+      "viewport": "1440x900",
+      "dpr": 2,
+      "query": "(none)",
+      "resolvedTier": "high",
+      "configTier": "high",
+      "ceiling": 2,
+      "ratio": 2,
+      "setDrawingBufferCalls": 0,
+      "callRatios": [],
+      "stubBuffer": [
+        7,
+        11
+      ],
+      "bloomScale": 1,
+      "tierRow": {
+        "max": 2,
+        "bloomScale": 1,
+        "msaa": 4,
+        "taps": 3,
+        "bounce": 5,
+        "bake": "live"
+      },
+      "hudLine": "",
+      "realRigCount": 0,
+      "realRigs": [],
+      "phone": 0,
+      "expected": {
+        "tier": "high",
+        "ratio": 2,
+        "calls": 0,
+        "bloom": 1
+      },
+      "pass": true
+    },
+    {
+      "name": "FORCE · ?gemquality=full on Mali-G52 phone",
+      "renderer": "Mali-G52 MC2",
+      "pointer": "coarse",
+      "viewport": "390x844",
+      "dpr": 3,
+      "query": "?gemquality=full",
+      "resolvedTier": "high",
+      "configTier": "high",
+      "ceiling": 2,
+      "ratio": 2,
+      "setDrawingBufferCalls": 0,
+      "callRatios": [],
+      "stubBuffer": [
+        7,
+        11
+      ],
+      "bloomScale": 1,
+      "tierRow": {
+        "max": 2,
+        "bloomScale": 1,
+        "msaa": 4,
+        "taps": 3,
+        "bounce": 5,
+        "bake": "live"
+      },
+      "hudLine": "",
+      "realRigCount": 0,
+      "realRigs": [],
+      "phone": 0,
+      "expected": {
+        "tier": "high",
+        "ratio": 2,
+        "calls": 0,
+        "bloom": 1
+      },
+      "pass": true
+    },
+    {
+      "name": "OVERRIDE · ?gemphone=1 on entry",
+      "renderer": "Mali-G52 MC2",
+      "pointer": "coarse",
+      "viewport": "390x844",
+      "dpr": 3,
+      "query": "?gemphone=1",
+      "resolvedTier": "entry",
+      "configTier": "entry",
+      "ceiling": 1,
+      "ratio": 1,
+      "setDrawingBufferCalls": 1,
+      "callRatios": [
+        1
+      ],
+      "stubBuffer": [
+        310,
+        405
+      ],
+      "bloomScale": 1,
+      "tierRow": {
+        "max": 1.5,
+        "bloomScale": 1,
+        "msaa": 4,
+        "taps": 3,
+        "bounce": 5,
+        "bake": "sprite"
+      },
+      "hudLine": "",
+      "realRigCount": 0,
+      "realRigs": [],
+      "phone": 1,
+      "expected": {
+        "tier": "entry",
+        "ratio": 1,
+        "calls": 1,
+        "bloom": 1
+      },
+      "pass": true
+    },
+    {
+      "name": "CAP · ?gemdpr=2 on entry is clamped to 1.5",
+      "renderer": "Mali-G52 MC2",
+      "pointer": "coarse",
+      "viewport": "390x844",
+      "dpr": 3,
+      "query": "?gemdpr=2",
+      "resolvedTier": "entry",
+      "configTier": "entry",
+      "ceiling": 1.5,
+      "ratio": 1.5,
+      "setDrawingBufferCalls": 1,
+      "callRatios": [
+        1.5
+      ],
+      "stubBuffer": [
+        465,
+        607
+      ],
+      "bloomScale": 1,
+      "tierRow": {
+        "max": 1.5,
+        "bloomScale": 1,
+        "msaa": 4,
+        "taps": 3,
+        "bounce": 5,
+        "bake": "sprite"
+      },
+      "hudLine": "",
+      "realRigCount": 0,
+      "realRigs": [],
+      "phone": 0,
+      "expected": {
+        "tier": "entry",
+        "ratio": 1.5,
+        "calls": 1,
+        "bloom": 1
+      },
+      "pass": true
+    },
+    {
+      "name": "CAP · ?gemdpr=1 on entry is never raised",
+      "renderer": "Mali-G52 MC2",
+      "pointer": "coarse",
+      "viewport": "390x844",
+      "dpr": 3,
+      "query": "?gemdpr=1",
+      "resolvedTier": "entry",
+      "configTier": "entry",
+      "ceiling": 1.5,
+      "ratio": 1,
+      "setDrawingBufferCalls": 1,
+      "callRatios": [
+        1
+      ],
+      "stubBuffer": [
+        310,
+        405
+      ],
+      "bloomScale": 1,
+      "tierRow": {
+        "max": 1.5,
+        "bloomScale": 1,
+        "msaa": 4,
+        "taps": 3,
+        "bounce": 5,
+        "bake": "sprite"
+      },
+      "hudLine": "",
+      "realRigCount": 0,
+      "realRigs": [],
+      "phone": 0,
+      "expected": {
+        "tier": "entry",
+        "ratio": 1,
+        "calls": 1,
+        "bloom": 1
+      },
+      "pass": true
+    },
+    {
+      "name": "HUD · tier line on ?gemperf=1",
+      "renderer": "Mali-G52 MC2",
+      "pointer": "coarse",
+      "viewport": "390x844",
+      "dpr": 3,
+      "query": "?gemperf=1",
+      "resolvedTier": "entry",
+      "configTier": "entry",
+      "ceiling": 1.5,
+      "ratio": 1.5,
+      "setDrawingBufferCalls": 1,
+      "callRatios": [
+        1.5
+      ],
+      "stubBuffer": [
+        465,
+        607
+      ],
+      "bloomScale": 1,
+      "tierRow": {
+        "max": 1.5,
+        "bloomScale": 1,
+        "msaa": 4,
+        "taps": 3,
+        "bounce": 5,
+        "bake": "sprite"
+      },
+      "hudLine": "GEM PERF Mac dpr3 390x844 tier entry",
+      "realRigCount": 1,
+      "realRigs": [
+        {
+          "w": 276,
+          "h": 121,
+          "ratio": 1.5,
+          "buffer": [
+            414,
+            181
+          ],
+          "steps": 0
+        }
+      ],
+      "phone": 0,
+      "expected": {
+        "tier": "entry",
+        "ratio": 1.5,
+        "calls": 1,
+        "bloom": 1,
+        "hud": "tier entry"
+      },
+      "pass": true,
+      "hudText": "GEM PERF Mac dpr3 390x844 tier entry\ngpu ? vec4 - -\nsapphire:gems 276x121 -> 414x181 @1.50 [1.0-1.5]\nmed 26.6 p95 57.7 fps 38 worst 57.7 hitch 2\njs 0.4 long n/a gpu~ 26.2 inferred\nbloom on planes 170 const prog 8\nsteps 0 est 0.0 fail none ceil 1.5 min 1.0\ntap to copy"
+    }
+  ],
+  "parity": [
+    {
+      "dpr": 1,
+      "query": "(none)",
+      "head": {
+        "cap": 1,
+        "pr": 1,
+        "calls": 0,
+        "buffer": [
+          7,
+          11
+        ]
+      },
+      "now": {
+        "cap": 1,
+        "pr": 1,
+        "calls": 0,
+        "buffer": [
+          7,
+          11
+        ]
+      },
+      "tier": "high",
+      "identical": true
+    },
+    {
+      "dpr": 2,
+      "query": "(none)",
+      "head": {
+        "cap": 2,
+        "pr": 2,
+        "calls": 0,
+        "buffer": [
+          7,
+          11
+        ]
+      },
+      "now": {
+        "cap": 2,
+        "pr": 2,
+        "calls": 0,
+        "buffer": [
+          7,
+          11
+        ]
+      },
+      "tier": "high",
+      "identical": true
+    },
+    {
+      "dpr": 3,
+      "query": "(none)",
+      "head": {
+        "cap": 2,
+        "pr": 2,
+        "calls": 0,
+        "buffer": [
+          7,
+          11
+        ]
+      },
+      "now": {
+        "cap": 2,
+        "pr": 2,
+        "calls": 0,
+        "buffer": [
+          7,
+          11
+        ]
+      },
+      "tier": "high",
+      "identical": true
+    },
+    {
+      "dpr": 3,
+      "query": "?gemquality=full",
+      "head": {
+        "cap": 2,
+        "pr": 2,
+        "calls": 0,
+        "buffer": [
+          7,
+          11
+        ]
+      },
+      "now": {
+        "cap": 2,
+        "pr": 2,
+        "calls": 0,
+        "buffer": [
+          7,
+          11
+        ]
+      },
+      "tier": "high",
+      "identical": true
+    },
+    {
+      "dpr": 3,
+      "query": "?gemphone=1.5",
+      "head": {
+        "cap": 1.5,
+        "pr": 1.5,
+        "calls": 1,
+        "buffer": [
+          465,
+          607
+        ]
+      },
+      "now": {
+        "cap": 1.5,
+        "pr": 1.5,
+        "calls": 1,
+        "buffer": [
+          465,
+          607
+        ]
+      },
+      "tier": "high",
+      "identical": true
+    },
+    {
+      "dpr": 2,
+      "query": "?gemdpr=2",
+      "head": {
+        "cap": 2,
+        "pr": 2,
+        "calls": 1,
+        "buffer": [
+          620,
+          810
+        ]
+      },
+      "now": {
+        "cap": 2,
+        "pr": 2,
+        "calls": 1,
+        "buffer": [
+          620,
+          810
+        ]
+      },
+      "tier": "high",
+      "identical": true
+    }
+  ],
+  "summary": {
+    "rows": 16,
+    "passed": 16,
+    "failed": [],
+    "parity_rows": 6,
+    "parity_identical": 6,
+    "parity_ok": true,
+    "all_pass": true
+  }
+}

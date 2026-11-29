@@ -1,0 +1,284 @@
+{
+  "schema": "gem-mobile-fidelity/gate/v1",
+  "plan": ".hermes/plans/2026-11-28_210000-gem-mobile-fidelity.md · Task 3 (phase 1) · REF GATE phase 1",
+  "frozen_at": "2026-11-28T21:08:49+05:30",
+  "frozen_on_sha": "d19a60a14a204fcc83091173c5e5912e8fac75ed",
+  "objective": "One artefact that says pass/fail for speed and for look, so no lane invents its own threshold.",
+  "scorer": {
+    "module": ".hermes/evals/2026-11-16-mobile-perf-parity/tools/gate.mjs",
+    "comparator": ".hermes/evals/2026-11-16-mobile-perf-parity/tools/deterministic.mjs → decodePng + pngDiff (the exact pair gate.mjs imports and calls)",
+    "pixel_rule": "a pixel differs when max over RGBA of |A-B| > 1 (i.e. >= 2/255); pngDiff returns differing, pct, maxChannelDelta, bbox",
+    "single_scorer": "gate.mjs is the only pixel comparator in this gate. The runner imports its two functions verbatim; it adds no channel rule and no tolerance of its own — every threshold below is read from this file.",
+    "cli_note": "gate.mjs's CLI is --baseline <label> --candidate <label> over its own 8-surface deterministic capture set (SURFACES = 8, hard-coded and index-audited). It has no --gate flag and cannot be pointed at a 24-cell oracle matrix without modifying it, which Task 3 forbids. verify below carries the literal run and the two adapted invocations.",
+    "render": {
+      "capture": "headless=new --disable-gpu --enable-unsafe-swiftshader --disable-accelerated-2d-canvas — the oracle's frozen flags; software raster is what makes the pose bit-reproducible",
+      "capture_renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver) — printed by scratch/gemrad-r1/gate/renderer.mjs --swift",
+      "measure": "headless=new --use-angle=metal --enable-gpu --ignore-gpu-blocklist",
+      "measure_renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M1 Max, Unspecified Version) — printed by scratch/gemrad-r1/gate/renderer.mjs --gpu"
+    }
+  },
+
+  "perf": {
+    "id": "perf",
+    "measure": "med over 3 repeats in A,B,B,A order at the tier's own buffer, parked rig (rAF cancelled, vis=false, spin=0), pixel ratio forced 1, bloom on, one gl.readPixels sync per batch",
+    "quantity": "gem pass ms (the gem's own renderer.render(scene,camera); excludes compositor and page js) — 'med' below is the median of those repeats",
+    "formula": "fabricated_ms = fixed_ms + tier_ns_px * px / 1e6",
+    "constants": {
+      "fixed_ms": 3.2,
+      "fixed_ms_source": "plan §REF GATE phase 1: 'compute each tier's verdict from the current build: fill × mult + 3.2 ms' (the handset page-js constant, added unscaled)",
+      "slope_m1_ns_px": 6.85,
+      "slope_source": "plan §Decision, measured 2026-11-28 on d19a60a, ANGLE Metal, bloom on, 40-frame batches, ratio 1: 289072 px → 4.638 ms, 786000 → 8.235, 1768500 → 14.805; OLS fixed 2.74 ms, marginal 6.85 ns/px, R² = 1.000. Only the slope is transferable; the fixed term is replaced by the 3.2 ms constant above.",
+      "tier_ns_px_rule": "6.85 * mult (plan §Task 1: entry mult 89 'measured 610 ns/px vs 6.85 on M1' → 6.85*89 = 609.65)"
+    },
+    "thresholds": {
+      "max_med_ms": "per tier: med <= tiers[].target_ms",
+      "margin_ratio_min": 2.0,
+      "margin_rule": "baseline gem_ms / candidate gem_ms >= 2.0 at an IDENTICAL buffer, same ceremony (bloom on, parked, ratio 1, A,B,B,A x3). The comparison buffer must be named in the row; a ratio across two buffers is not this gate."
+    },
+    "tiers": [
+      {
+        "id": "entry",
+        "device_class": "Mali-G52 MC2 / Adreno 610",
+        "buffer": [465, 608],
+        "px": 282720,
+        "mult": 89,
+        "tier_ns_px": 609.65,
+        "target_ms": 33,
+        "fabricated_fill_ms": 172.36,
+        "fabricated_med_ms": 175.56,
+        "verdict": "FAIL",
+        "miss_ms": 142.56,
+        "measured_med_ms": null,
+        "note": "expected FAIL at HEAD on either fit (149.7 on the reproduction fit): the march costs 610 ns/px on this class. Phase 3 (bake) or phase 5 (sprite) must close it; this row is the reason the plan exists."
+      },
+      {
+        "id": "mid",
+        "device_class": "Adreno 619 / Mali-G57 / A14",
+        "buffer": [465, 608],
+        "px": 282720,
+        "mult": 7,
+        "tier_ns_px": 47.95,
+        "target_ms": 16.7,
+        "fabricated_fill_ms": 13.556,
+        "fabricated_med_ms": 16.756,
+        "verdict": "FAIL (model-sensitive)",
+        "miss_ms": 0.056,
+        "measured_med_ms": null,
+        "note": "fails by 0.056 ms (0.34 %) on the plan's cited fit and PASSES at 14.72 ms on this round's re-fit (5.82 ns/px) — the row straddles its own threshold, so the decision belongs to a measurement, not to the model. Per §REF GATE phase 1 that is exactly the 'if mid already lands under 16.7 ms, re-scope phase 3 to the entry tier only' branch: it must be settled before the bake is built for mid."
+      },
+      {
+        "id": "high",
+        "device_class": "M1-class / desktop",
+        "buffer": [620, 810],
+        "px": 502200,
+        "mult": 1,
+        "tier_ns_px": 6.85,
+        "target_ms": 8,
+        "fabricated_fill_ms": 3.44,
+        "fabricated_med_ms": 6.64,
+        "verdict": "PASS",
+        "miss_ms": -1.36,
+        "measured_med_ms": null,
+        "note": "PASS on both fits (6.64 / 6.12). high also carries the zero-pixel-change requirement (look.pixel), not just the ms bound."
+      }
+    ],
+    "reproduction": {
+      "why": "the fabricated equivalent rests on a slope measured once; this round re-measured it so the gate's arithmetic has two independent readings instead of one citation",
+      "tool": "prototype/gems/mobile-cost.mjs (unmodified) at http://127.0.0.1:5183/gallery.html, --cpu 4, 40-frame batches between readPixels syncs, ratio forced 1, bloom on",
+      "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M1 Max, Unspecified Version)",
+      "rows": [
+        { "buffer": [812, 356], "px": 289072, "ms": 3.568 },
+        { "buffer": [786, 1000], "px": 786000, "ms": 6.59 },
+        { "buffer": [1179, 1500], "px": 1768500, "ms": 12.205 }
+      ],
+      "fit": { "fixed_ms": 1.937, "slope_ns_px": 5.82, "r2": 0.9998 },
+      "plan_fit": { "fixed_ms": 2.74, "slope_ns_px": 6.85, "r2": 1.0, "rows": [4.638, 8.235, 14.805] },
+      "disagreement": "5.82 vs 6.85 ns/px (−15 %). Both runs are 3-point fits with R² ≥ 0.9998; the difference is contention, not shape (load average at the re-run: 6.39 / 16.08 / 22.56 from the swiftshader captures). The gate keeps the plan fit as primary because it is the stricter of the two — the looser one is the one that would flip mid to PASS, and picking it would be choosing the answer.",
+      "refit_verdicts": { "entry": "FAIL 149.66 vs 33", "mid": "PASS 14.72 vs 16.7", "high": "PASS 6.12 vs 8" }
+    },
+    "margin": {
+      "rows": [
+        {
+          "id": "gem-pass",
+          "buffer": [786, 640],
+          "buffer_rationale": "the ceremony oracle capture buffer (393x320 CSS at the shipped dpr ceiling 2) — the largest buffer this gate owns, so the margin is judged where the gem pass is most expensive",
+          "baseline_gem_ms": null,
+          "candidate_gem_ms": null,
+          "ratio": null,
+          "verdict": "NOT YET EVALUABLE",
+          "status": "frozen threshold, no candidate exists on d19a60a — ?gemrad=0 is byte-identical to HEAD, so baseline == candidate and the ratio is 1.0 until the bake lane lands. Filled by the rad-ladder lane with its own A,B,B,A rows."
+        }
+      ]
+    },
+    "frozen_verdict": "high PASS · mid FAIL by 0.056 ms (model-sensitive: PASS on the reproduction fit) · entry FAIL by 142.56 ms. Task 3 freezes the thresholds and reports the pre-work state; it does not claim the build passes them."
+  },
+
+  "look": {
+    "pixel": {
+      "id": "look.pixel",
+      "claim": "a no-change row: the candidate is byte-identical in colour to the frozen baseline, or the change is declared and owner-approved (see change_policy)",
+      "cells": 24,
+      "matrix": "4 stones x 3 poses x 2 sizes",
+      "stones": ["sapphire", "citrine", "amethyst", "redberyl"],
+      "matrix_poses": [-0.3, 0.0, 0.3],
+      "matrix_poses_falsified": [-0.2, 0.1, 0.4],
+      "poses_rationale": "the two extremes and the level pose of the gated tilt set — the poses where the crease/rim/girdle defects this repo keeps hitting show up; the other two gated tilts live in the perceptual population",
+      "sizes": [
+        { "id": "card", "css": [320, 320], "buffer": [640, 640], "scale": 2 },
+        { "id": "ceremony", "css": [393, 320], "buffer": [786, 640], "scale": 2 }
+      ],
+      "buffer_source": "prototype/gems/oracle-args.mjs SIZE (320x320, 393x320) × min(devicePixelRatio,2); bloom ceremony is 'on' for card and 'off' for ceremony on every launch, because index.html carries no gem-bloom.js",
+      "channel_step": 1,
+      "thresholds": {
+        "pct_above_2_max": 0.05,
+        "max_delta_max": 1,
+        "median_delta_max": 0,
+        "falsification_pct_floor": 30
+      },
+      "population": {
+        "statistic_population": "the whole stone mask of each cell — every pixel of the cell's -mask.png; NEVER a hue-pixel subset and never the whole frame",
+        "mask_rule": "abs(L(head) - L(no-gem)) > 6 on the linear luminance, computed in-page by the oracle (prototype/gems/oracle-page.mjs api.mask)",
+        "mask_min_px": 20000,
+        "mask_union": "baseline mask OR candidate mask, so a moved silhouette can never shrink the judged population",
+        "denominator": "mask px (not the 409600 / 503040 frame px)",
+        "reported_per_cell": ["differing_px", "pct_above_2 over mask px", "max channel delta over mask px", "median of per-pixel max-channel delta over the whole mask", "bbox"],
+        "threshold_location": "the numbers above; the runner reads them from this file and adds none",
+        "why_the_mask": "measured: on the identical control the whole-frame difference reaches 10.7 % (card) and 8.7 % (ceremony) because the backdrop caustic pool re-renders per launch, while the stone mask is 0 px. A whole-frame percentage would fail a byte-identical build, and a whole-stone percentage hides the girdle — both are excluded by construction."
+      },
+      "falsification": {
+        "pair": "captures/fals-p010 — the same stones, sizes and cells with every tilt moved +0.10 rad (-0.20, +0.10, +0.40)",
+        "requirement": "aggregate masked change > 30 % of mask px AND every cell > 30 % — a gate that cannot see a 0.1 rad pose error is not a gate",
+        "identical_control": "captures/base-a vs captures/base-c (two independent Chrome launches), with captures/base-b as the capture-noise proof launch"
+      },
+      "capture_noise": {
+        "max_px": 32,
+        "max_delta": 3,
+        "max_bbox_area": 64,
+        "proof": "a THIRD independent capture must reproduce the baseline byte-identically at that cell (0 differing px over the same mask); the row is then reported as NOISE (named), never as a silent pass",
+        "why": "measured this round: launch base-b carried 7 px at maxΔ 3 in ceremony|redberyl|tilt -0.30 (bbox [386,531,399,533] of 786x640), and base-a vs base-c carried 12 px at maxΔ 3 in the SAME bbox for ceremony|citrine|tilt -0.30. In both cases a third launch reproduced the baseline byte-identically there, so the delta belongs to the capture, not to the build. The oracle's intra-launch md5 pair cannot catch a one-shot artefact both of its reads share — its README documents the same flake class ('a one-shot settle artefact in exactly ONE read'). 32 px is gate.mjs's own --noise-px default; 3/255 is the observed magnitude and is not visible.",
+        "not_a_threshold_change": "the 0.05 % ceiling and the median ceiling 0 never move; a cell outside these bounds, or inside them without the third-capture proof, is a FAIL"
+      },
+      "change_policy": "a cell over any threshold above is a FAIL unless the change is declared in declared_changes[] with an owner approval (date, who, what moved, the measured numbers). No silent exceptions: --accept globs are not used here."
+    },
+
+    "perceptual": {
+      "id": "look.perceptual",
+      "poses": {
+        "gated_tilts": [-0.3, -0.15, 0.0, 0.15, 0.3],
+        "untuned": [
+          { "id": "u1", "tilt": 0.28, "spin": 0.35 },
+          { "id": "u2", "tilt": -0.35, "spin": 0.90 }
+        ],
+        "total": 7,
+        "registration": "the 5 gated tilts are the oracle's default --tilts set (bit-reproducible, whole-mask median per cell). The 2 untuned angles add a yaw the oracle's api.pose() cannot express (it hard-codes group.rotation.set(tilt,0,0)), so they are captured by scratch/gemrad-r1/gate/spinposes.mjs, which imports the oracle's own bootBrowser / PAGE / png / mask code and applies the shipped loop's yaw write (gem3d.js:52) after api.pose(tilt). 16/16 tiles valid at 2× on both sizes (captures/perceptual/), masks 132972–248699 px, 0 unstable — baseline only, because there is no candidate yet."
+      },
+      "scale": 2,
+      "resolution": "full resolution = the cell's own drawing buffer (no downsample, no CSS upscale); 2x means the buffer is the CSS box × 2",
+      "sheet": {
+        "columns": ["photo", "live", "candidate"],
+        "tiles_per_column": 56,
+        "tile_set": "7 poses × 4 stones × 2 sizes",
+        "rule": "one named artefact vetoes — a sheet is not averaged; a single tile that shows banding, rim aliasing or ghosting fails the gate"
+      },
+      "mask_population": {
+        "median": "whole-mask median per tile (every px of the tile's mask), never the hue-pixel population",
+        "bands": "crown / girdle / pavilion crops at 3x plus the whole-stone panel; the girdle band is judged separately because every rejected surface change in this repo failed there first",
+        "girdle_band": "dilate the silhouette by 2 px, subtract the eroded interior"
+      },
+      "vetoes": [
+        "girdle-band >8/255 above 2.0 % of band px",
+        "visible direction-cell banding on any facet",
+        "rim aliasing worse than the live build (judged on a rim mask, never a whole-frame percentage — MSAA 0 moved 22 % of rim px >8/255, maxΔ 127, and is not appearance-neutral)",
+        "cross-fade ghosting above the declared tolerance",
+        "fire local p90 below 12°"
+      ],
+      "status": "frozen; not yet evaluable — the 7-pose registration is captured at 2x on both sizes (16 tiles, valid), but the gate needs a candidate build and the photo|live|candidate sheet"
+    }
+  },
+
+  "populations": {
+    "pixel_cells": {
+      "count": 24,
+      "formula": "4 stones × 3 poses × 2 sizes",
+      "mask_px_total_base_a": 4248367,
+      "mask_px_min_cell": 130902,
+      "mask_px_max_cell": 241406,
+      "buffers": ["640x640", "786x640"]
+    },
+    "perceptual_tiles": {
+      "count": 168,
+      "formula": "7 poses × 4 stones × 2 sizes × 3 columns (photo | live | candidate)",
+      "registered_poses": 7,
+      "captured_baseline_tiles": 16
+    },
+    "perf_rows": { "count": 3, "tiers": ["entry", "mid", "high"], "margin_rows": 1 },
+    "mask": {
+      "rule": "abs(L(head) - L(no-gem)) > 6",
+      "min_px": 20000,
+      "observed_min_px": 130902,
+      "note": "the mask is the population for every look number; percentages over frame px are reported for context only and never decide a row"
+    }
+  },
+
+  "declared_changes": [],
+
+  "findings": [
+    "gate.mjs has no --gate flag: the plan's literal Verify command cannot score this gate (it exits 2 with its usage line). The scorer's two pixel functions are imported into a thin runner instead, and gate.mjs is unmodified.",
+    "The 24-cell matrix MUST be judged on the stone mask: on the identical control the whole-frame difference is 8.7–10.7 % (backdrop caustic pool), so a whole-frame percentage fails a byte-identical build. Masked, the same pair is 0 px except one 42 px² patch.",
+    "Cross-launch one-shot artefacts are real and tiny: 7 px and 12 px at maxΔ 3 at the same bbox in two of three launches, always re-proved byte-identical by a third launch. look.pixel.capture_noise bounds this; nothing else in the gate moved.",
+    "mid's perf verdict is decided by the model, not the machine: 16.756 ms FAIL on the plan's 6.85 ns/px fit, 14.72 ms PASS on this round's 5.82 ns/px re-fit. §REF GATE phase 1 says to settle that with a tier-buffer measurement before building the bake for mid.",
+    "The oracle's freePort(9200) only succeeds when 9200 itself is free (it rejects above 5340), so two oracle captures cannot run concurrently and a crashed capture leaks its Chrome on 9200 — the observed failures this round were that, not a capture fault."
+  ],
+
+  "verify": {
+    "literal": "node .hermes/evals/2026-11-16-mobile-perf-parity/tools/gate.mjs --gate .hermes/evals/2026-11-28-gem-mobile-fidelity/gate.json",
+    "literal_result": "exit 2 — 'usage: gate.mjs --baseline <label> --candidate <label> [--accept <glob>]... [--reuse-baseline] [--strict]'. No --gate flag exists; its population is its own 8-surface set, so the literal command cannot score a 24-cell matrix and the file was not modified.",
+    "adapted": {
+      "identical": "node /Users/irfan/.hermes/cache/scratch/gemrad-r1/gate/score.mjs --gate .hermes/evals/2026-11-28-gem-mobile-fidelity/gate.json --baseline .hermes/evals/2026-11-28-gem-mobile-fidelity/captures/base-a --candidate .hermes/evals/2026-11-28-gem-mobile-fidelity/captures/base-c --mode identical --noise-proof .hermes/evals/2026-11-28-gem-mobile-fidelity/captures/base-b",
+      "falsification": "node /Users/irfan/.hermes/cache/scratch/gemrad-r1/gate/score.mjs --gate .hermes/evals/2026-11-28-gem-mobile-fidelity/gate.json --baseline .hermes/evals/2026-11-28-gem-mobile-fidelity/captures/base-a --candidate .hermes/evals/2026-11-28-gem-mobile-fidelity/captures/fals-p010 --mode falsify"
+    },
+    "expected_exit": { "identical": 0, "falsification": 1, "harness_error": 2 },
+    "results": {
+      "identical": {
+        "exit": 0,
+        "pair": "base-a → base-c",
+        "cells_zero_diff": 23,
+        "named_noise": [{ "cell": "ceremony|citrine|0", "differing_px": 12, "max_delta": 3, "bbox": [386, 531, 399, 533], "bbox_area": 42, "proof_launch_diff_px": 0 }],
+        "aggregate_pct_above_2_masked": 0.0003,
+        "aggregate_differing_px": 12,
+        "aggregate_mask_px": 4248368,
+        "max_delta": 3,
+        "verdict": "PASS"
+      },
+      "identical_first_attempt": {
+        "pair": "base-a → base-b",
+        "note": "would have exited 1 on the maxΔ clause alone: 7 px at maxΔ 3 in ceremony|redberyl|0, 0.0029 % of mask px. This is the reading that forced look.pixel.capture_noise, and the third launch (diag-c) reproduced base-a byte-identically at that cell, proving the delta was the capture's."
+      },
+      "falsification": {
+        "exit": 1,
+        "pair": "base-a → fals-p010",
+        "shift_rad": 0.1,
+        "aggregate_pct_above_2_masked": 95.8976,
+        "aggregate_differing_px": 4240073,
+        "aggregate_mask_px": 4421461,
+        "min_cell_pct": 84.0362,
+        "max_cell_pct": 99.0618,
+        "max_delta": 255,
+        "median_delta_worst_cell": 79,
+        "findings": 72,
+        "bite": true,
+        "verdict": "FAIL (expected) — the gate sees a 0.10 rad pose error on every one of the 24 cells"
+      }
+    }
+  },
+
+  "captures": {
+    "dir": ".hermes/evals/2026-11-28-gem-mobile-fidelity/captures",
+    "base-a": "24 cells, 3 poses (−0.30, 0.00, +0.30) × 4 stones × 2 sizes — the gate's baseline, 0 invalid",
+    "base-b": "identical recapture, independent launch — capture-noise proof launch, 0 invalid",
+    "base-c": "identical recapture, independent launch — the identical-control side, 0 invalid",
+    "fals-p010": "same cells with every tilt +0.10 rad (−0.20, +0.10, +0.40) — the falsification pair, 0 invalid",
+    "diag-c": "ceremony/redberyl only, 3 poses, independent launch — proves the base-b artefact was a capture artefact",
+    "perceptual": "16 tiles: the 2 untuned angles (tilt/yaw 0.28/0.35 and −0.35/0.90) × 4 stones × 2 sizes at 2x, baseline only"
+  }
+}

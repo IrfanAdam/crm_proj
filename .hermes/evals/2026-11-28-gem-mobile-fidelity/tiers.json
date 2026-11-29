@@ -1,0 +1,123 @@
+{
+  "plan": ".hermes/plans/2026-11-28_210000-gem-mobile-fidelity.md#phase-1",
+  "task": "Task 1 — Freeze device tiers and the proxy protocol",
+  "written": "2026-11-28T21:05:00+05:30",
+  "base_commit": "d19a60a",
+  "instrument": "prototype/gems/mobile-cost.mjs (ANGLE/Metal, headless=new, parked rig, setPixelRatio(1), 40-frame batches, 3 repeats per buffer)",
+  "note": "mid proxy_budget_ms = 16.7 / 7 = 2.3857142857142857 ms, which is BELOW the plan's literal check 'mid reads >= 2.4 ms' by 0.0142857142857143 ms (0.60 %). Not adjusted: 2.4 * 7 = 16.8, and the plan's target is 16.7 (= 1000/60 = 16.666... rounded up to one decimal). The discrepancy is the rounding of 1000/60, not an arithmetic error in this file. entry (0.3708 >= 0.37) and high (8.0 >= 8.0) both satisfy their stated checks. Phase 1/6 evidence therefore quotes mid proxy_budget_ms = 2.3857, never 2.4.",
+  "derivation": {
+    "rule": "proxy_budget_ms = target_ms / mult",
+    "meaning": "the largest M1-proxy median (ms/frame, bloom on, at the tier's drawing buffer, ratio 1) that still projects onto the tier's own frame target: phone_ms ~= fill_ms * mult + phone_fixed_ms, with phone_fixed_ms = 3.2 ms (measured js on the Mali-G52 handset). The proxy row charges the whole frame, so it is stricter than the fill-only form in Task 22 — a proxy PASS is a sufficient, not necessary, condition.",
+    "rows": {
+      "entry": "33 / 89 = 0.3707865168539326",
+      "mid": "16.7 / 7 = 2.3857142857142857",
+      "high": "8 / 1 = 8"
+    }
+  },
+  "fields": {
+    "css_box": "the ceremony gem box in CSS pixels; the size the page lays out",
+    "dpr": "the devicePixelRatio the tier renders at (its ceiling under policy); drawing_buffer = css_box * dpr, floored",
+    "drawing_buffer": "width x height of the WebGL drawing buffer actually measured (renderer.setDrawingBufferSize target)",
+    "buffer_px": "drawing_buffer.w * drawing_buffer.h",
+    "min_dpr": "the dpr the drawing_buffer is exact for — the lowest ratio at which this row's buffer, and therefore its cost, holds",
+    "target_ms": "frame budget for this tier (1000/60 = 16.7 for mid/high gate, 33 = 30 fps floor for entry)",
+    "mult": "M1-proxy -> tier multiplier applied to the fill term only",
+    "proxy_budget_ms": "target_ms / mult — printed beside every proxy timing",
+    "bloom_scale": "A-target scale as a fraction of the drawing buffer (1.0 = untouched desktop chain)",
+    "bloom_scale_b": "B-target scale as a fraction of the drawing buffer (shipped default 0.5, phone policy 0.25 — gem-bloom.js:18)",
+    "msaa": "sample count on the bloom A target",
+    "taps": "runtime entry taps (unchanged per tier; the bake replaces the march with fetches, it does not lower optics)",
+    "bounce": "runtime interior bounce count (live ships 5, hard cap 6; the offline bake runs 8 and stores the result)",
+    "bake": "runtime interior transport source: live = today's march (the default on high and entry), rad = baked radiance table, sprite = baked turntable — OPT-IN ONLY via ?gemsprite=1, never a tier default"
+  },
+  "tiers": {
+    "entry": {
+      "tier": "entry",
+      "devices": "Mali-G52 MC2 / Adreno 610 class",
+      "css_box": { "w": 310, "h": 405 },
+      "dpr": 1.5,
+      "drawing_buffer": { "w": 465, "h": 608 },
+      "buffer_px": 282720,
+      "target_ms": 33,
+      "mult": 89,
+      "proxy_budget_ms": 0.3708,
+      "proxy_budget_expr": "33 / 89",
+      "min_dpr": 1.5,
+      "bloom_scale": 1,
+      "bloom_scale_b": 0.5,
+      "msaa": 4,
+      "taps": 3,
+      "bounce": 5,
+      "bake": "live",
+      "bake_note": "sprite_opt_in: the entry default is the LIVE march, not the turntable sprite. The sprite turns on only when the URL carries ?gemsprite=1 (gemsprite=0 forces it off); no tier enables it. Cause: the Task 16 fidelity composite REJECT at matched 320 SwiftShader — weighted 0.4723 over measured weight 0.85 (missing terms as 0: 0.4014), deciding term photo 0.4286, vetoes girdle_band (24.153 % of citrine band px > 8/255 vs 2.0 % limit, max delta 194) and rim_aliasing (citrine 0.2429 px vs live 0.053 px = 4.58x, limit 1.10x); the atlas also clamps at +-0.14 rad tilt against a +-0.30 rad pose population. Evidence: composite-sprite/candidate-composite.json, composite-sprite/findings.md, DEFAULTS.md.",
+      "recorded_outcome": "PARTIAL — entry live at 465x608 projects 1.69 ms fill x 89 + 3.2 ms fixed = 153.6 ms against the 33 ms target (30 fps floor), i.e. it misses; recorded, not smoothed (plan Task 22 / F1.1 ledger fit). The 0.042 ms sprite pass at the same buffer was fast enough but the composite rejected its pixels.",
+      "mult_basis": "measured: 610 ns/px on the handset vs 6.85 ns/px on M1 = 89x"
+    },
+    "mid": {
+      "tier": "mid",
+      "devices": "Adreno 619 / Mali-G57 / A14 class",
+      "css_box": { "w": 310, "h": 405 },
+      "dpr": 1.5,
+      "drawing_buffer": { "w": 465, "h": 608 },
+      "buffer_px": 282720,
+      "target_ms": 16.7,
+      "mult": 7,
+      "proxy_budget_ms": 2.3857,
+      "proxy_budget_expr": "16.7 / 7",
+      "min_dpr": 1.5,
+      "bloom_scale": 1,
+      "bloom_scale_b": 0.5,
+      "msaa": 4,
+      "taps": 3,
+      "bounce": 5,
+      "bake": "rad",
+      "mult_basis": "published x7 proxy model"
+    },
+    "high": {
+      "tier": "high",
+      "devices": "M1-class and desktop",
+      "css_box": { "w": 310, "h": 405 },
+      "dpr": 2,
+      "drawing_buffer": { "w": 620, "h": 810 },
+      "buffer_px": 502200,
+      "target_ms": 8,
+      "mult": 1,
+      "proxy_budget_ms": 8,
+      "proxy_budget_expr": "8 / 1",
+      "min_dpr": 2,
+      "bloom_scale": 1,
+      "bloom_scale_b": 0.5,
+      "msaa": 4,
+      "taps": 3,
+      "bounce": 5,
+      "bake": "live",
+      "mult_basis": "the proxy machine itself; identity multiplier",
+      "invariant": "zero pixel change: 24/24 cells 0.000 % >2/255, zero setDrawingBufferSize calls (the ceiling is exactly today's min(dpr,2))"
+    }
+  },
+  "order": ["entry", "mid", "high"],
+  "bloom_thinning_rejected": {
+    "task": "Task 6 — Price the bloom chain on the tier (phase 2 repair round)",
+    "decision": "The bloom A target stays 1.0x the drawing buffer with samples 4 on EVERY tier. The plan's rim gate rejects 0.75 and 0.5, and bloom+comp is 0.1-0.3 ms of a 12.4 ms frame (~2 %), so thinning cannot buy resolvable time.",
+    "measurement": "rim mask = silhouette dilated 2 px minus eroded interior, diffed against the desktop halo (A 1.0 / samples 4) at the SAME buffer; limit = plan's look gate, <= 0.05 % of rim pixels >2/255",
+    "measured_against_desktop_halo": [
+      { "bloom_scale": 0.75, "msaa": 4, "rim_px_gt_2of255_pct": 32.95, "limit_pct": 0.05, "verdict": "rejected" },
+      { "bloom_scale": 0.5, "msaa": 4, "rim_px_gt_2of255_pct": 38.09, "limit_pct": 0.05, "verdict": "rejected" },
+      { "bloom_scale": 1, "msaa": 2, "rim_px_gt_2of255_pct": 10.85, "limit_pct": 0.05, "verdict": "rejected — MSAA thinning alone; never drop samples to buy a scale" }
+    ],
+    "cost_of_thinning": "bloom + composite = 0.1-0.3 ms of a 12.4 ms frame at 1.77 Mpx (about 2 %); bloom-off is not faster, so a thinner A is a look loss with no resolvable time gain",
+    "shipped": { "bloom_scale": 1, "bloom_scale_b": 0.5, "msaa": 4, "code": "gem-bloom.js restored to exact HEAD bytes (git show HEAD:src/components/GemReward/gem-bloom.js)" },
+    "bloom_scale_b_note": "bloom_scale_b reads 0.5 on every tier: that is the shipped B target on HEAD (0.25 only under ?gemphone). mid/entry match high exactly — no tier-specific B thinning — and 1 would misrecord gem-bloom.js.",
+    "table_note": "gem-perf.js tierTable keeps bloomScale: 1 and msaa: 4 for high, mid and entry; the field stays as policy metadata and now reads the shipped truth."
+  },
+  "no-bloom-on-index": "Task 5: index.html does NOT gain gem-bloom*. Its gem-boot manifest (index.html:90-93) is one flat list of 32 classic gem scripts concatenated in document order into /vendor/gem-boot.js and carries no post pass — zero bloom/composer stage and zero 'bloom' mentions; gem-occlusion.js is scheduling only (parks rigs, no pixels). Inventing a pass is out of scope, so bloom stays on gallery.html and the newly wired pitch.html, and index keeps the perf pair it already had.",
+  "shared_buffer_note": "entry and mid share one buffer, 465x608 = 282720 px (310x405 CSS at dpr 1.5) — no separate tile size exists for either; high is the same 310x405 CSS box at dpr 2 = 620x810 = 502200 px.",
+  "buffer_arithmetic": "310 * 1.5 = 465 exact; 405 * 1.5 = 607.5, carried to 608 (the plan's literal 465x608, i.e. ceiling on the height: 465 px2 more than 465x607). High: 310 * 2 = 620 and 405 * 2 = 810 exact, so 620x810 = 4 x the 310x405 CSS box and 502200 px. Neither buffer is a chosen tile size — both are the one CSS box the ceremony lays out, at the tier's ratio.",
+  "checks": {
+    "plan_literal_mid_gte_2.4": { "value": 2.3857, "pass": false },
+    "plan_literal_entry_gte_0.37": { "value": 0.3708, "pass": true },
+    "json_parse": "node -e \"JSON.parse(require('fs').readFileSync('.hermes/evals/2026-11-28-gem-mobile-fidelity/tiers.json'))\" exits 0"
+  },
+  "loadavg_at_write": [5.37451171875, 5.86181640625, 5.86962890625],
+  "phase2_rescope_hook": "REF GATE phase 1: if mid already lands under 16.7 ms at 465x608 with the shipped cap (fill * 7 + 3.2), phase 3 re-scopes to entry only and phase 5 leads. The bake values above are the plan's committed intent and are updated only by Task 14, on evidence."
+}

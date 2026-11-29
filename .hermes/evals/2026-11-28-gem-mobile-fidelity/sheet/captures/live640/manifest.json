@@ -1,0 +1,607 @@
+{
+ "tool": "scratch/gemrad-r1/sheet/capture_live.mjs (Task 15)",
+ "generated": "2026-11-29T07:52:58.996Z",
+ "sha": "d19a60a14a204fcc83091173c5e5912e8fac75ed",
+ "root": "/Users/irfan/Documents/Portfolio Redo/crm_proj",
+ "base": "http://127.0.0.1:5193",
+ "mode": "capture",
+ "scale": 2,
+ "css_box": [
+  320,
+  320
+ ],
+ "buffer": [
+  640,
+  640
+ ],
+ "render": "headless=new --use-angle=metal --enable-gpu --ignore-gpu-blocklist",
+ "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M1 Max, Unspecified Version)",
+ "mask": {
+  "rule": "abs(L(head)-L(no-gem))>6",
+  "min_px": 20000
+ },
+ "url": "/gallery.html?gem=high&gemsprite=0 (sprite tier forced off so the panel is the live trace)",
+ "poses": [
+  {
+   "tilt": -0.3,
+   "spin": 0
+  },
+  {
+   "tilt": -0.15,
+   "spin": 0
+  },
+  {
+   "tilt": 0,
+   "spin": 0
+  },
+  {
+   "tilt": 0.15,
+   "spin": 0
+  },
+  {
+   "tilt": 0.3,
+   "spin": 0
+  },
+  {
+   "tilt": 0.28,
+   "spin": 0.35
+  },
+  {
+   "tilt": -0.35,
+   "spin": 0.9
+  }
+ ],
+ "stones": [
+  "sapphire",
+  "citrine",
+  "amethyst"
+ ],
+ "captures": [
+  {
+   "id": "card-sapphire-xn030",
+   "surface": "card",
+   "stone": "sapphire",
+   "tilt": -0.3,
+   "spin": 0,
+   "t": 0,
+   "url": "http://127.0.0.1:5193/gallery.html?gem=high&gemsprite=0",
+   "buffer": [
+    640,
+    640
+   ],
+   "png": "card-sapphire-xn030.png",
+   "mask_png": "card-sapphire-xn030-mask.png",
+   "mask_px": 152237,
+   "md5": "613f320bd204d7cfe75f1b5a5b0d2763",
+   "stable": true,
+   "render_md5_a": "20a0f96d30719cba761a5be5d5eff930",
+   "render_md5_b": "20a0f96d30719cba761a5be5d5eff930",
+   "valid": true,
+   "sprite": {
+    "on": 0,
+    "ready": 0
+   },
+   "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M1 Max, Unspecified Version)"
+  },
+  {
+   "id": "card-sapphire-xn015",
+   "surface": "card",
+   "stone": "sapphire",
+   "tilt": -0.15,
+   "spin": 0,
+   "t": 0,
+   "url": "http://127.0.0.1:5193/gallery.html?gem=high&gemsprite=0",
+   "buffer": [
+    640,
+    640
+   ],
+   "png": "card-sapphire-xn015.png",
+   "mask_png": "card-sapphire-xn015-mask.png",
+   "mask_px": 141395,
+   "md5": "bed951e0bf278a779373906844849bd2",
+   "stable": true,
+   "render_md5_a": "deedcee1c364904d741c93c7228e2bcf",
+   "render_md5_b": "deedcee1c364904d741c93c7228e2bcf",
+   "valid": true,
+   "sprite": {
+    "on": 0,
+    "ready": 0
+   },
+   "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M1 Max, Unspecified Version)"
+  },
+  {
+   "id": "card-sapphire-x000",
+   "surface": "card",
+   "stone": "sapphire",
+   "tilt": 0,
+   "spin": 0,
+   "t": 0,
+   "url": "http://127.0.0.1:5193/gallery.html?gem=high&gemsprite=0",
+   "buffer": [
+    640,
+    640
+   ],
+   "png": "card-sapphire-x000.png",
+   "mask_png": "card-sapphire-x000-mask.png",
+   "mask_px": 131851,
+   "md5": "9ddf494bc931a5d78ffc87e7feea69d6",
+   "stable": true,
+   "render_md5_a": "0a702aab024953876c849c9fdd3adea6",
+   "render_md5_b": "0a702aab024953876c849c9fdd3adea6",
+   "valid": true,
+   "sprite": {
+    "on": 0,
+    "ready": 0
+   },
+   "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M1 Max, Unspecified Version)"
+  },
+  {
+   "id": "card-sapphire-x015",
+   "surface": "card",
+   "stone": "sapphire",
+   "tilt": 0.15,
+   "spin": 0,
+   "t": 0,
+   "url": "http://127.0.0.1:5193/gallery.html?gem=high&gemsprite=0",
+   "buffer": [
+    640,
+    640
+   ],
+   "png": "card-sapphire-x015.png",
+   "mask_png": "card-sapphire-x015-mask.png",
+   "mask_px": 126861,
+   "md5": "dc6f37768b2e60595ade9ce695fc24c8",
+   "stable": true,
+   "render_md5_a": "b69e33ae457950c7f55b6890a101513f",
+   "render_md5_b": "b69e33ae457950c7f55b6890a101513f",
+   "valid": true,
+   "sprite": {
+    "on": 0,
+    "ready": 0
+   },
+   "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M1 Max, Unspecified Version)"
+  },
+  {
+   "id": "card-sapphire-x030",
+   "surface": "card",
+   "stone": "sapphire",
+   "tilt": 0.3,
+   "spin": 0,
+   "t": 0,
+   "url": "http://127.0.0.1:5193/gallery.html?gem=high&gemsprite=0",
+   "buffer": [
+    640,
+    640
+   ],
+   "png": "card-sapphire-x030.png",
+   "mask_png": "card-sapphire-x030-mask.png",
+   "mask_px": 132803,
+   "md5": "ee5346974df86fb6e41f0f2d7413f5f1",
+   "stable": true,
+   "render_md5_a": "34cecbe6c98a71baf086cb90224f2ee0",
+   "render_md5_b": "34cecbe6c98a71baf086cb90224f2ee0",
+   "valid": true,
+   "sprite": {
+    "on": 0,
+    "ready": 0
+   },
+   "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M1 Max, Unspecified Version)"
+  },
+  {
+   "id": "card-sapphire-x028-y035",
+   "surface": "card",
+   "stone": "sapphire",
+   "tilt": 0.28,
+   "spin": 0.35,
+   "t": 0,
+   "url": "http://127.0.0.1:5193/gallery.html?gem=high&gemsprite=0",
+   "buffer": [
+    640,
+    640
+   ],
+   "png": "card-sapphire-x028-y035.png",
+   "mask_png": "card-sapphire-x028-y035-mask.png",
+   "mask_px": 132784,
+   "md5": "9857482533c85665f647173d73057801",
+   "stable": true,
+   "render_md5_a": "2791e8a1df681d739e57373099d6a20a",
+   "render_md5_b": "2791e8a1df681d739e57373099d6a20a",
+   "valid": true,
+   "sprite": {
+    "on": 0,
+    "ready": 0
+   },
+   "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M1 Max, Unspecified Version)"
+  },
+  {
+   "id": "card-sapphire-xn035-y090",
+   "surface": "card",
+   "stone": "sapphire",
+   "tilt": -0.35,
+   "spin": 0.9,
+   "t": 0,
+   "url": "http://127.0.0.1:5193/gallery.html?gem=high&gemsprite=0",
+   "buffer": [
+    640,
+    640
+   ],
+   "png": "card-sapphire-xn035-y090.png",
+   "mask_png": "card-sapphire-xn035-y090-mask.png",
+   "mask_px": 157304,
+   "md5": "1b982ed3648fe81e3aac3a55e578b3b7",
+   "stable": true,
+   "render_md5_a": "178793d0bf67356f4eee1ca1999baad1",
+   "render_md5_b": "178793d0bf67356f4eee1ca1999baad1",
+   "valid": true,
+   "sprite": {
+    "on": 0,
+    "ready": 0
+   },
+   "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M1 Max, Unspecified Version)"
+  },
+  {
+   "id": "card-citrine-xn030",
+   "surface": "card",
+   "stone": "citrine",
+   "tilt": -0.3,
+   "spin": 0,
+   "t": 0,
+   "url": "http://127.0.0.1:5193/gallery.html?gem=high&gemsprite=0",
+   "buffer": [
+    640,
+    640
+   ],
+   "png": "card-citrine-xn030.png",
+   "mask_png": "card-citrine-xn030-mask.png",
+   "mask_px": 150351,
+   "md5": "0a61d04c07a73c518c37c35226ea1e64",
+   "stable": true,
+   "render_md5_a": "95622201426e1d501dd27dc900451d04",
+   "render_md5_b": "95622201426e1d501dd27dc900451d04",
+   "valid": true,
+   "sprite": {
+    "on": 0,
+    "ready": 0
+   },
+   "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M1 Max, Unspecified Version)"
+  },
+  {
+   "id": "card-citrine-xn015",
+   "surface": "card",
+   "stone": "citrine",
+   "tilt": -0.15,
+   "spin": 0,
+   "t": 0,
+   "url": "http://127.0.0.1:5193/gallery.html?gem=high&gemsprite=0",
+   "buffer": [
+    640,
+    640
+   ],
+   "png": "card-citrine-xn015.png",
+   "mask_png": "card-citrine-xn015-mask.png",
+   "mask_px": 139339,
+   "md5": "a2fb7b5897b7e36ca406a7c731d03f57",
+   "stable": true,
+   "render_md5_a": "896ab0881d3cab21e2e5b4867e395f58",
+   "render_md5_b": "896ab0881d3cab21e2e5b4867e395f58",
+   "valid": true,
+   "sprite": {
+    "on": 0,
+    "ready": 0
+   },
+   "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M1 Max, Unspecified Version)"
+  },
+  {
+   "id": "card-citrine-x000",
+   "surface": "card",
+   "stone": "citrine",
+   "tilt": 0,
+   "spin": 0,
+   "t": 0,
+   "url": "http://127.0.0.1:5193/gallery.html?gem=high&gemsprite=0",
+   "buffer": [
+    640,
+    640
+   ],
+   "png": "card-citrine-x000.png",
+   "mask_png": "card-citrine-x000-mask.png",
+   "mask_px": 130599,
+   "md5": "226a5f2764be768e5e10a04ef36ced9b",
+   "stable": true,
+   "render_md5_a": "1699f4f40e719128c4174cc6caa599eb",
+   "render_md5_b": "1699f4f40e719128c4174cc6caa599eb",
+   "valid": true,
+   "sprite": {
+    "on": 0,
+    "ready": 0
+   },
+   "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M1 Max, Unspecified Version)"
+  },
+  {
+   "id": "card-citrine-x015",
+   "surface": "card",
+   "stone": "citrine",
+   "tilt": 0.15,
+   "spin": 0,
+   "t": 0,
+   "url": "http://127.0.0.1:5193/gallery.html?gem=high&gemsprite=0",
+   "buffer": [
+    640,
+    640
+   ],
+   "png": "card-citrine-x015.png",
+   "mask_png": "card-citrine-x015-mask.png",
+   "mask_px": 126847,
+   "md5": "1b39a5c064558be9c284d9a73c2593bf",
+   "stable": true,
+   "render_md5_a": "568c8729d23033621759956498221b19",
+   "render_md5_b": "568c8729d23033621759956498221b19",
+   "valid": true,
+   "sprite": {
+    "on": 0,
+    "ready": 0
+   },
+   "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M1 Max, Unspecified Version)"
+  },
+  {
+   "id": "card-citrine-x030",
+   "surface": "card",
+   "stone": "citrine",
+   "tilt": 0.3,
+   "spin": 0,
+   "t": 0,
+   "url": "http://127.0.0.1:5193/gallery.html?gem=high&gemsprite=0",
+   "buffer": [
+    640,
+    640
+   ],
+   "png": "card-citrine-x030.png",
+   "mask_png": "card-citrine-x030-mask.png",
+   "mask_px": 132412,
+   "md5": "43aae00f7144ab14e969fd3c05f76f55",
+   "stable": true,
+   "render_md5_a": "c1365a194d093fc3cc52faf779e7ac41",
+   "render_md5_b": "c1365a194d093fc3cc52faf779e7ac41",
+   "valid": true,
+   "sprite": {
+    "on": 0,
+    "ready": 0
+   },
+   "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M1 Max, Unspecified Version)"
+  },
+  {
+   "id": "card-citrine-x028-y035",
+   "surface": "card",
+   "stone": "citrine",
+   "tilt": 0.28,
+   "spin": 0.35,
+   "t": 0,
+   "url": "http://127.0.0.1:5193/gallery.html?gem=high&gemsprite=0",
+   "buffer": [
+    640,
+    640
+   ],
+   "png": "card-citrine-x028-y035.png",
+   "mask_png": "card-citrine-x028-y035-mask.png",
+   "mask_px": 133176,
+   "md5": "2cce1e79a58a6734a646e1ab983f3716",
+   "stable": true,
+   "render_md5_a": "221461952343c50a5373940701b70c92",
+   "render_md5_b": "221461952343c50a5373940701b70c92",
+   "valid": true,
+   "sprite": {
+    "on": 0,
+    "ready": 0
+   },
+   "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M1 Max, Unspecified Version)"
+  },
+  {
+   "id": "card-citrine-xn035-y090",
+   "surface": "card",
+   "stone": "citrine",
+   "tilt": -0.35,
+   "spin": 0.9,
+   "t": 0,
+   "url": "http://127.0.0.1:5193/gallery.html?gem=high&gemsprite=0",
+   "buffer": [
+    640,
+    640
+   ],
+   "png": "card-citrine-xn035-y090.png",
+   "mask_png": "card-citrine-xn035-y090-mask.png",
+   "mask_px": 154912,
+   "md5": "1cac8cd621a373f56e307aa5e18d4fad",
+   "stable": true,
+   "render_md5_a": "44f340d572652ce3bddeb4d5e6cf55ec",
+   "render_md5_b": "44f340d572652ce3bddeb4d5e6cf55ec",
+   "valid": true,
+   "sprite": {
+    "on": 0,
+    "ready": 0
+   },
+   "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M1 Max, Unspecified Version)"
+  },
+  {
+   "id": "card-amethyst-xn030",
+   "surface": "card",
+   "stone": "amethyst",
+   "tilt": -0.3,
+   "spin": 0,
+   "t": 0,
+   "url": "http://127.0.0.1:5193/gallery.html?gem=high&gemsprite=0",
+   "buffer": [
+    640,
+    640
+   ],
+   "png": "card-amethyst-xn030.png",
+   "mask_png": "card-amethyst-xn030-mask.png",
+   "mask_px": 150691,
+   "md5": "40173c5ba98938545978bffc53ea75a1",
+   "stable": true,
+   "render_md5_a": "dd66dda881350193d4d0dd90b0e21da5",
+   "render_md5_b": "dd66dda881350193d4d0dd90b0e21da5",
+   "valid": true,
+   "sprite": {
+    "on": 0,
+    "ready": 0
+   },
+   "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M1 Max, Unspecified Version)"
+  },
+  {
+   "id": "card-amethyst-xn015",
+   "surface": "card",
+   "stone": "amethyst",
+   "tilt": -0.15,
+   "spin": 0,
+   "t": 0,
+   "url": "http://127.0.0.1:5193/gallery.html?gem=high&gemsprite=0",
+   "buffer": [
+    640,
+    640
+   ],
+   "png": "card-amethyst-xn015.png",
+   "mask_png": "card-amethyst-xn015-mask.png",
+   "mask_px": 139793,
+   "md5": "8abdd491d5e92ecefd4a5a126e3ee5d9",
+   "stable": true,
+   "render_md5_a": "da0506dfdc4659fb50cedd4b62386a6e",
+   "render_md5_b": "da0506dfdc4659fb50cedd4b62386a6e",
+   "valid": true,
+   "sprite": {
+    "on": 0,
+    "ready": 0
+   },
+   "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M1 Max, Unspecified Version)"
+  },
+  {
+   "id": "card-amethyst-x000",
+   "surface": "card",
+   "stone": "amethyst",
+   "tilt": 0,
+   "spin": 0,
+   "t": 0,
+   "url": "http://127.0.0.1:5193/gallery.html?gem=high&gemsprite=0",
+   "buffer": [
+    640,
+    640
+   ],
+   "png": "card-amethyst-x000.png",
+   "mask_png": "card-amethyst-x000-mask.png",
+   "mask_px": 132307,
+   "md5": "e982d622a4aa72132b97036009078570",
+   "stable": true,
+   "render_md5_a": "ccc806e3b19d02ef267f43abcf930ee2",
+   "render_md5_b": "ccc806e3b19d02ef267f43abcf930ee2",
+   "valid": true,
+   "sprite": {
+    "on": 0,
+    "ready": 0
+   },
+   "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M1 Max, Unspecified Version)"
+  },
+  {
+   "id": "card-amethyst-x015",
+   "surface": "card",
+   "stone": "amethyst",
+   "tilt": 0.15,
+   "spin": 0,
+   "t": 0,
+   "url": "http://127.0.0.1:5193/gallery.html?gem=high&gemsprite=0",
+   "buffer": [
+    640,
+    640
+   ],
+   "png": "card-amethyst-x015.png",
+   "mask_png": "card-amethyst-x015-mask.png",
+   "mask_px": 127182,
+   "md5": "a401e46a676eb5ffe502ecfa5867ce0c",
+   "stable": true,
+   "render_md5_a": "3704c69ecbbababf22d04fd671e268ae",
+   "render_md5_b": "3704c69ecbbababf22d04fd671e268ae",
+   "valid": true,
+   "sprite": {
+    "on": 0,
+    "ready": 0
+   },
+   "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M1 Max, Unspecified Version)"
+  },
+  {
+   "id": "card-amethyst-x030",
+   "surface": "card",
+   "stone": "amethyst",
+   "tilt": 0.3,
+   "spin": 0,
+   "t": 0,
+   "url": "http://127.0.0.1:5193/gallery.html?gem=high&gemsprite=0",
+   "buffer": [
+    640,
+    640
+   ],
+   "png": "card-amethyst-x030.png",
+   "mask_png": "card-amethyst-x030-mask.png",
+   "mask_px": 133163,
+   "md5": "c19391366e946296d5392f08844b36a4",
+   "stable": true,
+   "render_md5_a": "0b384d630a50619e9bb09f76428bd14a",
+   "render_md5_b": "0b384d630a50619e9bb09f76428bd14a",
+   "valid": true,
+   "sprite": {
+    "on": 0,
+    "ready": 0
+   },
+   "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M1 Max, Unspecified Version)"
+  },
+  {
+   "id": "card-amethyst-x028-y035",
+   "surface": "card",
+   "stone": "amethyst",
+   "tilt": 0.28,
+   "spin": 0.35,
+   "t": 0,
+   "url": "http://127.0.0.1:5193/gallery.html?gem=high&gemsprite=0",
+   "buffer": [
+    640,
+    640
+   ],
+   "png": "card-amethyst-x028-y035.png",
+   "mask_png": "card-amethyst-x028-y035-mask.png",
+   "mask_px": 134139,
+   "md5": "45bcb53acb073dcf7a330c7bc8e2f70e",
+   "stable": true,
+   "render_md5_a": "472c654b15b8f0a04b6c4528f2d49bf3",
+   "render_md5_b": "472c654b15b8f0a04b6c4528f2d49bf3",
+   "valid": true,
+   "sprite": {
+    "on": 0,
+    "ready": 0
+   },
+   "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M1 Max, Unspecified Version)"
+  },
+  {
+   "id": "card-amethyst-xn035-y090",
+   "surface": "card",
+   "stone": "amethyst",
+   "tilt": -0.35,
+   "spin": 0.9,
+   "t": 0,
+   "url": "http://127.0.0.1:5193/gallery.html?gem=high&gemsprite=0",
+   "buffer": [
+    640,
+    640
+   ],
+   "png": "card-amethyst-xn035-y090.png",
+   "mask_png": "card-amethyst-xn035-y090-mask.png",
+   "mask_px": 156196,
+   "md5": "af0c7fd0ce012bbb30e131ffcf7f5350",
+   "stable": true,
+   "render_md5_a": "e4f653d8591632d92528ea6af8973319",
+   "render_md5_b": "e4f653d8591632d92528ea6af8973319",
+   "valid": true,
+   "sprite": {
+    "on": 0,
+    "ready": 0
+   },
+   "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M1 Max, Unspecified Version)"
+  }
+ ]
+}

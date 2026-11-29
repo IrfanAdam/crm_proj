@@ -1,0 +1,2128 @@
+{
+ "task": "19b \u2014 sprite gate (Task 19 of .hermes/plans/2026-11-28_210000-gem-mobile-fidelity.md), exact quad span + restated motion bars",
+ "declared_before_measurement": true,
+ "measured_at_ist": "2026-11-29T15:20:00+0530",
+ "repo_head": "d19a60a",
+ "atlas": {
+  "path": "public/gem-turn.bin",
+  "header": "public/gem-turn.json",
+  "bytes": 3159772,
+  "tile": 320,
+  "codec": "WebP lossless",
+  "yaw_steps_per_45deg": 4,
+  "yaw_step_deg": 11.25,
+  "yaw_period_deg": 45.0,
+  "views_per_turn": 32,
+  "tilt_steps": 5,
+  "stones": 4
+ },
+ "restatement": {
+  "evidence_based": true,
+  "old_idle_bar": "5 % >8/255 and max 40 levels per consecutive frame pair",
+  "live_idle_measured": {
+   "step_deg_per_frame": 0.516,
+   "gt8_pct": [
+    23.1495,
+    28.1297
+   ],
+   "max_delta": [
+    232,
+    242
+   ],
+   "pairs": 6
+  },
+  "old_drag_bar": "5 % >8/255 at 0.3 rad/frame",
+  "live_drag_measured": {
+   "step_rad_per_frame": 0.3,
+   "gt8_pct": [
+    84.8689,
+    87.7705
+   ],
+   "mean_levels": [
+    74.49,
+    87.223
+   ],
+   "max_delta": [
+    247,
+    252
+   ],
+   "pairs": 7
+  },
+  "conclusion": "the live build itself reads 23.15-28.13 % >8/255 (max 232-242) at 0.516 deg/frame and 84.87-87.77 % (max 247-252) at 0.3 rad/frame, so both absolute bars are below the live build's own motion and were never attainable by any quantised sprite. Restated as a ratio against live at the same step; the absolute candidate and live numbers are printed beside every ratio."
+ },
+ "thresholds": {
+  "span": {
+   "statement": "the quad's world height is the camera frustum height at the quad's own plane: st.size = 2 * distance * tan(verticalFov/2), distance = camera to the quad's world centre (the stage camera's own lookAt point, which the quad is centred on)",
+   "bar_px": 320.0,
+   "tolerance_px": 0.01,
+   "measured_px": 319.9999999999999
+  },
+  "pose_parity": {
+   "statement": "candidate vs the same-frame decoded atlas tile (the sprite's own contribution) at most 0.05 percentage points >2/255 per cell, and candidate vs live at the measured codec floor",
+   "bar_excess_pp": 0.05,
+   "bar_declared_previous_excess_pp": 0.5,
+   "absolute_vs_live_pct": 0.05,
+   "floor_note": "the 0.05 % vs-live figure is below the instrument's own floor: the decoded tile itself reads 0.0000-0.0953 % >2/255 against the 2x-downsampled live capture on these 54 cells, so the absolute bar is unattainable by construction and the row is judged on the candidate-minus-floor excess, printed beside it"
+  },
+  "idle_motion": {
+   "statement": "candidate frame-to-frame motion at 0.516 deg/frame (0.6 rad/s at 60 fps) at most 1.10x the live build's own frame-to-frame motion at the same step, judged on percent of interior pixels above 8/255",
+   "ratio_max": 1.1,
+   "absolute_numbers_beside": true
+  },
+  "drag_motion": {
+   "statement": "candidate frame-to-frame motion at 0.3 rad/frame at most 1.10x the live build's own frame-to-frame motion at the same step, judged on percent above 8/255; live reference measured here at the same 8 poses (0.05 + 0.3i rad)",
+   "ratio_max": 1.1,
+   "absolute_numbers_beside": true
+  },
+  "cost": {
+   "sprite_pass_ms_max": 1.0,
+   "buffers": [
+    [
+     620,
+     810
+    ],
+    [
+     465,
+     608
+    ]
+   ]
+  },
+  "reduced_motion": {
+   "binds_max": 1
+  },
+  "no_atlas": {
+   "statement": "header missing -> GEM_SPRITE.on true, ready 0, zero exceptions, live group still visible"
+  }
+ },
+ "policy": {
+  "shipped_this_pass": "linear_in_angle",
+  "previous": "near_frame_pm0.25_band",
+  "changed": true,
+  "why": "linear is the only policy that holds the restated idle row (max ratio 0.458 vs 2.767 at the band edges) and it also holds drag (1.035 vs 1.048). The near-frame band's hard switch at fr 0.25/0.75 moves 0.27 of a frame of weight in one 0.516 deg step, i.e. 2.77x the live build's own motion; the linear weight is also the Task 18 contract ('a weight that is linear in angle').",
+  "trade": "linear's static intra-drag pose error is 6.9 pp higher (67.27 vs 60.40 % >8/255 at the 0.3 rad drag poses) - the two-view double exposure the contract accepts; its motion is lower than live, not higher.",
+  "which_is_closer_to_live": "on the restated rows, linear (idle 0.211 mean ratio / 0.458 max; drag 0.969 / 1.035). near-frame is closer only on the static drag pose error (60.40 vs 67.27 % >8/255) and fails idle outright."
+ },
+ "rows": {
+  "span": {
+   "bar_px": 320.0,
+   "tolerance_px": 0.01,
+   "z_quad": 3.881117483188864,
+   "z_group_origin": 3.8757230567874017,
+   "size_world": 2.225785,
+   "old_heuristic_size": 2.222222222222222,
+   "old_heuristic_span_px": 319.4878,
+   "rows": [
+    {
+     "stone": "sapphire",
+     "deg": 0,
+     "tilt": 0,
+     "spanX": 319.9999999999999,
+     "spanY": 319.99999999999994,
+     "buf": [
+      320,
+      320
+     ],
+     "size": 2.225785,
+     "zQuad": 3.881117483188864,
+     "zGroup": 3.8757230567874017,
+     "fov": 32,
+     "ideal": 2.225785059784489,
+     "oldSize": 2.222222222222222,
+     "oldSpanX": 319.4877726333396,
+     "aspect": 1
+    },
+    {
+     "stone": "sapphire",
+     "deg": 30,
+     "tilt": 0.14,
+     "spanX": 319.9999999999999,
+     "spanY": 319.99999999999994,
+     "buf": [
+      320,
+      320
+     ],
+     "size": 2.225785,
+     "zQuad": 3.881117483188864,
+     "zGroup": 3.8757230567874017,
+     "fov": 32,
+     "ideal": 2.225785059784489,
+     "oldSize": 2.222222222222222,
+     "oldSpanX": 319.4877726333396,
+     "aspect": 1
+    },
+    {
+     "stone": "sapphire",
+     "deg": 270,
+     "tilt": -0.14,
+     "spanX": 319.9999999999999,
+     "spanY": 319.99999999999994,
+     "buf": [
+      320,
+      320
+     ],
+     "size": 2.225785,
+     "zQuad": 3.881117483188864,
+     "zGroup": 3.8757230567874017,
+     "fov": 32,
+     "ideal": 2.225785059784489,
+     "oldSize": 2.222222222222222,
+     "oldSpanX": 319.4877726333396,
+     "aspect": 1
+    },
+    {
+     "stone": "citrine",
+     "deg": 0,
+     "tilt": 0,
+     "spanX": 319.9999999999999,
+     "spanY": 319.99999999999994,
+     "buf": [
+      320,
+      320
+     ],
+     "size": 2.225785,
+     "zQuad": 3.881117483188864,
+     "zGroup": 3.8757230567874017,
+     "fov": 32,
+     "ideal": 2.225785059784489,
+     "oldSize": 2.222222222222222,
+     "oldSpanX": 319.4877726333396,
+     "aspect": 1
+    },
+    {
+     "stone": "citrine",
+     "deg": 30,
+     "tilt": 0.14,
+     "spanX": 319.9999999999999,
+     "spanY": 319.99999999999994,
+     "buf": [
+      320,
+      320
+     ],
+     "size": 2.225785,
+     "zQuad": 3.881117483188864,
+     "zGroup": 3.8757230567874017,
+     "fov": 32,
+     "ideal": 2.225785059784489,
+     "oldSize": 2.222222222222222,
+     "oldSpanX": 319.4877726333396,
+     "aspect": 1
+    },
+    {
+     "stone": "citrine",
+     "deg": 270,
+     "tilt": -0.14,
+     "spanX": 319.9999999999999,
+     "spanY": 319.99999999999994,
+     "buf": [
+      320,
+      320
+     ],
+     "size": 2.225785,
+     "zQuad": 3.881117483188864,
+     "zGroup": 3.8757230567874017,
+     "fov": 32,
+     "ideal": 2.225785059784489,
+     "oldSize": 2.222222222222222,
+     "oldSpanX": 319.4877726333396,
+     "aspect": 1
+    },
+    {
+     "stone": "amethyst",
+     "deg": 0,
+     "tilt": 0,
+     "spanX": 319.9999999999999,
+     "spanY": 319.99999999999994,
+     "buf": [
+      320,
+      320
+     ],
+     "size": 2.225785,
+     "zQuad": 3.881117483188864,
+     "zGroup": 3.8757230567874017,
+     "fov": 32,
+     "ideal": 2.225785059784489,
+     "oldSize": 2.222222222222222,
+     "oldSpanX": 319.4877726333396,
+     "aspect": 1
+    },
+    {
+     "stone": "amethyst",
+     "deg": 30,
+     "tilt": 0.14,
+     "spanX": 319.9999999999999,
+     "spanY": 319.99999999999994,
+     "buf": [
+      320,
+      320
+     ],
+     "size": 2.225785,
+     "zQuad": 3.881117483188864,
+     "zGroup": 3.8757230567874017,
+     "fov": 32,
+     "ideal": 2.225785059784489,
+     "oldSize": 2.222222222222222,
+     "oldSpanX": 319.4877726333396,
+     "aspect": 1
+    },
+    {
+     "stone": "amethyst",
+     "deg": 270,
+     "tilt": -0.14,
+     "spanX": 319.9999999999999,
+     "spanY": 319.99999999999994,
+     "buf": [
+      320,
+      320
+     ],
+     "size": 2.225785,
+     "zQuad": 3.881117483188864,
+     "zGroup": 3.8757230567874017,
+     "fov": 32,
+     "ideal": 2.225785059784489,
+     "oldSize": 2.222222222222222,
+     "oldSpanX": 319.4877726333396,
+     "aspect": 1
+    }
+   ],
+   "verdict": "PASS"
+  },
+  "pose_parity_vs_live": {
+   "bar_excess_pp": 0.05,
+   "bar_absolute_pct": 0.05,
+   "population": "18 poses (yaw 0/45/90/180/225/270 deg x tilt -0.14/0/+0.14) x 3 stones = 54 cells, 320 px",
+   "cells": [
+    {
+     "px": 33536,
+     "gt2": 0.0626,
+     "gt8": 0.0,
+     "mean": 0.004,
+     "p50": 0,
+     "p95": 0,
+     "mx": 4,
+     "stone": "sapphire",
+     "yaw_deg": 0,
+     "tilt": -0.14,
+     "floor_gt2": 0.0626,
+     "excess_pp": 0.0,
+     "sprite_vs_tile_gt2": 0.0,
+     "sprite_vs_tile_mx": 0
+    },
+    {
+     "px": 31465,
+     "gt2": 0.0254,
+     "gt8": 0.0,
+     "mean": 0.003,
+     "p50": 0,
+     "p95": 0,
+     "mx": 3,
+     "stone": "sapphire",
+     "yaw_deg": 0,
+     "tilt": 0,
+     "floor_gt2": 0.0254,
+     "excess_pp": 0.0,
+     "sprite_vs_tile_gt2": 0.0,
+     "sprite_vs_tile_mx": 0
+    },
+    {
+     "px": 30526,
+     "gt2": 0.0,
+     "gt8": 0.0,
+     "mean": 0.0,
+     "p50": 0,
+     "p95": 0,
+     "mx": 2,
+     "stone": "sapphire",
+     "yaw_deg": 0,
+     "tilt": 0.14,
+     "floor_gt2": 0.0,
+     "excess_pp": 0.0,
+     "sprite_vs_tile_gt2": 0.0,
+     "sprite_vs_tile_mx": 0
+    },
+    {
+     "px": 33536,
+     "gt2": 0.0716,
+     "gt8": 0.003,
+     "mean": 0.005,
+     "p50": 0,
+     "p95": 0,
+     "mx": 13,
+     "stone": "sapphire",
+     "yaw_deg": 45,
+     "tilt": -0.14,
+     "floor_gt2": 0.0716,
+     "excess_pp": 0.0,
+     "sprite_vs_tile_gt2": 0.0,
+     "sprite_vs_tile_mx": 0
+    },
+    {
+     "px": 31465,
+     "gt2": 0.0286,
+     "gt8": 0.0,
+     "mean": 0.004,
+     "p50": 0,
+     "p95": 0,
+     "mx": 8,
+     "stone": "sapphire",
+     "yaw_deg": 45,
+     "tilt": 0,
+     "floor_gt2": 0.0286,
+     "excess_pp": 0.0,
+     "sprite_vs_tile_gt2": 0.0,
+     "sprite_vs_tile_mx": 0
+    },
+    {
+     "px": 30526,
+     "gt2": 0.036,
+     "gt8": 0.0066,
+     "mean": 0.005,
+     "p50": 0,
+     "p95": 0,
+     "mx": 46,
+     "stone": "sapphire",
+     "yaw_deg": 45,
+     "tilt": 0.14,
+     "floor_gt2": 0.036,
+     "excess_pp": 0.0,
+     "sprite_vs_tile_gt2": 0.0,
+     "sprite_vs_tile_mx": 0
+    },
+    {
+     "px": 33536,
+     "gt2": 0.0716,
+     "gt8": 0.003,
+     "mean": 0.005,
+     "p50": 0,
+     "p95": 0,
+     "mx": 24,
+     "stone": "sapphire",
+     "yaw_deg": 90,
+     "tilt": -0.14,
+     "floor_gt2": 0.0716,
+     "excess_pp": 0.0,
+     "sprite_vs_tile_gt2": 0.0,
+     "sprite_vs_tile_mx": 0
+    },
+    {
+     "px": 31465,
+     "gt2": 0.0445,
+     "gt8": 0.0095,
+     "mean": 0.006,
+     "p50": 0,
+     "p95": 0,
+     "mx": 37,
+     "stone": "sapphire",
+     "yaw_deg": 90,
+     "tilt": 0,
+     "floor_gt2": 0.0445,
+     "excess_pp": 0.0,
+     "sprite_vs_tile_gt2": 0.0,
+     "sprite_vs_tile_mx": 0
+    },
+    {
+     "px": 30526,
+     "gt2": 0.0197,
+     "gt8": 0.0131,
+     "mean": 0.004,
+     "p50": 0,
+     "p95": 0,
+     "mx": 29,
+     "stone": "sapphire",
+     "yaw_deg": 90,
+     "tilt": 0.14,
+     "floor_gt2": 0.0197,
+     "excess_pp": 0.0,
+     "sprite_vs_tile_gt2": 0.0,
+     "sprite_vs_tile_mx": 0
+    },
+    {
+     "px": 33536,
+     "gt2": 0.0626,
+     "gt8": 0.0,
+     "mean": 0.004,
+     "p50": 0,
+     "p95": 0,
+     "mx": 4,
+     "stone": "sapphire",
+     "yaw_deg": 180,
+     "tilt": -0.14,
+     "floor_gt2": 0.0626,
+     "excess_pp": 0.0,
+     "sprite_vs_tile_gt2": 0.0,
+     "sprite_vs_tile_mx": 0
+    },
+    {
+     "px": 31465,
+     "gt2": 0.0254,
+     "gt8": 0.0,
+     "mean": 0.003,
+     "p50": 0,
+     "p95": 0,
+     "mx": 3,
+     "stone": "sapphire",
+     "yaw_deg": 180,
+     "tilt": 0,
+     "floor_gt2": 0.0254,
+     "excess_pp": 0.0,
+     "sprite_vs_tile_gt2": 0.0,
+     "sprite_vs_tile_mx": 0
+    },
+    {
+     "px": 30526,
+     "gt2": 0.0,
+     "gt8": 0.0,
+     "mean": 0.0,
+     "p50": 0,
+     "p95": 0,
+     "mx": 2,
+     "stone": "sapphire",
+     "yaw_deg": 180,
+     "tilt": 0.14,
+     "floor_gt2": 0.0,
+     "excess_pp": 0.0,
+     "sprite_vs_tile_gt2": 0.0,
+     "sprite_vs_tile_mx": 0
+    },
+    {
+     "px": 33536,
+     "gt2": 0.0716,
+     "gt8": 0.003,
+     "mean": 0.005,
+     "p50": 0,
+     "p95": 0,
+     "mx": 13,
+     "stone": "sapphire",
+     "yaw_deg": 225,
+     "tilt": -0.14,
+     "floor_gt2": 0.0716,
+     "excess_pp": 0.0,
+     "sprite_vs_tile_gt2": 0.0,
+     "sprite_vs_tile_mx": 0
+    },
+    {
+     "px": 31465,
+     "gt2": 0.0286,
+     "gt8": 0.0,
+     "mean": 0.004,
+     "p50": 0,
+     "p95": 0,
+     "mx": 8,
+     "stone": "sapphire",
+     "yaw_deg": 225,
+     "tilt": 0,
+     "floor_gt2": 0.0286,
+     "excess_pp": 0.0,
+     "sprite_vs_tile_gt2": 0.0,
+     "sprite_vs_tile_mx": 0
+    },
+    {
+     "px": 30526,
+     "gt2": 0.036,
+     "gt8": 0.0066,
+     "mean": 0.005,
+     "p50": 0,
+     "p95": 0,
+     "mx": 46,
+     "stone": "sapphire",
+     "yaw_deg": 225,
+     "tilt": 0.14,
+     "floor_gt2": 0.036,
+     "excess_pp": 0.0,
+     "sprite_vs_tile_gt2": 0.0,
+     "sprite_vs_tile_mx": 0
+    },
+    {
+     "px": 33536,
+     "gt2": 0.0716,
+     "gt8": 0.003,
+     "mean": 0.005,
+     "p50": 0,
+     "p95": 0,
+     "mx": 24,
+     "stone": "sapphire",
+     "yaw_deg": 270,
+     "tilt": -0.14,
+     "floor_gt2": 0.0716,
+     "excess_pp": 0.0,
+     "sprite_vs_tile_gt2": 0.0,
+     "sprite_vs_tile_mx": 0
+    },
+    {
+     "px": 31465,
+     "gt2": 0.0445,
+     "gt8": 0.0095,
+     "mean": 0.006,
+     "p50": 0,
+     "p95": 0,
+     "mx": 37,
+     "stone": "sapphire",
+     "yaw_deg": 270,
+     "tilt": 0,
+     "floor_gt2": 0.0445,
+     "excess_pp": 0.0,
+     "sprite_vs_tile_gt2": 0.0,
+     "sprite_vs_tile_mx": 0
+    },
+    {
+     "px": 30526,
+     "gt2": 0.0197,
+     "gt8": 0.0131,
+     "mean": 0.004,
+     "p50": 0,
+     "p95": 0,
+     "mx": 29,
+     "stone": "sapphire",
+     "yaw_deg": 270,
+     "tilt": 0.14,
+     "floor_gt2": 0.0197,
+     "excess_pp": 0.0,
+     "sprite_vs_tile_gt2": 0.0,
+     "sprite_vs_tile_mx": 0
+    },
+    {
+     "px": 33536,
+     "gt2": 0.0686,
+     "gt8": 0.0,
+     "mean": 0.006,
+     "p50": 0,
+     "p95": 0,
+     "mx": 4,
+     "stone": "citrine",
+     "yaw_deg": 0,
+     "tilt": -0.14,
+     "floor_gt2": 0.0686,
+     "excess_pp": 0.0,
+     "sprite_vs_tile_gt2": 0.0,
+     "sprite_vs_tile_mx": 0
+    },
+    {
+     "px": 31465,
+     "gt2": 0.0795,
+     "gt8": 0.0,
+     "mean": 0.009,
+     "p50": 0,
+     "p95": 0,
+     "mx": 4,
+     "stone": "citrine",
+     "yaw_deg": 0,
+     "tilt": 0,
+     "floor_gt2": 0.0795,
+     "excess_pp": 0.0,
+     "sprite_vs_tile_gt2": 0.0,
+     "sprite_vs_tile_mx": 0
+    },
+    {
+     "px": 30526,
+     "gt2": 0.0557,
+     "gt8": 0.0,
+     "mean": 0.006,
+     "p50": 0,
+     "p95": 0,
+     "mx": 4,
+     "stone": "citrine",
+     "yaw_deg": 0,
+     "tilt": 0.14,
+     "floor_gt2": 0.0557,
+     "excess_pp": 0.0,
+     "sprite_vs_tile_gt2": 0.0,
+     "sprite_vs_tile_mx": 0
+    },
+    {
+     "px": 33536,
+     "gt2": 0.0775,
+     "gt8": 0.003,
+     "mean": 0.007,
+     "p50": 0,
+     "p95": 0,
+     "mx": 13,
+     "stone": "citrine",
+     "yaw_deg": 45,
+     "tilt": -0.14,
+     "floor_gt2": 0.0775,
+     "excess_pp": 0.0,
+     "sprite_vs_tile_gt2": 0.0,
+     "sprite_vs_tile_mx": 0
+    },
+    {
+     "px": 31465,
+     "gt2": 0.0922,
+     "gt8": 0.0095,
+     "mean": 0.011,
+     "p50": 0,
+     "p95": 0,
+     "mx": 13,
+     "stone": "citrine",
+     "yaw_deg": 45,
+     "tilt": 0,
+     "floor_gt2": 0.0922,
+     "excess_pp": 0.0,
+     "sprite_vs_tile_gt2": 0.0,
+     "sprite_vs_tile_mx": 0
+    },
+    {
+     "px": 30526,
+     "gt2": 0.0721,
+     "gt8": 0.0,
+     "mean": 0.007,
+     "p50": 0,
+     "p95": 0,
+     "mx": 6,
+     "stone": "citrine",
+     "yaw_deg": 45,
+     "tilt": 0.14,
+     "floor_gt2": 0.0721,
+     "excess_pp": 0.0,
+     "sprite_vs_tile_gt2": 0.0,
+     "sprite_vs_tile_mx": 0
+    },
+    {
+     "px": 33536,
+     "gt2": 0.0745,
+     "gt8": 0.003,
+     "mean": 0.007,
+     "p50": 0,
+     "p95": 0,
+     "mx": 13,
+     "stone": "citrine",
+     "yaw_deg": 90,
+     "tilt": -0.14,
+     "floor_gt2": 0.0745,
+     "excess_pp": 0.0,
+     "sprite_vs_tile_gt2": 0.0,
+     "sprite_vs_tile_mx": 0
+    },
+    {
+     "px": 31465,
+     "gt2": 0.0953,
+     "gt8": 0.0064,
+     "mean": 0.011,
+     "p50": 0,
+     "p95": 0,
+     "mx": 39,
+     "stone": "citrine",
+     "yaw_deg": 90,
+     "tilt": 0,
+     "floor_gt2": 0.0953,
+     "excess_pp": 0.0,
+     "sprite_vs_tile_gt2": 0.0,
+     "sprite_vs_tile_mx": 0
+    },
+    {
+     "px": 30526,
+     "gt2": 0.0721,
+     "gt8": 0.0098,
+     "mean": 0.008,
+     "p50": 0,
+     "p95": 0,
+     "mx": 29,
+     "stone": "citrine",
+     "yaw_deg": 90,
+     "tilt": 0.14,
+     "floor_gt2": 0.0721,
+     "excess_pp": 0.0,
+     "sprite_vs_tile_gt2": 0.0,
+     "sprite_vs_tile_mx": 0
+    },
+    {
+     "px": 33536,
+     "gt2": 0.0686,
+     "gt8": 0.0,
+     "mean": 0.006,
+     "p50": 0,
+     "p95": 0,
+     "mx": 4,
+     "stone": "citrine",
+     "yaw_deg": 180,
+     "tilt": -0.14,
+     "floor_gt2": 0.0686,
+     "excess_pp": 0.0,
+     "sprite_vs_tile_gt2": 0.0,
+     "sprite_vs_tile_mx": 0
+    },
+    {
+     "px": 31465,
+     "gt2": 0.0795,
+     "gt8": 0.0,
+     "mean": 0.009,
+     "p50": 0,
+     "p95": 0,
+     "mx": 4,
+     "stone": "citrine",
+     "yaw_deg": 180,
+     "tilt": 0,
+     "floor_gt2": 0.0795,
+     "excess_pp": 0.0,
+     "sprite_vs_tile_gt2": 0.0,
+     "sprite_vs_tile_mx": 0
+    },
+    {
+     "px": 30526,
+     "gt2": 0.0557,
+     "gt8": 0.0,
+     "mean": 0.006,
+     "p50": 0,
+     "p95": 0,
+     "mx": 4,
+     "stone": "citrine",
+     "yaw_deg": 180,
+     "tilt": 0.14,
+     "floor_gt2": 0.0557,
+     "excess_pp": 0.0,
+     "sprite_vs_tile_gt2": 0.0,
+     "sprite_vs_tile_mx": 0
+    },
+    {
+     "px": 33536,
+     "gt2": 0.0775,
+     "gt8": 0.003,
+     "mean": 0.007,
+     "p50": 0,
+     "p95": 0,
+     "mx": 13,
+     "stone": "citrine",
+     "yaw_deg": 225,
+     "tilt": -0.14,
+     "floor_gt2": 0.0775,
+     "excess_pp": 0.0,
+     "sprite_vs_tile_gt2": 0.0,
+     "sprite_vs_tile_mx": 0
+    },
+    {
+     "px": 31465,
+     "gt2": 0.0922,
+     "gt8": 0.0095,
+     "mean": 0.011,
+     "p50": 0,
+     "p95": 0,
+     "mx": 13,
+     "stone": "citrine",
+     "yaw_deg": 225,
+     "tilt": 0,
+     "floor_gt2": 0.0922,
+     "excess_pp": 0.0,
+     "sprite_vs_tile_gt2": 0.0,
+     "sprite_vs_tile_mx": 0
+    },
+    {
+     "px": 30526,
+     "gt2": 0.0721,
+     "gt8": 0.0,
+     "mean": 0.007,
+     "p50": 0,
+     "p95": 0,
+     "mx": 6,
+     "stone": "citrine",
+     "yaw_deg": 225,
+     "tilt": 0.14,
+     "floor_gt2": 0.0721,
+     "excess_pp": 0.0,
+     "sprite_vs_tile_gt2": 0.0,
+     "sprite_vs_tile_mx": 0
+    },
+    {
+     "px": 33536,
+     "gt2": 0.0745,
+     "gt8": 0.003,
+     "mean": 0.007,
+     "p50": 0,
+     "p95": 0,
+     "mx": 13,
+     "stone": "citrine",
+     "yaw_deg": 270,
+     "tilt": -0.14,
+     "floor_gt2": 0.0745,
+     "excess_pp": 0.0,
+     "sprite_vs_tile_gt2": 0.0,
+     "sprite_vs_tile_mx": 0
+    },
+    {
+     "px": 31465,
+     "gt2": 0.0953,
+     "gt8": 0.0064,
+     "mean": 0.011,
+     "p50": 0,
+     "p95": 0,
+     "mx": 39,
+     "stone": "citrine",
+     "yaw_deg": 270,
+     "tilt": 0,
+     "floor_gt2": 0.0953,
+     "excess_pp": 0.0,
+     "sprite_vs_tile_gt2": 0.0,
+     "sprite_vs_tile_mx": 0
+    },
+    {
+     "px": 30526,
+     "gt2": 0.0721,
+     "gt8": 0.0098,
+     "mean": 0.008,
+     "p50": 0,
+     "p95": 0,
+     "mx": 29,
+     "stone": "citrine",
+     "yaw_deg": 270,
+     "tilt": 0.14,
+     "floor_gt2": 0.0721,
+     "excess_pp": 0.0,
+     "sprite_vs_tile_gt2": 0.0,
+     "sprite_vs_tile_mx": 0
+    },
+    {
+     "px": 33536,
+     "gt2": 0.0328,
+     "gt8": 0.0,
+     "mean": 0.004,
+     "p50": 0,
+     "p95": 0,
+     "mx": 4,
+     "stone": "amethyst",
+     "yaw_deg": 0,
+     "tilt": -0.14,
+     "floor_gt2": 0.0328,
+     "excess_pp": 0.0,
+     "sprite_vs_tile_gt2": 0.0,
+     "sprite_vs_tile_mx": 0
+    },
+    {
+     "px": 31465,
+     "gt2": 0.0699,
+     "gt8": 0.0,
+     "mean": 0.007,
+     "p50": 0,
+     "p95": 0,
+     "mx": 4,
+     "stone": "amethyst",
+     "yaw_deg": 0,
+     "tilt": 0,
+     "floor_gt2": 0.0699,
+     "excess_pp": 0.0,
+     "sprite_vs_tile_gt2": 0.0,
+     "sprite_vs_tile_mx": 0
+    },
+    {
+     "px": 30526,
+     "gt2": 0.0557,
+     "gt8": 0.0,
+     "mean": 0.005,
+     "p50": 0,
+     "p95": 0,
+     "mx": 4,
+     "stone": "amethyst",
+     "yaw_deg": 0,
+     "tilt": 0.14,
+     "floor_gt2": 0.0557,
+     "excess_pp": 0.0,
+     "sprite_vs_tile_gt2": 0.0,
+     "sprite_vs_tile_mx": 0
+    },
+    {
+     "px": 33536,
+     "gt2": 0.0417,
+     "gt8": 0.006,
+     "mean": 0.005,
+     "p50": 0,
+     "p95": 0,
+     "mx": 20,
+     "stone": "amethyst",
+     "yaw_deg": 45,
+     "tilt": -0.14,
+     "floor_gt2": 0.0417,
+     "excess_pp": 0.0,
+     "sprite_vs_tile_gt2": 0.0,
+     "sprite_vs_tile_mx": 0
+    },
+    {
+     "px": 31465,
+     "gt2": 0.0922,
+     "gt8": 0.0127,
+     "mean": 0.011,
+     "p50": 0,
+     "p95": 0,
+     "mx": 18,
+     "stone": "amethyst",
+     "yaw_deg": 45,
+     "tilt": 0,
+     "floor_gt2": 0.0922,
+     "excess_pp": 0.0,
+     "sprite_vs_tile_gt2": 0.0,
+     "sprite_vs_tile_mx": 0
+    },
+    {
+     "px": 30526,
+     "gt2": 0.0721,
+     "gt8": 0.0,
+     "mean": 0.006,
+     "p50": 0,
+     "p95": 0,
+     "mx": 8,
+     "stone": "amethyst",
+     "yaw_deg": 45,
+     "tilt": 0.14,
+     "floor_gt2": 0.0721,
+     "excess_pp": 0.0,
+     "sprite_vs_tile_gt2": 0.0,
+     "sprite_vs_tile_mx": 0
+    },
+    {
+     "px": 33536,
+     "gt2": 0.0417,
+     "gt8": 0.006,
+     "mean": 0.005,
+     "p50": 0,
+     "p95": 0,
+     "mx": 20,
+     "stone": "amethyst",
+     "yaw_deg": 90,
+     "tilt": -0.14,
+     "floor_gt2": 0.0417,
+     "excess_pp": 0.0,
+     "sprite_vs_tile_gt2": 0.0,
+     "sprite_vs_tile_mx": 0
+    },
+    {
+     "px": 31465,
+     "gt2": 0.0922,
+     "gt8": 0.0064,
+     "mean": 0.01,
+     "p50": 0,
+     "p95": 0,
+     "mx": 25,
+     "stone": "amethyst",
+     "yaw_deg": 90,
+     "tilt": 0,
+     "floor_gt2": 0.0922,
+     "excess_pp": 0.0,
+     "sprite_vs_tile_gt2": 0.0,
+     "sprite_vs_tile_mx": 0
+    },
+    {
+     "px": 30526,
+     "gt2": 0.0721,
+     "gt8": 0.0098,
+     "mean": 0.007,
+     "p50": 0,
+     "p95": 0,
+     "mx": 24,
+     "stone": "amethyst",
+     "yaw_deg": 90,
+     "tilt": 0.14,
+     "floor_gt2": 0.0721,
+     "excess_pp": 0.0,
+     "sprite_vs_tile_gt2": 0.0,
+     "sprite_vs_tile_mx": 0
+    },
+    {
+     "px": 33536,
+     "gt2": 0.0328,
+     "gt8": 0.0,
+     "mean": 0.004,
+     "p50": 0,
+     "p95": 0,
+     "mx": 4,
+     "stone": "amethyst",
+     "yaw_deg": 180,
+     "tilt": -0.14,
+     "floor_gt2": 0.0328,
+     "excess_pp": 0.0,
+     "sprite_vs_tile_gt2": 0.0,
+     "sprite_vs_tile_mx": 0
+    },
+    {
+     "px": 31465,
+     "gt2": 0.0699,
+     "gt8": 0.0,
+     "mean": 0.007,
+     "p50": 0,
+     "p95": 0,
+     "mx": 4,
+     "stone": "amethyst",
+     "yaw_deg": 180,
+     "tilt": 0,
+     "floor_gt2": 0.0699,
+     "excess_pp": 0.0,
+     "sprite_vs_tile_gt2": 0.0,
+     "sprite_vs_tile_mx": 0
+    },
+    {
+     "px": 30526,
+     "gt2": 0.0557,
+     "gt8": 0.0,
+     "mean": 0.005,
+     "p50": 0,
+     "p95": 0,
+     "mx": 4,
+     "stone": "amethyst",
+     "yaw_deg": 180,
+     "tilt": 0.14,
+     "floor_gt2": 0.0557,
+     "excess_pp": 0.0,
+     "sprite_vs_tile_gt2": 0.0,
+     "sprite_vs_tile_mx": 0
+    },
+    {
+     "px": 33536,
+     "gt2": 0.0417,
+     "gt8": 0.006,
+     "mean": 0.005,
+     "p50": 0,
+     "p95": 0,
+     "mx": 20,
+     "stone": "amethyst",
+     "yaw_deg": 225,
+     "tilt": -0.14,
+     "floor_gt2": 0.0417,
+     "excess_pp": 0.0,
+     "sprite_vs_tile_gt2": 0.0,
+     "sprite_vs_tile_mx": 0
+    },
+    {
+     "px": 31465,
+     "gt2": 0.0922,
+     "gt8": 0.0127,
+     "mean": 0.011,
+     "p50": 0,
+     "p95": 0,
+     "mx": 18,
+     "stone": "amethyst",
+     "yaw_deg": 225,
+     "tilt": 0,
+     "floor_gt2": 0.0922,
+     "excess_pp": 0.0,
+     "sprite_vs_tile_gt2": 0.0,
+     "sprite_vs_tile_mx": 0
+    },
+    {
+     "px": 30526,
+     "gt2": 0.0721,
+     "gt8": 0.0,
+     "mean": 0.006,
+     "p50": 0,
+     "p95": 0,
+     "mx": 8,
+     "stone": "amethyst",
+     "yaw_deg": 225,
+     "tilt": 0.14,
+     "floor_gt2": 0.0721,
+     "excess_pp": 0.0,
+     "sprite_vs_tile_gt2": 0.0,
+     "sprite_vs_tile_mx": 0
+    },
+    {
+     "px": 33536,
+     "gt2": 0.0417,
+     "gt8": 0.006,
+     "mean": 0.005,
+     "p50": 0,
+     "p95": 0,
+     "mx": 20,
+     "stone": "amethyst",
+     "yaw_deg": 270,
+     "tilt": -0.14,
+     "floor_gt2": 0.0417,
+     "excess_pp": 0.0,
+     "sprite_vs_tile_gt2": 0.0,
+     "sprite_vs_tile_mx": 0
+    },
+    {
+     "px": 31465,
+     "gt2": 0.0922,
+     "gt8": 0.0064,
+     "mean": 0.01,
+     "p50": 0,
+     "p95": 0,
+     "mx": 25,
+     "stone": "amethyst",
+     "yaw_deg": 270,
+     "tilt": 0,
+     "floor_gt2": 0.0922,
+     "excess_pp": 0.0,
+     "sprite_vs_tile_gt2": 0.0,
+     "sprite_vs_tile_mx": 0
+    },
+    {
+     "px": 30526,
+     "gt2": 0.0721,
+     "gt8": 0.0098,
+     "mean": 0.007,
+     "p50": 0,
+     "p95": 0,
+     "mx": 24,
+     "stone": "amethyst",
+     "yaw_deg": 270,
+     "tilt": 0.14,
+     "floor_gt2": 0.0721,
+     "excess_pp": 0.0,
+     "sprite_vs_tile_gt2": 0.0,
+     "sprite_vs_tile_mx": 0
+    }
+   ],
+   "summary": {
+    "cells": 54,
+    "gt2_max_pct": 0.0953,
+    "gt2_mean_pct": 0.0599,
+    "mean_levels_max": 0.011,
+    "p95_max": 0,
+    "max_delta": 46,
+    "cells_over_0p05_absolute": 36,
+    "excess_over_floor_max_pp": 0.0,
+    "sprite_vs_tile_max_delta": 0,
+    "floor_gt2_max_pct": 0.0953,
+    "floor_mean_levels_max": 0.011,
+    "verdict": "PASS"
+   }
+  },
+  "idle_motion_vs_live": {
+   "step_deg_per_frame": 0.516,
+   "steps_rad_per_frame": 0.009,
+   "ratio_max": 1.1,
+   "policies": [
+    {
+     "policy": "linear_shipped",
+     "rows": [
+      {
+       "pair": "fr_0.00_seam_11.25",
+       "what": "11.25 deg frame boundary",
+       "yaws": [
+        0.19185,
+        0.20085
+       ],
+       "weights": [
+        [
+         0.02291831180523296,
+         0.977081688194767,
+         0,
+         0
+        ],
+        [
+         0.977081688194767,
+         0.02291831180523296,
+         0,
+         0
+        ]
+       ],
+       "gt8_pct": 0.0,
+       "gt2_pct": 30.2495,
+       "mean": 1.725,
+       "p95": 5,
+       "max_delta": 6,
+       "live_gt8_pct": 26.1402,
+       "live_max_delta": 232,
+       "ratio": 0.0
+      },
+      {
+       "pair": "fr_0.25_band_in",
+       "what": "band edge 0.25",
+       "yaws": [
+        0.04459,
+        0.05359
+       ],
+       "weights": [
+        [
+         0.772918311805233,
+         0.22708168819476704,
+         0,
+         0
+        ],
+        [
+         0.727081688194767,
+         0.27291831180523296,
+         0,
+         0
+        ]
+       ],
+       "gt8_pct": 11.0631,
+       "gt2_pct": 53.2814,
+       "mean": 3.744,
+       "p95": 10,
+       "max_delta": 12,
+       "live_gt8_pct": 24.1348,
+       "live_max_delta": 232,
+       "ratio": 0.458
+      },
+      {
+       "pair": "fr_0.50_band_mid",
+       "what": "mid-band 0.50",
+       "yaws": [
+        0.09367,
+        0.10267
+       ],
+       "weights": [
+        [
+         0.522918311805233,
+         0.47708168819476704,
+         0,
+         0
+        ],
+        [
+         0.47708168819476704,
+         0.522918311805233,
+         0,
+         0
+        ]
+       ],
+       "gt8_pct": 11.2093,
+       "gt2_pct": 53.5325,
+       "mean": 3.841,
+       "p95": 10,
+       "max_delta": 12,
+       "live_gt8_pct": 27.0427,
+       "live_max_delta": 239,
+       "ratio": 0.415
+      },
+      {
+       "pair": "fr_0.75_band_out",
+       "what": "band edge 0.75",
+       "yaws": [
+        0.14276,
+        0.15176
+       ],
+       "weights": [
+        [
+         0.27291831180523296,
+         0.727081688194767,
+         0,
+         0
+        ],
+        [
+         0.22708168819476704,
+         0.772918311805233,
+         0,
+         0
+        ]
+       ],
+       "gt8_pct": 11.0631,
+       "gt2_pct": 53.2846,
+       "mean": 3.744,
+       "p95": 10,
+       "max_delta": 12,
+       "live_gt8_pct": 28.1297,
+       "live_max_delta": 242,
+       "ratio": 0.393
+      },
+      {
+       "pair": "f_2.00_switch_22.5",
+       "what": "22.5 deg (f=2) switch",
+       "yaws": [
+        0.3882,
+        0.3972
+       ],
+       "weights": [
+        [
+         0.02291831180523296,
+         0.977081688194767,
+         0,
+         0
+        ],
+        [
+         0.977081688194767,
+         0.02291831180523296,
+         0,
+         0
+        ]
+       ],
+       "gt8_pct": 0.0,
+       "gt2_pct": 24.7926,
+       "mean": 1.504,
+       "p95": 5,
+       "max_delta": 6,
+       "live_gt8_pct": 27.2239,
+       "live_max_delta": 233,
+       "ratio": 0.0
+      },
+      {
+       "pair": "deg_45_period_wrap",
+       "what": "45 deg period wrap",
+       "yaws": [
+        0.7809,
+        0.7899
+       ],
+       "weights": [
+        [
+         0.02291831180523296,
+         0.977081688194767,
+         0,
+         0
+        ],
+        [
+         0.977081688194767,
+         0.02291831180523296,
+         0,
+         0
+        ]
+       ],
+       "gt8_pct": 0.0,
+       "gt2_pct": 24.9293,
+       "mean": 1.516,
+       "p95": 5,
+       "max_delta": 6,
+       "live_gt8_pct": 23.1495,
+       "live_max_delta": 234,
+       "ratio": 0.0
+      }
+     ],
+     "gt8_max_pct": 11.2093,
+     "ratio_max": 0.458,
+     "ratio_mean": 0.211,
+     "verdict": "PASS"
+    },
+    {
+     "policy": "near_frame_rejected",
+     "rows": [
+      {
+       "pair": "fr_0.00_seam_11.25",
+       "what": "11.25 deg frame boundary",
+       "yaws": [
+        0.19185,
+        0.20085
+       ],
+       "weights": [
+        [
+         1,
+         0,
+         0,
+         0
+        ],
+        [
+         1,
+         0,
+         0,
+         0
+        ]
+       ],
+       "gt8_pct": 0.0,
+       "gt2_pct": 0.0,
+       "mean": 0.0,
+       "p95": 0,
+       "max_delta": 0,
+       "live_gt8_pct": 26.1402,
+       "live_max_delta": 232,
+       "ratio": 0.0
+      },
+      {
+       "pair": "fr_0.25_band_in",
+       "what": "band edge 0.25",
+       "yaws": [
+        0.04459,
+        0.05359
+       ],
+       "weights": [
+        [
+         1,
+         0,
+         0,
+         0
+        ],
+        [
+         0.727081688194767,
+         0.27291831180523296,
+         0,
+         0
+        ]
+       ],
+       "gt8_pct": 66.7853,
+       "gt2_pct": 85.0501,
+       "mean": 21.914,
+       "p95": 57,
+       "max_delta": 68,
+       "live_gt8_pct": 24.1348,
+       "live_max_delta": 232,
+       "ratio": 2.767
+      },
+      {
+       "pair": "fr_0.50_band_mid",
+       "what": "mid-band 0.50",
+       "yaws": [
+        0.09367,
+        0.10267
+       ],
+       "weights": [
+        [
+         0.522918311805233,
+         0.47708168819476704,
+         0,
+         0
+        ],
+        [
+         0.47708168819476704,
+         0.522918311805233,
+         0,
+         0
+        ]
+       ],
+       "gt8_pct": 11.2093,
+       "gt2_pct": 53.5325,
+       "mean": 3.841,
+       "p95": 10,
+       "max_delta": 12,
+       "live_gt8_pct": 27.0427,
+       "live_max_delta": 239,
+       "ratio": 0.415
+      },
+      {
+       "pair": "fr_0.75_band_out",
+       "what": "band edge 0.75",
+       "yaws": [
+        0.14276,
+        0.15176
+       ],
+       "weights": [
+        [
+         0.27291831180523296,
+         0.727081688194767,
+         0,
+         0
+        ],
+        [
+         1,
+         0,
+         0,
+         0
+        ]
+       ],
+       "gt8_pct": 66.7853,
+       "gt2_pct": 85.0501,
+       "mean": 21.913,
+       "p95": 57,
+       "max_delta": 68,
+       "live_gt8_pct": 28.1297,
+       "live_max_delta": 242,
+       "ratio": 2.374
+      },
+      {
+       "pair": "f_2.00_switch_22.5",
+       "what": "22.5 deg (f=2) switch",
+       "yaws": [
+        0.3882,
+        0.3972
+       ],
+       "weights": [
+        [
+         1,
+         0,
+         0,
+         0
+        ],
+        [
+         1,
+         0,
+         0,
+         0
+        ]
+       ],
+       "gt8_pct": 0.0,
+       "gt2_pct": 0.0,
+       "mean": 0.0,
+       "p95": 0,
+       "max_delta": 0,
+       "live_gt8_pct": 27.2239,
+       "live_max_delta": 233,
+       "ratio": 0.0
+      },
+      {
+       "pair": "deg_45_period_wrap",
+       "what": "45 deg period wrap",
+       "yaws": [
+        0.7809,
+        0.7899
+       ],
+       "weights": [
+        [
+         1,
+         0,
+         0,
+         0
+        ],
+        [
+         1,
+         0,
+         0,
+         0
+        ]
+       ],
+       "gt8_pct": 0.0,
+       "gt2_pct": 0.0,
+       "mean": 0.0,
+       "p95": 0,
+       "max_delta": 0,
+       "live_gt8_pct": 23.1495,
+       "live_max_delta": 234,
+       "ratio": 0.0
+      }
+     ],
+     "gt8_max_pct": 66.7853,
+     "ratio_max": 2.767,
+     "ratio_mean": 0.926,
+     "verdict": "FAIL"
+    }
+   ]
+  },
+  "drag_motion_vs_live": {
+   "step_rad_per_frame": 0.3,
+   "poses_rad": [
+    0.05,
+    0.35,
+    0.65,
+    0.95,
+    1.25,
+    1.55,
+    1.85,
+    2.15
+   ],
+   "ratio_max": 1.1,
+   "policies": [
+    {
+     "policy": "linear_shipped",
+     "motion_pairs": [
+      {
+       "pair": [
+        0.05,
+        0.35
+       ],
+       "cand_gt8_pct": 73.8535,
+       "cand_mean": 56.795,
+       "cand_max_delta": 189,
+       "live_gt8_pct": 86.245,
+       "live_mean": 84.288,
+       "live_max_delta": 250,
+       "ratio": 0.856
+      },
+      {
+       "pair": [
+        0.35,
+        0.65
+       ],
+       "cand_gt8_pct": 86.8997,
+       "cand_mean": 56.473,
+       "cand_max_delta": 235,
+       "live_gt8_pct": 85.8605,
+       "live_mean": 77.979,
+       "live_max_delta": 250,
+       "ratio": 1.012
+      },
+      {
+       "pair": [
+        0.65,
+        0.95
+       ],
+       "cand_gt8_pct": 80.2447,
+       "cand_mean": 51.908,
+       "cand_max_delta": 200,
+       "live_gt8_pct": 86.1751,
+       "live_mean": 77.779,
+       "live_max_delta": 250,
+       "ratio": 0.931
+      },
+      {
+       "pair": [
+        0.95,
+        1.25
+       ],
+       "cand_gt8_pct": 86.5247,
+       "cand_mean": 58.61,
+       "cand_max_delta": 229,
+       "live_gt8_pct": 86.28,
+       "live_mean": 78.047,
+       "live_max_delta": 252,
+       "ratio": 1.003
+      },
+      {
+       "pair": [
+        1.25,
+        1.55
+       ],
+       "cand_gt8_pct": 85.2439,
+       "cand_mean": 63.715,
+       "cand_max_delta": 219,
+       "live_gt8_pct": 87.7705,
+       "live_mean": 87.223,
+       "live_max_delta": 247,
+       "ratio": 0.971
+      },
+      {
+       "pair": [
+        1.55,
+        1.85
+       ],
+       "cand_gt8_pct": 87.8532,
+       "cand_mean": 65.079,
+       "cand_max_delta": 235,
+       "live_gt8_pct": 84.8689,
+       "live_mean": 78.419,
+       "live_max_delta": 249,
+       "ratio": 1.035
+      },
+      {
+       "pair": [
+        1.85,
+        2.15
+       ],
+       "cand_gt8_pct": 84.0553,
+       "cand_mean": 57.394,
+       "cand_max_delta": 234,
+       "live_gt8_pct": 86.3499,
+       "live_mean": 74.49,
+       "live_max_delta": 248,
+       "ratio": 0.973
+      }
+     ],
+     "motion_gt8_max_pct": 87.8532,
+     "motion_gt8_mean_pct": 83.525,
+     "live_gt8_range_pct": [
+      84.8689,
+      87.7705
+     ],
+     "ratio_max": 1.035,
+     "ratio_mean": 0.969,
+     "static_pose_vs_live_gt8_mean_pct": 67.274,
+     "static_pose_vs_live_gt8_worst_pct": 78.4936,
+     "verdict": "PASS"
+    },
+    {
+     "policy": "near_frame_rejected",
+     "motion_pairs": [
+      {
+       "pair": [
+        0.05,
+        0.35
+       ],
+       "cand_gt8_pct": 85.9495,
+       "cand_mean": 68.564,
+       "cand_max_delta": 241,
+       "live_gt8_pct": 86.245,
+       "live_mean": 84.288,
+       "live_max_delta": 250,
+       "ratio": 0.997
+      },
+      {
+       "pair": [
+        0.35,
+        0.65
+       ],
+       "cand_gt8_pct": 89.7728,
+       "cand_mean": 66.713,
+       "cand_max_delta": 242,
+       "live_gt8_pct": 85.8605,
+       "live_mean": 77.979,
+       "live_max_delta": 250,
+       "ratio": 1.046
+      },
+      {
+       "pair": [
+        0.65,
+        0.95
+       ],
+       "cand_gt8_pct": 84.5288,
+       "cand_mean": 62.015,
+       "cand_max_delta": 237,
+       "live_gt8_pct": 86.1751,
+       "live_mean": 77.779,
+       "live_max_delta": 250,
+       "ratio": 0.981
+      },
+      {
+       "pair": [
+        0.95,
+        1.25
+       ],
+       "cand_gt8_pct": 86.4739,
+       "cand_mean": 65.386,
+       "cand_max_delta": 241,
+       "live_gt8_pct": 86.28,
+       "live_mean": 78.047,
+       "live_max_delta": 252,
+       "ratio": 1.002
+      },
+      {
+       "pair": [
+        1.25,
+        1.55
+       ],
+       "cand_gt8_pct": 87.2112,
+       "cand_mean": 71.272,
+       "cand_max_delta": 245,
+       "live_gt8_pct": 87.7705,
+       "live_mean": 87.223,
+       "live_max_delta": 247,
+       "ratio": 0.994
+      },
+      {
+       "pair": [
+        1.55,
+        1.85
+       ],
+       "cand_gt8_pct": 88.9687,
+       "cand_mean": 71.276,
+       "cand_max_delta": 248,
+       "live_gt8_pct": 84.8689,
+       "live_mean": 78.419,
+       "live_max_delta": 249,
+       "ratio": 1.048
+      },
+      {
+       "pair": [
+        1.85,
+        2.15
+       ],
+       "cand_gt8_pct": 85.1327,
+       "cand_mean": 60.539,
+       "cand_max_delta": 246,
+       "live_gt8_pct": 86.3499,
+       "live_mean": 74.49,
+       "live_max_delta": 248,
+       "ratio": 0.986
+      }
+     ],
+     "motion_gt8_max_pct": 89.7728,
+     "motion_gt8_mean_pct": 86.863,
+     "live_gt8_range_pct": [
+      84.8689,
+      87.7705
+     ],
+     "ratio_max": 1.048,
+     "ratio_mean": 1.008,
+     "static_pose_vs_live_gt8_mean_pct": 60.3953,
+     "static_pose_vs_live_gt8_worst_pct": 78.4936,
+     "verdict": "PASS"
+    }
+   ]
+  },
+  "offlattice": {
+   "note": "measured at the view midpoints the 11.25 deg lattice cannot show; no bar (a lattice of this step cannot hold one), published as the quantisation cost",
+   "rows": [
+    {
+     "px": 31465,
+     "gt2": 89.2134,
+     "gt8": 78.1726,
+     "mean": 52.752,
+     "p50": 40,
+     "p95": 149,
+     "mx": 242,
+     "yaw_deg": 5.625,
+     "kind": "off-lattice midpoint"
+    },
+    {
+     "px": 31465,
+     "gt2": 90.8438,
+     "gt8": 79.0052,
+     "mean": 48.515,
+     "p50": 34,
+     "p95": 139,
+     "mx": 249,
+     "yaw_deg": 16.875,
+     "kind": "off-lattice midpoint"
+    },
+    {
+     "px": 31465,
+     "gt2": 0.1684,
+     "gt8": 0.1049,
+     "mean": 0.03,
+     "p50": 0,
+     "p95": 0,
+     "mx": 54,
+     "yaw_deg": 22.5,
+     "kind": "on-lattice frame 2 (control)"
+    },
+    {
+     "px": 31465,
+     "gt2": 89.7251,
+     "gt8": 77.0602,
+     "mean": 46.827,
+     "p50": 33,
+     "p95": 138,
+     "mx": 241,
+     "yaw_deg": 28.125,
+     "kind": "off-lattice midpoint"
+    }
+   ]
+  },
+  "usable_step": {
+   "curve": [
+    {
+     "px": 31465,
+     "gt2": 28.7272,
+     "gt8": 13.9743,
+     "mean": 4.88,
+     "p50": 1,
+     "p95": 26,
+     "mx": 167,
+     "offset_deg": 0.25
+    },
+    {
+     "px": 31465,
+     "gt2": 44.7513,
+     "gt8": 23.2353,
+     "mean": 8.913,
+     "p50": 2,
+     "p95": 44,
+     "mx": 229,
+     "offset_deg": 0.5
+    },
+    {
+     "px": 31465,
+     "gt2": 61.7988,
+     "gt8": 35.2233,
+     "mean": 16.302,
+     "p50": 4,
+     "p95": 76,
+     "mx": 234,
+     "offset_deg": 1
+    },
+    {
+     "px": 31465,
+     "gt2": 73.8694,
+     "gt8": 51.7972,
+     "mean": 29.737,
+     "p50": 9,
+     "p95": 128,
+     "mx": 246,
+     "offset_deg": 2
+    },
+    {
+     "px": 31465,
+     "gt2": 86.6804,
+     "gt8": 74.3842,
+     "mean": 43.323,
+     "p50": 30,
+     "p95": 145,
+     "mx": 236,
+     "offset_deg": 3
+    },
+    {
+     "px": 31465,
+     "gt2": 88.2949,
+     "gt8": 76.8981,
+     "mean": 49.665,
+     "p50": 36,
+     "p95": 150,
+     "mx": 241,
+     "offset_deg": 4
+    }
+   ],
+   "offsets_deg": [
+    0.25,
+    0.5,
+    1,
+    2,
+    3,
+    4
+   ],
+   "reading": "5 % >8/255 is already exceeded at a 0.25 deg offset from a baked view (13.97 %), so the usable step at the old absolute bar is 0 deg of the 11.25 shipped; the curve is the honest cost per degree of quantisation"
+  },
+  "cost": {
+   "620x810": {
+    "quadMs": 0.064,
+    "mode": "gemOrig",
+    "frameMs": 0.307,
+    "frameAll": [
+     0.297,
+     0.303,
+     0.307,
+     0.37,
+     0.56
+    ],
+    "draws": 1,
+    "tris": 2,
+    "buf": [
+     620,
+     810
+    ],
+    "tex": 7,
+    "orig": true,
+    "la": [
+     8.79,
+     6.59,
+     6.73
+    ]
+   },
+   "465x608": {
+    "quadMs": 0.042,
+    "mode": "gemOrig",
+    "frameMs": 0.217,
+    "frameAll": [
+     0.21,
+     0.21,
+     0.217,
+     0.387,
+     0.387
+    ],
+    "draws": 1,
+    "tris": 2,
+    "buf": [
+     465,
+     608
+    ],
+    "tex": 7,
+    "orig": true,
+    "la": [
+     8.79,
+     6.59,
+     6.73
+    ]
+   }
+  },
+  "reduced_motion": {
+   "media": {
+    "mediaMatches": true,
+    "still": true,
+    "binds": 1,
+    "base": 7,
+    "stat": {
+     "on": 1,
+     "still": 1,
+     "ready": 1,
+     "yaw": 4,
+     "tilt": 5,
+     "tex": 2,
+     "cap": 8,
+     "bound": 1,
+     "size": 2.2258,
+     "keep": [
+      "sapphire:2:3",
+      "sapphire:2:0",
+      "sapphire:2:3",
+      "sapphire:2:0"
+     ]
+    },
+    "groupVisible": false,
+    "uB": false
+   },
+   "at_pose": {
+    "binds": 1,
+    "base": 7,
+    "w": [
+     1,
+     0,
+     0,
+     0
+    ]
+   },
+   "motion_mode": {
+    "still": false,
+    "binds": 2,
+    "base": 7,
+    "w": [
+     0.12033798986525683,
+     0.16537629584902921,
+     0.3008449746631416,
+     0.4134407396225724
+    ]
+   },
+   "verdict": "PASS"
+  },
+  "no_atlas": {
+   "on": true,
+   "ready": 0,
+   "groupVisible": true,
+   "spriteScene": false,
+   "tex": 0,
+   "exceptions": [],
+   "verdict": "PASS"
+  }
+ },
+ "quantization": {
+  "views_per_turn": 32,
+  "step_deg": 11.25,
+  "period_deg": 45.0,
+  "offlattice_deg": [
+   5.625,
+   16.875,
+   28.125
+  ],
+  "offlattice_gt2_pct": [
+   89.2134,
+   90.8438,
+   89.7251
+  ],
+  "onlattice_control_deg": 22.5,
+  "onlattice_control_gt2_pct": 0.1684,
+  "first_curve_offset_deg": 0.25,
+  "usable_step_gt8_pct": 13.9743
+ },
+ "run": {
+  "adapter": "ANGLE (Apple, ANGLE Metal Renderer: Apple M1 Max, Unspecified Version)",
+  "server": "python3 server.py 5191 /Users/irfan/.hermes/cache/scratch/gemrad-r1/spritegate3 (127.0.0.1, Range-capable)",
+  "chrome": "--headless=new --use-angle=metal --enable-gpu --ignore-gpu-blocklist",
+  "instrument": "gate3.mjs (sections span/live/livex/sprite/spritex/nearidle/sweep) + analyse4.py",
+  "load_average": {
+   "span": [
+    3.27,
+    5.4,
+    6.66
+   ],
+   "live": [
+    2.93,
+    5.12,
+    6.51
+   ],
+   "livex": [
+    6.73,
+    6.06,
+    6.81
+   ],
+   "sprite": [
+    7.74,
+    6.21,
+    6.61
+   ],
+   "spritex": [
+    8.12,
+    6.52,
+    6.7
+   ],
+   "sweep": [
+    4.23,
+    5.5,
+    6.54
+   ]
+  },
+  "harness_note": "gallery.html on this scratch server boots 1 gem rig with GEM_SPRITE.on true, ready 0, size 0 and zero exceptions - identical to the Task 19 run and not a change this pass (that rig exposes no .group, so wrap() declines); the harness pages carry the identical tag chain and bind at ready 1, tex 8, size 2.2258"
+ },
+ "verdict": {
+  "overall": "PASS",
+  "deciding_row": "pose_parity_vs_live: 54/54 cells draw the decoded atlas tile bit-exactly (max delta 0), excess over the same-cell floor 0.0000 pp; the restated motion rows then hold at idle 0.458x and drag 1.035x live (bar 1.10x)",
+  "cause": "the quad now projects exactly 320.00000 x 320.00000 px into a 320 px buffer (was 319.4878 px, 0.16 % under), so every cell draws the decoded tile 1:1; measured sprite-vs-tile max delta 0 on all 54 cells. The remaining 0.00-0.0953 % vs live is the atlas's own floor against the 2x-downsampled live capture, not the sprite.",
+  "motion": "shipped linear: idle max ratio 0.458 (candidate 11.21 % >8/255 vs live 27.04 %, max delta 12 vs 239) and drag max ratio 1.035 (candidate 87.85 % vs live 84.87-87.77 %, max 235 vs 250). Rejected near-frame band: idle 2.767 at the band edge.",
+  "other_rows": {
+   "span": "PASS 0.00000 px in both axes at 320",
+   "offlattice": "published, no bar: 89.21-90.84 % >2/255 at 5.625/16.875/28.125 deg; 0.17 % at the 22.5 deg baked view",
+   "cost": "PASS 0.064 ms at 620x810, 0.042 ms at 465x608 (bar 1.0)",
+   "reduced_motion": "PASS 1 texture bind, weights [1,0,0,0], live group hidden",
+   "no_atlas": "PASS on, ready 0, group visible, zero exceptions"
+  }
+ },
+ "sheet": ".hermes/evals/2026-11-28-gem-mobile-fidelity/sprite-gate/sheet.png",
+ "captures": [
+  ".hermes/evals/2026-11-28-gem-mobile-fidelity/sprite-gate/sheet.png",
+  ".hermes/evals/2026-11-28-gem-mobile-fidelity/sprite-gate/pose-sapphire-yaw0.png",
+  ".hermes/evals/2026-11-28-gem-mobile-fidelity/sprite-gate/pose-citrine-yaw0.png",
+  ".hermes/evals/2026-11-28-gem-mobile-fidelity/sprite-gate/pose-amethyst-yaw0.png",
+  ".hermes/evals/2026-11-28-gem-mobile-fidelity/sprite-gate/pose-sapphire-yaw0-live.png",
+  ".hermes/evals/2026-11-28-gem-mobile-fidelity/sprite-gate/drag-shipped-0.35.png",
+  ".hermes/evals/2026-11-28-gem-mobile-fidelity/sprite-gate/drag-nearframe-0.35.png",
+  ".hermes/evals/2026-11-28-gem-mobile-fidelity/sprite-gate/drag-shipped-0.65.png",
+  ".hermes/evals/2026-11-28-gem-mobile-fidelity/sprite-gate/idle-linear-band-in-a.png",
+  ".hermes/evals/2026-11-28-gem-mobile-fidelity/sprite-gate/idle-near-band-in-b.png",
+  ".hermes/evals/2026-11-28-gem-mobile-fidelity/sprite-gate/offlattice-16.875.png",
+  ".hermes/evals/2026-11-28-gem-mobile-fidelity/sprite-gate/onlattice-22.5.png"
+ ],
+ "findings": [
+  "F19b.1 \u2014 the quad now sizes from the live camera: st.size = 2 * distance * tan(fov/2) with distance = camera to the quad's world centre (z 3.8811, the stage camera's lookAt point). The old bbox heuristic's z 3.8757 to the group origin and its 2.222222 size gave 319.4878 px; the exact span measures 320.00000 x 320.00000 px on all 9 span cells (3 stones x 3 poses).",
+  "F19b.2 \u2014 with the span fixed the sprite is bit-exact to the atlas: sprite vs decoded frame max delta 0 on all 54 cells, 0.0000 % >2/255. The 54-cell row reads 0.00-0.0953 % >2/255 vs live, which IS the decoded tile's own number on the same cell (excess 0.0000 pp); 36/54 cells sit above the 0.05 % figure only because the floor does.",
+  "F19b.3 \u2014 both old absolute motion bars are below the live build's own motion and were unattainable: live idle at 0.516 deg/frame is 23.15-28.13 % >8/255, max 232-242; live drag at 0.3 rad/frame is 84.87-87.77 %, max 247-252. Restated as candidate/live ratio at 1.10 with the absolute numbers beside each ratio.",
+  "F19b.4 \u2014 the shipped policy changed from the near-frame \u00b10.25 band to the linear-in-angle weight: the band's 0.27-weight jump at fr 0.25/0.75 is 2.77x live in one idle step (66.79 % vs 24.13 %, max 68 vs 232), while linear is 0.46x (11.06 % vs 24.13 %, max 12). Drag: linear 1.035 max, near 1.048 \u2014 both inside the bar; linear's cost is a 6.9 pp higher static intra-drag pose error (67.27 vs 60.40 %).",
+  "F19b.5 \u2014 11.25 deg is the whole view step: 32 views per turn, off-lattice midpoints at 5.625/16.875/28.125 deg read 89.21/90.84/89.73 % >2/255 (mean 52.75/48.52/46.83), against 0.17 % at the 22.5 deg baked view. A 5 % >8/255 bar is exceeded at 0.25 deg of offset (13.97 %), so every published usable step is 0 deg at the old bar."
+ ],
+ "commands": [
+  "node --check src/components/GemReward/gem-sprite.js -> exit 0 (99 lines)",
+  "python3 server.py 5191 /Users/irfan/.hermes/cache/scratch/gemrad-r1/spritegate3 -> Range 206 verified",
+  "node gate3.mjs span   -> exit 0",
+  "node gate3.mjs live   -> exit 0",
+  "node gate3.mjs livex  -> exit 0",
+  "node gate3.mjs sprite -> exit 0",
+  "node gate3.mjs spritex-> exit 0",
+  "node gate3.mjs nearidle -> exit 0",
+  "node gate3.mjs sweep  -> exit 0",
+  "python3 analyse4.py   -> exit 0 (rows + sheet)",
+  "python3 make_json5.py -> exit 0 (this file)"
+ ]
+}

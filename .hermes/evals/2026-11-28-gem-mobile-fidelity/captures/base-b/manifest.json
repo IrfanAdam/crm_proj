@@ -1,0 +1,1530 @@
+{
+ "tool": "prototype/gems/pixel-oracle.mjs",
+ "generated": "2026-11-28T15:38:38.205Z",
+ "sha": "d19a60a14a204fcc83091173c5e5912e8fac75ed",
+ "root": "/Users/irfan/Documents/Portfolio Redo/crm_proj",
+ "base": "http://127.0.0.1:5320",
+ "mode": "capture",
+ "render": "headless=new --disable-gpu --enable-unsafe-swiftshader --disable-accelerated-2d-canvas",
+ "mask": {
+  "rule": "abs(L(head)-L(no-gem))>6",
+  "min_px": 20000
+ },
+ "tilts": [
+  -0.3,
+  0,
+  0.3
+ ],
+ "stones": [
+  "sapphire",
+  "citrine",
+  "amethyst",
+  "redberyl"
+ ],
+ "surfaces": [
+  "card",
+  "ceremony"
+ ],
+ "captures": [
+  {
+   "id": "card-sapphire-xn030",
+   "surface": "card",
+   "stone": "sapphire",
+   "tilt": -0.3,
+   "spin": 0,
+   "t": 0,
+   "url": "http://127.0.0.1:5320/gallery.html",
+   "buffer": [
+    640,
+    640
+   ],
+   "png": "card-sapphire-xn030.png",
+   "mask_png": "card-sapphire-xn030-mask.png",
+   "md5": "1a3a3655dad25786b8873fea2e520f6f",
+   "mask_md5": "9ef821c227f48102b71c8646c18c5fe2",
+   "mask_px": 152441,
+   "valid": true,
+   "stable": true,
+   "unstable": false,
+   "render_md5_a": "671332a2a5064b2376df6508f03c30cb",
+   "render_md5_b": "671332a2a5064b2376df6508f03c30cb",
+   "render_diff_px": 0,
+   "render_pairs": 1,
+   "invalid_reason": null,
+   "checks": {
+    "program_errors": 0,
+    "link_fail": 0,
+    "lost": false,
+    "mask_px": 152441,
+    "mask_min": 20000,
+    "mask_ok": true,
+    "buffer_ok": true,
+    "buffer_want": [
+     640,
+     640
+    ],
+    "buffer_got": [
+     640,
+     640
+    ],
+    "stable": true,
+    "render_pairs": 1,
+    "render_diff_px": 0,
+    "console_total": 9,
+    "console": [
+     {
+      "t": "exception",
+      "d": "TypeError: Cannot read properties of undefined (reading 'el')\n    at readout (http://127.0.0.1:5320/src/ds/deck-lab.js:16:32)\n    at http://127.0.0.1:5320/src/ds/deck-lab.js:72:1"
+     },
+     {
+      "t": "exception",
+      "d": "TypeError: Cannot read properties of undefined (reading 'el')\n    at readout (http://127.0.0.1:5320/src/ds/deck-lab.js:16:32)\n    at http://127.0.0.1:5320/src/ds/deck-lab.js:72:1"
+     },
+     {
+      "t": "exception",
+      "d": "TypeError: Cannot read properties of undefined (reading 'el')\n    at readout (http://127.0.0.1:5320/src/ds/deck-lab.js:16:32)\n    at http://127.0.0.1:5320/src/ds/deck-lab.js:72:1"
+     },
+     {
+      "t": "exception",
+      "d": "TypeError: Cannot read properties of undefined (reading 'el')\n    at readout (http://127.0.0.1:5320/src/ds/deck-lab.js:16:32)\n    at http://127.0.0.1:5320/src/ds/deck-lab.js:72:1"
+     }
+    ]
+   },
+   "choice": "const",
+   "planes": 170,
+   "bloom": true,
+   "mats": 1,
+   "floors": true,
+   "ms": 1824
+  },
+  {
+   "id": "card-sapphire-x000",
+   "surface": "card",
+   "stone": "sapphire",
+   "tilt": 0,
+   "spin": 0,
+   "t": 0,
+   "url": "http://127.0.0.1:5320/gallery.html",
+   "buffer": [
+    640,
+    640
+   ],
+   "png": "card-sapphire-x000.png",
+   "mask_png": "card-sapphire-x000-mask.png",
+   "md5": "73ca77c4fc49951a2811f543282ce94c",
+   "mask_md5": "df4181eeb7712c444c6af3d27c4450ff",
+   "mask_px": 132058,
+   "valid": true,
+   "stable": true,
+   "unstable": false,
+   "render_md5_a": "b8ec42ad396f106faaea352765e4732f",
+   "render_md5_b": "b8ec42ad396f106faaea352765e4732f",
+   "render_diff_px": 0,
+   "render_pairs": 1,
+   "invalid_reason": null,
+   "checks": {
+    "program_errors": 0,
+    "link_fail": 0,
+    "lost": false,
+    "mask_px": 132058,
+    "mask_min": 20000,
+    "mask_ok": true,
+    "buffer_ok": true,
+    "buffer_want": [
+     640,
+     640
+    ],
+    "buffer_got": [
+     640,
+     640
+    ],
+    "stable": true,
+    "render_pairs": 1,
+    "render_diff_px": 0,
+    "console_total": 11,
+    "console": [
+     {
+      "t": "exception",
+      "d": "TypeError: Cannot read properties of undefined (reading 'el')\n    at readout (http://127.0.0.1:5320/src/ds/deck-lab.js:16:32)\n    at http://127.0.0.1:5320/src/ds/deck-lab.js:72:1"
+     },
+     {
+      "t": "exception",
+      "d": "TypeError: Cannot read properties of undefined (reading 'el')\n    at readout (http://127.0.0.1:5320/src/ds/deck-lab.js:16:32)\n    at http://127.0.0.1:5320/src/ds/deck-lab.js:72:1"
+     },
+     {
+      "t": "exception",
+      "d": "TypeError: Cannot read properties of undefined (reading 'el')\n    at readout (http://127.0.0.1:5320/src/ds/deck-lab.js:16:32)\n    at http://127.0.0.1:5320/src/ds/deck-lab.js:72:1"
+     },
+     {
+      "t": "exception",
+      "d": "TypeError: Cannot read properties of undefined (reading 'el')\n    at readout (http://127.0.0.1:5320/src/ds/deck-lab.js:16:32)\n    at http://127.0.0.1:5320/src/ds/deck-lab.js:72:1"
+     }
+    ]
+   },
+   "choice": "const",
+   "planes": 170,
+   "bloom": true,
+   "mats": 1,
+   "floors": true,
+   "ms": 1620
+  },
+  {
+   "id": "card-sapphire-x030",
+   "surface": "card",
+   "stone": "sapphire",
+   "tilt": 0.3,
+   "spin": 0,
+   "t": 0,
+   "url": "http://127.0.0.1:5320/gallery.html",
+   "buffer": [
+    640,
+    640
+   ],
+   "png": "card-sapphire-x030.png",
+   "mask_png": "card-sapphire-x030-mask.png",
+   "md5": "4df603c96e56a4be9ec6d1314caca588",
+   "mask_md5": "b43ace9193d09acd58b6c03185fb9919",
+   "mask_px": 133111,
+   "valid": true,
+   "stable": true,
+   "unstable": false,
+   "render_md5_a": "38c6e8f5bcb4e700baff41694d2ed839",
+   "render_md5_b": "38c6e8f5bcb4e700baff41694d2ed839",
+   "render_diff_px": 0,
+   "render_pairs": 1,
+   "invalid_reason": null,
+   "checks": {
+    "program_errors": 0,
+    "link_fail": 0,
+    "lost": false,
+    "mask_px": 133111,
+    "mask_min": 20000,
+    "mask_ok": true,
+    "buffer_ok": true,
+    "buffer_want": [
+     640,
+     640
+    ],
+    "buffer_got": [
+     640,
+     640
+    ],
+    "stable": true,
+    "render_pairs": 1,
+    "render_diff_px": 0,
+    "console_total": 15,
+    "console": [
+     {
+      "t": "exception",
+      "d": "TypeError: Cannot read properties of undefined (reading 'el')\n    at readout (http://127.0.0.1:5320/src/ds/deck-lab.js:16:32)\n    at http://127.0.0.1:5320/src/ds/deck-lab.js:72:1"
+     },
+     {
+      "t": "exception",
+      "d": "TypeError: Cannot read properties of undefined (reading 'el')\n    at readout (http://127.0.0.1:5320/src/ds/deck-lab.js:16:32)\n    at http://127.0.0.1:5320/src/ds/deck-lab.js:72:1"
+     },
+     {
+      "t": "exception",
+      "d": "TypeError: Cannot read properties of undefined (reading 'el')\n    at readout (http://127.0.0.1:5320/src/ds/deck-lab.js:16:32)\n    at http://127.0.0.1:5320/src/ds/deck-lab.js:72:1"
+     },
+     {
+      "t": "exception",
+      "d": "TypeError: Cannot read properties of undefined (reading 'el')\n    at readout (http://127.0.0.1:5320/src/ds/deck-lab.js:16:32)\n    at http://127.0.0.1:5320/src/ds/deck-lab.js:72:1"
+     }
+    ]
+   },
+   "choice": "const",
+   "planes": 170,
+   "bloom": true,
+   "mats": 1,
+   "floors": true,
+   "ms": 2200
+  },
+  {
+   "id": "card-citrine-xn030",
+   "surface": "card",
+   "stone": "citrine",
+   "tilt": -0.3,
+   "spin": 0,
+   "t": 0,
+   "url": "http://127.0.0.1:5320/gallery.html",
+   "buffer": [
+    640,
+    640
+   ],
+   "png": "card-citrine-xn030.png",
+   "mask_png": "card-citrine-xn030-mask.png",
+   "md5": "802404ad92b3c4af36d2d7314aa45f45",
+   "mask_md5": "84d34d3e5ee7806b014562a6ae55f861",
+   "mask_px": 150566,
+   "valid": true,
+   "stable": true,
+   "unstable": false,
+   "render_md5_a": "db40ebfc368f5df7650848a039baf700",
+   "render_md5_b": "db40ebfc368f5df7650848a039baf700",
+   "render_diff_px": 0,
+   "render_pairs": 1,
+   "invalid_reason": null,
+   "checks": {
+    "program_errors": 0,
+    "link_fail": 0,
+    "lost": false,
+    "mask_px": 150566,
+    "mask_min": 20000,
+    "mask_ok": true,
+    "buffer_ok": true,
+    "buffer_want": [
+     640,
+     640
+    ],
+    "buffer_got": [
+     640,
+     640
+    ],
+    "stable": true,
+    "render_pairs": 1,
+    "render_diff_px": 0,
+    "console_total": 11,
+    "console": [
+     {
+      "t": "exception",
+      "d": "TypeError: Cannot read properties of undefined (reading 'el')\n    at readout (http://127.0.0.1:5320/src/ds/deck-lab.js:16:32)\n    at http://127.0.0.1:5320/src/ds/deck-lab.js:72:1"
+     },
+     {
+      "t": "exception",
+      "d": "TypeError: Cannot read properties of undefined (reading 'el')\n    at readout (http://127.0.0.1:5320/src/ds/deck-lab.js:16:32)\n    at http://127.0.0.1:5320/src/ds/deck-lab.js:72:1"
+     },
+     {
+      "t": "exception",
+      "d": "TypeError: Cannot read properties of undefined (reading 'el')\n    at readout (http://127.0.0.1:5320/src/ds/deck-lab.js:16:32)\n    at http://127.0.0.1:5320/src/ds/deck-lab.js:72:1"
+     },
+     {
+      "t": "exception",
+      "d": "TypeError: Cannot read properties of undefined (reading 'el')\n    at readout (http://127.0.0.1:5320/src/ds/deck-lab.js:16:32)\n    at http://127.0.0.1:5320/src/ds/deck-lab.js:72:1"
+     }
+    ]
+   },
+   "choice": "const",
+   "planes": 170,
+   "bloom": true,
+   "mats": 1,
+   "floors": true,
+   "ms": 1981
+  },
+  {
+   "id": "card-citrine-x000",
+   "surface": "card",
+   "stone": "citrine",
+   "tilt": 0,
+   "spin": 0,
+   "t": 0,
+   "url": "http://127.0.0.1:5320/gallery.html",
+   "buffer": [
+    640,
+    640
+   ],
+   "png": "card-citrine-x000.png",
+   "mask_png": "card-citrine-x000-mask.png",
+   "md5": "5c4f86c04ee609883ee0686d30c5d33d",
+   "mask_md5": "71b80bb6fe1c15efda7bb304b2f54bea",
+   "mask_px": 130902,
+   "valid": true,
+   "stable": true,
+   "unstable": false,
+   "render_md5_a": "f2e1a30f22fd45707a8832862af30d53",
+   "render_md5_b": "f2e1a30f22fd45707a8832862af30d53",
+   "render_diff_px": 0,
+   "render_pairs": 1,
+   "invalid_reason": null,
+   "checks": {
+    "program_errors": 0,
+    "link_fail": 0,
+    "lost": false,
+    "mask_px": 130902,
+    "mask_min": 20000,
+    "mask_ok": true,
+    "buffer_ok": true,
+    "buffer_want": [
+     640,
+     640
+    ],
+    "buffer_got": [
+     640,
+     640
+    ],
+    "stable": true,
+    "render_pairs": 1,
+    "render_diff_px": 0,
+    "console_total": 14,
+    "console": [
+     {
+      "t": "exception",
+      "d": "TypeError: Cannot read properties of undefined (reading 'el')\n    at readout (http://127.0.0.1:5320/src/ds/deck-lab.js:16:32)\n    at http://127.0.0.1:5320/src/ds/deck-lab.js:72:1"
+     },
+     {
+      "t": "exception",
+      "d": "TypeError: Cannot read properties of undefined (reading 'el')\n    at readout (http://127.0.0.1:5320/src/ds/deck-lab.js:16:32)\n    at http://127.0.0.1:5320/src/ds/deck-lab.js:72:1"
+     },
+     {
+      "t": "exception",
+      "d": "TypeError: Cannot read properties of undefined (reading 'el')\n    at readout (http://127.0.0.1:5320/src/ds/deck-lab.js:16:32)\n    at http://127.0.0.1:5320/src/ds/deck-lab.js:72:1"
+     },
+     {
+      "t": "exception",
+      "d": "TypeError: Cannot read properties of undefined (reading 'el')\n    at readout (http://127.0.0.1:5320/src/ds/deck-lab.js:16:32)\n    at http://127.0.0.1:5320/src/ds/deck-lab.js:72:1"
+     }
+    ]
+   },
+   "choice": "const",
+   "planes": 170,
+   "bloom": true,
+   "mats": 1,
+   "floors": true,
+   "ms": 1711
+  },
+  {
+   "id": "card-citrine-x030",
+   "surface": "card",
+   "stone": "citrine",
+   "tilt": 0.3,
+   "spin": 0,
+   "t": 0,
+   "url": "http://127.0.0.1:5320/gallery.html",
+   "buffer": [
+    640,
+    640
+   ],
+   "png": "card-citrine-x030.png",
+   "mask_png": "card-citrine-x030-mask.png",
+   "md5": "59294d2d50c6bc15830319478c1d7f5b",
+   "mask_md5": "8354e00b5f4eae3e6451f3017b93660b",
+   "mask_px": 132707,
+   "valid": true,
+   "stable": true,
+   "unstable": false,
+   "render_md5_a": "7b11d118c4a4f5dd838e67999ca9c172",
+   "render_md5_b": "7b11d118c4a4f5dd838e67999ca9c172",
+   "render_diff_px": 0,
+   "render_pairs": 1,
+   "invalid_reason": null,
+   "checks": {
+    "program_errors": 0,
+    "link_fail": 0,
+    "lost": false,
+    "mask_px": 132707,
+    "mask_min": 20000,
+    "mask_ok": true,
+    "buffer_ok": true,
+    "buffer_want": [
+     640,
+     640
+    ],
+    "buffer_got": [
+     640,
+     640
+    ],
+    "stable": true,
+    "render_pairs": 1,
+    "render_diff_px": 0,
+    "console_total": 17,
+    "console": [
+     {
+      "t": "exception",
+      "d": "TypeError: Cannot read properties of undefined (reading 'el')\n    at readout (http://127.0.0.1:5320/src/ds/deck-lab.js:16:32)\n    at http://127.0.0.1:5320/src/ds/deck-lab.js:72:1"
+     },
+     {
+      "t": "exception",
+      "d": "TypeError: Cannot read properties of undefined (reading 'el')\n    at readout (http://127.0.0.1:5320/src/ds/deck-lab.js:16:32)\n    at http://127.0.0.1:5320/src/ds/deck-lab.js:72:1"
+     },
+     {
+      "t": "exception",
+      "d": "TypeError: Cannot read properties of undefined (reading 'el')\n    at readout (http://127.0.0.1:5320/src/ds/deck-lab.js:16:32)\n    at http://127.0.0.1:5320/src/ds/deck-lab.js:72:1"
+     },
+     {
+      "t": "exception",
+      "d": "TypeError: Cannot read properties of undefined (reading 'el')\n    at readout (http://127.0.0.1:5320/src/ds/deck-lab.js:16:32)\n    at http://127.0.0.1:5320/src/ds/deck-lab.js:72:1"
+     }
+    ]
+   },
+   "choice": "const",
+   "planes": 170,
+   "bloom": true,
+   "mats": 1,
+   "floors": true,
+   "ms": 1639
+  },
+  {
+   "id": "card-amethyst-xn030",
+   "surface": "card",
+   "stone": "amethyst",
+   "tilt": -0.3,
+   "spin": 0,
+   "t": 0,
+   "url": "http://127.0.0.1:5320/gallery.html",
+   "buffer": [
+    640,
+    640
+   ],
+   "png": "card-amethyst-xn030.png",
+   "mask_png": "card-amethyst-xn030-mask.png",
+   "md5": "292527b9427e6b84ed957ea52b49d748",
+   "mask_md5": "f83e3964441fecfe6c5c1f93f6104ab3",
+   "mask_px": 150942,
+   "valid": true,
+   "stable": true,
+   "unstable": false,
+   "render_md5_a": "5dcdfee11420b1f5f137ce4a9459cdb9",
+   "render_md5_b": "5dcdfee11420b1f5f137ce4a9459cdb9",
+   "render_diff_px": 0,
+   "render_pairs": 1,
+   "invalid_reason": null,
+   "checks": {
+    "program_errors": 0,
+    "link_fail": 0,
+    "lost": false,
+    "mask_px": 150942,
+    "mask_min": 20000,
+    "mask_ok": true,
+    "buffer_ok": true,
+    "buffer_want": [
+     640,
+     640
+    ],
+    "buffer_got": [
+     640,
+     640
+    ],
+    "stable": true,
+    "render_pairs": 1,
+    "render_diff_px": 0,
+    "console_total": 12,
+    "console": [
+     {
+      "t": "exception",
+      "d": "TypeError: Cannot read properties of undefined (reading 'el')\n    at readout (http://127.0.0.1:5320/src/ds/deck-lab.js:16:32)\n    at http://127.0.0.1:5320/src/ds/deck-lab.js:72:1"
+     },
+     {
+      "t": "exception",
+      "d": "TypeError: Cannot read properties of undefined (reading 'el')\n    at readout (http://127.0.0.1:5320/src/ds/deck-lab.js:16:32)\n    at http://127.0.0.1:5320/src/ds/deck-lab.js:72:1"
+     },
+     {
+      "t": "exception",
+      "d": "TypeError: Cannot read properties of undefined (reading 'el')\n    at readout (http://127.0.0.1:5320/src/ds/deck-lab.js:16:32)\n    at http://127.0.0.1:5320/src/ds/deck-lab.js:72:1"
+     },
+     {
+      "t": "exception",
+      "d": "TypeError: Cannot read properties of undefined (reading 'el')\n    at readout (http://127.0.0.1:5320/src/ds/deck-lab.js:16:32)\n    at http://127.0.0.1:5320/src/ds/deck-lab.js:72:1"
+     }
+    ]
+   },
+   "choice": "const",
+   "planes": 170,
+   "bloom": true,
+   "mats": 1,
+   "floors": true,
+   "ms": 1734
+  },
+  {
+   "id": "card-amethyst-x000",
+   "surface": "card",
+   "stone": "amethyst",
+   "tilt": 0,
+   "spin": 0,
+   "t": 0,
+   "url": "http://127.0.0.1:5320/gallery.html",
+   "buffer": [
+    640,
+    640
+   ],
+   "png": "card-amethyst-x000.png",
+   "mask_png": "card-amethyst-x000-mask.png",
+   "md5": "b21afdd813e63dce645ae598b204fdfc",
+   "mask_md5": "b2384e3816df9eb42d8870c509831ea8",
+   "mask_px": 132595,
+   "valid": true,
+   "stable": true,
+   "unstable": false,
+   "render_md5_a": "2d26b6e284b1cdc7676e03460d9f100a",
+   "render_md5_b": "2d26b6e284b1cdc7676e03460d9f100a",
+   "render_diff_px": 0,
+   "render_pairs": 1,
+   "invalid_reason": null,
+   "checks": {
+    "program_errors": 0,
+    "link_fail": 0,
+    "lost": false,
+    "mask_px": 132595,
+    "mask_min": 20000,
+    "mask_ok": true,
+    "buffer_ok": true,
+    "buffer_want": [
+     640,
+     640
+    ],
+    "buffer_got": [
+     640,
+     640
+    ],
+    "stable": true,
+    "render_pairs": 1,
+    "render_diff_px": 0,
+    "console_total": 16,
+    "console": [
+     {
+      "t": "exception",
+      "d": "TypeError: Cannot read properties of undefined (reading 'el')\n    at readout (http://127.0.0.1:5320/src/ds/deck-lab.js:16:32)\n    at http://127.0.0.1:5320/src/ds/deck-lab.js:72:1"
+     },
+     {
+      "t": "exception",
+      "d": "TypeError: Cannot read properties of undefined (reading 'el')\n    at readout (http://127.0.0.1:5320/src/ds/deck-lab.js:16:32)\n    at http://127.0.0.1:5320/src/ds/deck-lab.js:72:1"
+     },
+     {
+      "t": "exception",
+      "d": "TypeError: Cannot read properties of undefined (reading 'el')\n    at readout (http://127.0.0.1:5320/src/ds/deck-lab.js:16:32)\n    at http://127.0.0.1:5320/src/ds/deck-lab.js:72:1"
+     },
+     {
+      "t": "exception",
+      "d": "TypeError: Cannot read properties of undefined (reading 'el')\n    at readout (http://127.0.0.1:5320/src/ds/deck-lab.js:16:32)\n    at http://127.0.0.1:5320/src/ds/deck-lab.js:72:1"
+     }
+    ]
+   },
+   "choice": "const",
+   "planes": 170,
+   "bloom": true,
+   "mats": 1,
+   "floors": true,
+   "ms": 1592
+  },
+  {
+   "id": "card-amethyst-x030",
+   "surface": "card",
+   "stone": "amethyst",
+   "tilt": 0.3,
+   "spin": 0,
+   "t": 0,
+   "url": "http://127.0.0.1:5320/gallery.html",
+   "buffer": [
+    640,
+    640
+   ],
+   "png": "card-amethyst-x030.png",
+   "mask_png": "card-amethyst-x030-mask.png",
+   "md5": "4e486f1bf92b5c3fd557f4ea84a2d241",
+   "mask_md5": "b689f88a72ef78632e2497f92ef97894",
+   "mask_px": 133463,
+   "valid": true,
+   "stable": true,
+   "unstable": false,
+   "render_md5_a": "1afcdaa32af2ffd13a38502eac39ef11",
+   "render_md5_b": "1afcdaa32af2ffd13a38502eac39ef11",
+   "render_diff_px": 0,
+   "render_pairs": 1,
+   "invalid_reason": null,
+   "checks": {
+    "program_errors": 0,
+    "link_fail": 0,
+    "lost": false,
+    "mask_px": 133463,
+    "mask_min": 20000,
+    "mask_ok": true,
+    "buffer_ok": true,
+    "buffer_want": [
+     640,
+     640
+    ],
+    "buffer_got": [
+     640,
+     640
+    ],
+    "stable": true,
+    "render_pairs": 1,
+    "render_diff_px": 0,
+    "console_total": 20,
+    "console": [
+     {
+      "t": "exception",
+      "d": "TypeError: Cannot read properties of undefined (reading 'el')\n    at readout (http://127.0.0.1:5320/src/ds/deck-lab.js:16:32)\n    at http://127.0.0.1:5320/src/ds/deck-lab.js:72:1"
+     },
+     {
+      "t": "exception",
+      "d": "TypeError: Cannot read properties of undefined (reading 'el')\n    at readout (http://127.0.0.1:5320/src/ds/deck-lab.js:16:32)\n    at http://127.0.0.1:5320/src/ds/deck-lab.js:72:1"
+     },
+     {
+      "t": "exception",
+      "d": "TypeError: Cannot read properties of undefined (reading 'el')\n    at readout (http://127.0.0.1:5320/src/ds/deck-lab.js:16:32)\n    at http://127.0.0.1:5320/src/ds/deck-lab.js:72:1"
+     },
+     {
+      "t": "exception",
+      "d": "TypeError: Cannot read properties of undefined (reading 'el')\n    at readout (http://127.0.0.1:5320/src/ds/deck-lab.js:16:32)\n    at http://127.0.0.1:5320/src/ds/deck-lab.js:72:1"
+     }
+    ]
+   },
+   "choice": "const",
+   "planes": 170,
+   "bloom": true,
+   "mats": 1,
+   "floors": true,
+   "ms": 1677
+  },
+  {
+   "id": "card-redberyl-xn030",
+   "surface": "card",
+   "stone": "redberyl",
+   "tilt": -0.3,
+   "spin": 0,
+   "t": 0,
+   "url": "http://127.0.0.1:5320/gallery.html",
+   "buffer": [
+    640,
+    640
+   ],
+   "png": "card-redberyl-xn030.png",
+   "mask_png": "card-redberyl-xn030-mask.png",
+   "md5": "f0090f9bc8aac28830cbb5758b5b7a75",
+   "mask_md5": "e51c4441fe09b7dbdaf9b4fcd2074d9f",
+   "mask_px": 152576,
+   "valid": true,
+   "stable": true,
+   "unstable": false,
+   "render_md5_a": "0ce83ed234ecd74179d8d88672830e09",
+   "render_md5_b": "0ce83ed234ecd74179d8d88672830e09",
+   "render_diff_px": 0,
+   "render_pairs": 1,
+   "invalid_reason": null,
+   "checks": {
+    "program_errors": 0,
+    "link_fail": 0,
+    "lost": false,
+    "mask_px": 152576,
+    "mask_min": 20000,
+    "mask_ok": true,
+    "buffer_ok": true,
+    "buffer_want": [
+     640,
+     640
+    ],
+    "buffer_got": [
+     640,
+     640
+    ],
+    "stable": true,
+    "render_pairs": 1,
+    "render_diff_px": 0,
+    "console_total": 9,
+    "console": [
+     {
+      "t": "exception",
+      "d": "TypeError: Cannot read properties of undefined (reading 'el')\n    at readout (http://127.0.0.1:5320/src/ds/deck-lab.js:16:32)\n    at http://127.0.0.1:5320/src/ds/deck-lab.js:72:1"
+     },
+     {
+      "t": "exception",
+      "d": "TypeError: Cannot read properties of undefined (reading 'el')\n    at readout (http://127.0.0.1:5320/src/ds/deck-lab.js:16:32)\n    at http://127.0.0.1:5320/src/ds/deck-lab.js:72:1"
+     },
+     {
+      "t": "exception",
+      "d": "TypeError: Cannot read properties of undefined (reading 'el')\n    at readout (http://127.0.0.1:5320/src/ds/deck-lab.js:16:32)\n    at http://127.0.0.1:5320/src/ds/deck-lab.js:72:1"
+     },
+     {
+      "t": "exception",
+      "d": "TypeError: Cannot read properties of undefined (reading 'el')\n    at readout (http://127.0.0.1:5320/src/ds/deck-lab.js:16:32)\n    at http://127.0.0.1:5320/src/ds/deck-lab.js:72:1"
+     }
+    ]
+   },
+   "choice": "const",
+   "planes": 170,
+   "bloom": true,
+   "mats": 1,
+   "floors": true,
+   "ms": 1721
+  },
+  {
+   "id": "card-redberyl-x000",
+   "surface": "card",
+   "stone": "redberyl",
+   "tilt": 0,
+   "spin": 0,
+   "t": 0,
+   "url": "http://127.0.0.1:5320/gallery.html",
+   "buffer": [
+    640,
+    640
+   ],
+   "png": "card-redberyl-x000.png",
+   "mask_png": "card-redberyl-x000-mask.png",
+   "md5": "77df49eb57d3ff8a188cdafd217dba75",
+   "mask_md5": "1a9a37b5dc88e141f3f2c8404c5203f4",
+   "mask_px": 132211,
+   "valid": true,
+   "stable": true,
+   "unstable": false,
+   "render_md5_a": "aed15b05ba380a9956497e8e7bc1290e",
+   "render_md5_b": "aed15b05ba380a9956497e8e7bc1290e",
+   "render_diff_px": 0,
+   "render_pairs": 1,
+   "invalid_reason": null,
+   "checks": {
+    "program_errors": 0,
+    "link_fail": 0,
+    "lost": false,
+    "mask_px": 132211,
+    "mask_min": 20000,
+    "mask_ok": true,
+    "buffer_ok": true,
+    "buffer_want": [
+     640,
+     640
+    ],
+    "buffer_got": [
+     640,
+     640
+    ],
+    "stable": true,
+    "render_pairs": 1,
+    "render_diff_px": 0,
+    "console_total": 13,
+    "console": [
+     {
+      "t": "exception",
+      "d": "TypeError: Cannot read properties of undefined (reading 'el')\n    at readout (http://127.0.0.1:5320/src/ds/deck-lab.js:16:32)\n    at http://127.0.0.1:5320/src/ds/deck-lab.js:72:1"
+     },
+     {
+      "t": "exception",
+      "d": "TypeError: Cannot read properties of undefined (reading 'el')\n    at readout (http://127.0.0.1:5320/src/ds/deck-lab.js:16:32)\n    at http://127.0.0.1:5320/src/ds/deck-lab.js:72:1"
+     },
+     {
+      "t": "exception",
+      "d": "TypeError: Cannot read properties of undefined (reading 'el')\n    at readout (http://127.0.0.1:5320/src/ds/deck-lab.js:16:32)\n    at http://127.0.0.1:5320/src/ds/deck-lab.js:72:1"
+     },
+     {
+      "t": "exception",
+      "d": "TypeError: Cannot read properties of undefined (reading 'el')\n    at readout (http://127.0.0.1:5320/src/ds/deck-lab.js:16:32)\n    at http://127.0.0.1:5320/src/ds/deck-lab.js:72:1"
+     }
+    ]
+   },
+   "choice": "const",
+   "planes": 170,
+   "bloom": true,
+   "mats": 1,
+   "floors": true,
+   "ms": 1631
+  },
+  {
+   "id": "card-redberyl-x030",
+   "surface": "card",
+   "stone": "redberyl",
+   "tilt": 0.3,
+   "spin": 0,
+   "t": 0,
+   "url": "http://127.0.0.1:5320/gallery.html",
+   "buffer": [
+    640,
+    640
+   ],
+   "png": "card-redberyl-x030.png",
+   "mask_png": "card-redberyl-x030-mask.png",
+   "md5": "59c56434b1ba7769c8873fa47960381b",
+   "mask_md5": "820cf4281f6ffef72f1b079320f3c2f3",
+   "mask_px": 134332,
+   "valid": true,
+   "stable": true,
+   "unstable": false,
+   "render_md5_a": "6053b745868c58481fbb658869a29502",
+   "render_md5_b": "6053b745868c58481fbb658869a29502",
+   "render_diff_px": 0,
+   "render_pairs": 1,
+   "invalid_reason": null,
+   "checks": {
+    "program_errors": 0,
+    "link_fail": 0,
+    "lost": false,
+    "mask_px": 134332,
+    "mask_min": 20000,
+    "mask_ok": true,
+    "buffer_ok": true,
+    "buffer_want": [
+     640,
+     640
+    ],
+    "buffer_got": [
+     640,
+     640
+    ],
+    "stable": true,
+    "render_pairs": 1,
+    "render_diff_px": 0,
+    "console_total": 17,
+    "console": [
+     {
+      "t": "exception",
+      "d": "TypeError: Cannot read properties of undefined (reading 'el')\n    at readout (http://127.0.0.1:5320/src/ds/deck-lab.js:16:32)\n    at http://127.0.0.1:5320/src/ds/deck-lab.js:72:1"
+     },
+     {
+      "t": "exception",
+      "d": "TypeError: Cannot read properties of undefined (reading 'el')\n    at readout (http://127.0.0.1:5320/src/ds/deck-lab.js:16:32)\n    at http://127.0.0.1:5320/src/ds/deck-lab.js:72:1"
+     },
+     {
+      "t": "exception",
+      "d": "TypeError: Cannot read properties of undefined (reading 'el')\n    at readout (http://127.0.0.1:5320/src/ds/deck-lab.js:16:32)\n    at http://127.0.0.1:5320/src/ds/deck-lab.js:72:1"
+     },
+     {
+      "t": "exception",
+      "d": "TypeError: Cannot read properties of undefined (reading 'el')\n    at readout (http://127.0.0.1:5320/src/ds/deck-lab.js:16:32)\n    at http://127.0.0.1:5320/src/ds/deck-lab.js:72:1"
+     }
+    ]
+   },
+   "choice": "const",
+   "planes": 170,
+   "bloom": true,
+   "mats": 1,
+   "floors": true,
+   "ms": 1410
+  },
+  {
+   "id": "ceremony-sapphire-xn030",
+   "surface": "ceremony",
+   "stone": "sapphire",
+   "tilt": -0.3,
+   "spin": 0,
+   "t": 0,
+   "url": "http://127.0.0.1:5320/index.html?app=fullscreen",
+   "buffer": [
+    786,
+    640
+   ],
+   "png": "ceremony-sapphire-xn030.png",
+   "mask_png": "ceremony-sapphire-xn030-mask.png",
+   "md5": "2a43364f9f4d4bca89f7681656214462",
+   "mask_md5": "a05fe1e5f6a3a6af9ed3207aa01c71fb",
+   "mask_px": 238923,
+   "valid": true,
+   "stable": true,
+   "unstable": false,
+   "render_md5_a": "e024461bf80f11cf84167ead13fa4e8d",
+   "render_md5_b": "e024461bf80f11cf84167ead13fa4e8d",
+   "render_diff_px": 0,
+   "render_pairs": 1,
+   "invalid_reason": null,
+   "checks": {
+    "program_errors": 0,
+    "link_fail": 0,
+    "lost": false,
+    "mask_px": 238923,
+    "mask_min": 20000,
+    "mask_ok": true,
+    "buffer_ok": true,
+    "buffer_want": [
+     786,
+     640
+    ],
+    "buffer_got": [
+     786,
+     640
+    ],
+    "stable": true,
+    "render_pairs": 1,
+    "render_diff_px": 0,
+    "console_total": 0,
+    "console": []
+   },
+   "choice": "const",
+   "planes": 170,
+   "bloom": false,
+   "mats": 1,
+   "floors": true,
+   "ms": 5350
+  },
+  {
+   "id": "ceremony-sapphire-x000",
+   "surface": "ceremony",
+   "stone": "sapphire",
+   "tilt": 0,
+   "spin": 0,
+   "t": 0,
+   "url": "http://127.0.0.1:5320/index.html?app=fullscreen",
+   "buffer": [
+    786,
+    640
+   ],
+   "png": "ceremony-sapphire-x000.png",
+   "mask_png": "ceremony-sapphire-x000-mask.png",
+   "md5": "4e4e6044fab211143d31f1bd5e7eca61",
+   "mask_md5": "755179ac349a6e40c7ac7107e48ca3b1",
+   "mask_px": 206673,
+   "valid": true,
+   "stable": true,
+   "unstable": false,
+   "render_md5_a": "bc3f163386352e4a4cbe561c07090c88",
+   "render_md5_b": "bc3f163386352e4a4cbe561c07090c88",
+   "render_diff_px": 0,
+   "render_pairs": 1,
+   "invalid_reason": null,
+   "checks": {
+    "program_errors": 0,
+    "link_fail": 0,
+    "lost": false,
+    "mask_px": 206673,
+    "mask_min": 20000,
+    "mask_ok": true,
+    "buffer_ok": true,
+    "buffer_want": [
+     786,
+     640
+    ],
+    "buffer_got": [
+     786,
+     640
+    ],
+    "stable": true,
+    "render_pairs": 1,
+    "render_diff_px": 0,
+    "console_total": 0,
+    "console": []
+   },
+   "choice": "const",
+   "planes": 170,
+   "bloom": false,
+   "mats": 1,
+   "floors": true,
+   "ms": 3801
+  },
+  {
+   "id": "ceremony-sapphire-x030",
+   "surface": "ceremony",
+   "stone": "sapphire",
+   "tilt": 0.3,
+   "spin": 0,
+   "t": 0,
+   "url": "http://127.0.0.1:5320/index.html?app=fullscreen",
+   "buffer": [
+    786,
+    640
+   ],
+   "png": "ceremony-sapphire-x030.png",
+   "mask_png": "ceremony-sapphire-x030-mask.png",
+   "md5": "d831e692a167fe425b30993f30041bc9",
+   "mask_md5": "256f810c75c196449f98709ea5da61cc",
+   "mask_px": 199695,
+   "valid": true,
+   "stable": true,
+   "unstable": false,
+   "render_md5_a": "962ee7f09c13bb4bb021b818ab6d2723",
+   "render_md5_b": "962ee7f09c13bb4bb021b818ab6d2723",
+   "render_diff_px": 0,
+   "render_pairs": 1,
+   "invalid_reason": null,
+   "checks": {
+    "program_errors": 0,
+    "link_fail": 0,
+    "lost": false,
+    "mask_px": 199695,
+    "mask_min": 20000,
+    "mask_ok": true,
+    "buffer_ok": true,
+    "buffer_want": [
+     786,
+     640
+    ],
+    "buffer_got": [
+     786,
+     640
+    ],
+    "stable": true,
+    "render_pairs": 1,
+    "render_diff_px": 0,
+    "console_total": 0,
+    "console": []
+   },
+   "choice": "const",
+   "planes": 170,
+   "bloom": false,
+   "mats": 1,
+   "floors": true,
+   "ms": 3710
+  },
+  {
+   "id": "ceremony-citrine-xn030",
+   "surface": "ceremony",
+   "stone": "citrine",
+   "tilt": -0.3,
+   "spin": 0,
+   "t": 0,
+   "url": "http://127.0.0.1:5320/index.html?app=fullscreen",
+   "buffer": [
+    786,
+    640
+   ],
+   "png": "ceremony-citrine-xn030.png",
+   "mask_png": "ceremony-citrine-xn030-mask.png",
+   "md5": "f416b0133e8977a53dd6736c8de0dc87",
+   "mask_md5": "337055ec97565b0a4076a101be7ae239",
+   "mask_px": 239507,
+   "valid": true,
+   "stable": true,
+   "unstable": false,
+   "render_md5_a": "536942cb98be8dc278333f2bdda0b139",
+   "render_md5_b": "536942cb98be8dc278333f2bdda0b139",
+   "render_diff_px": 0,
+   "render_pairs": 1,
+   "invalid_reason": null,
+   "checks": {
+    "program_errors": 0,
+    "link_fail": 0,
+    "lost": false,
+    "mask_px": 239507,
+    "mask_min": 20000,
+    "mask_ok": true,
+    "buffer_ok": true,
+    "buffer_want": [
+     786,
+     640
+    ],
+    "buffer_got": [
+     786,
+     640
+    ],
+    "stable": true,
+    "render_pairs": 1,
+    "render_diff_px": 0,
+    "console_total": 0,
+    "console": []
+   },
+   "choice": "const",
+   "planes": 170,
+   "bloom": false,
+   "mats": 1,
+   "floors": true,
+   "ms": 3959
+  },
+  {
+   "id": "ceremony-citrine-x000",
+   "surface": "ceremony",
+   "stone": "citrine",
+   "tilt": 0,
+   "spin": 0,
+   "t": 0,
+   "url": "http://127.0.0.1:5320/index.html?app=fullscreen",
+   "buffer": [
+    786,
+    640
+   ],
+   "png": "ceremony-citrine-x000.png",
+   "mask_png": "ceremony-citrine-x000-mask.png",
+   "md5": "8305d0c1cc280f97f62469004da47317",
+   "mask_md5": "ecd84c1121f8d9122c9c6e6e61a38150",
+   "mask_px": 204625,
+   "valid": true,
+   "stable": true,
+   "unstable": false,
+   "render_md5_a": "ec8e7faddb2c8c1c2d871e9a3187bbe8",
+   "render_md5_b": "ec8e7faddb2c8c1c2d871e9a3187bbe8",
+   "render_diff_px": 0,
+   "render_pairs": 1,
+   "invalid_reason": null,
+   "checks": {
+    "program_errors": 0,
+    "link_fail": 0,
+    "lost": false,
+    "mask_px": 204625,
+    "mask_min": 20000,
+    "mask_ok": true,
+    "buffer_ok": true,
+    "buffer_want": [
+     786,
+     640
+    ],
+    "buffer_got": [
+     786,
+     640
+    ],
+    "stable": true,
+    "render_pairs": 1,
+    "render_diff_px": 0,
+    "console_total": 0,
+    "console": []
+   },
+   "choice": "const",
+   "planes": 170,
+   "bloom": false,
+   "mats": 1,
+   "floors": true,
+   "ms": 3381
+  },
+  {
+   "id": "ceremony-citrine-x030",
+   "surface": "ceremony",
+   "stone": "citrine",
+   "tilt": 0.3,
+   "spin": 0,
+   "t": 0,
+   "url": "http://127.0.0.1:5320/index.html?app=fullscreen",
+   "buffer": [
+    786,
+    640
+   ],
+   "png": "ceremony-citrine-x030.png",
+   "mask_png": "ceremony-citrine-x030-mask.png",
+   "md5": "9ff31d8053e075b9b19f13a0ffad02b9",
+   "mask_md5": "f6315f9ec45dc65e86cf349c8f4b1e2b",
+   "mask_px": 198859,
+   "valid": true,
+   "stable": true,
+   "unstable": false,
+   "render_md5_a": "9ab16d59c78559b21a201f12faf6a128",
+   "render_md5_b": "9ab16d59c78559b21a201f12faf6a128",
+   "render_diff_px": 0,
+   "render_pairs": 1,
+   "invalid_reason": null,
+   "checks": {
+    "program_errors": 0,
+    "link_fail": 0,
+    "lost": false,
+    "mask_px": 198859,
+    "mask_min": 20000,
+    "mask_ok": true,
+    "buffer_ok": true,
+    "buffer_want": [
+     786,
+     640
+    ],
+    "buffer_got": [
+     786,
+     640
+    ],
+    "stable": true,
+    "render_pairs": 1,
+    "render_diff_px": 0,
+    "console_total": 0,
+    "console": []
+   },
+   "choice": "const",
+   "planes": 170,
+   "bloom": false,
+   "mats": 1,
+   "floors": true,
+   "ms": 2995
+  },
+  {
+   "id": "ceremony-amethyst-xn030",
+   "surface": "ceremony",
+   "stone": "amethyst",
+   "tilt": -0.3,
+   "spin": 0,
+   "t": 0,
+   "url": "http://127.0.0.1:5320/index.html?app=fullscreen",
+   "buffer": [
+    786,
+    640
+   ],
+   "png": "ceremony-amethyst-xn030.png",
+   "mask_png": "ceremony-amethyst-xn030-mask.png",
+   "md5": "3be4ae57ae53ff072b9875b7687bc089",
+   "mask_md5": "bdb2c7a7760f0e73cf88e0873f5f8669",
+   "mask_px": 239126,
+   "valid": true,
+   "stable": true,
+   "unstable": false,
+   "render_md5_a": "06ff35803366e9b59f47102f513c92d6",
+   "render_md5_b": "06ff35803366e9b59f47102f513c92d6",
+   "render_diff_px": 0,
+   "render_pairs": 1,
+   "invalid_reason": null,
+   "checks": {
+    "program_errors": 0,
+    "link_fail": 0,
+    "lost": false,
+    "mask_px": 239126,
+    "mask_min": 20000,
+    "mask_ok": true,
+    "buffer_ok": true,
+    "buffer_want": [
+     786,
+     640
+    ],
+    "buffer_got": [
+     786,
+     640
+    ],
+    "stable": true,
+    "render_pairs": 1,
+    "render_diff_px": 0,
+    "console_total": 0,
+    "console": []
+   },
+   "choice": "const",
+   "planes": 170,
+   "bloom": false,
+   "mats": 1,
+   "floors": true,
+   "ms": 4529
+  },
+  {
+   "id": "ceremony-amethyst-x000",
+   "surface": "ceremony",
+   "stone": "amethyst",
+   "tilt": 0,
+   "spin": 0,
+   "t": 0,
+   "url": "http://127.0.0.1:5320/index.html?app=fullscreen",
+   "buffer": [
+    786,
+    640
+   ],
+   "png": "ceremony-amethyst-x000.png",
+   "mask_png": "ceremony-amethyst-x000-mask.png",
+   "md5": "5db5b4f112d3bb35eb971e258f6a7120",
+   "mask_md5": "9993eec50fd9b2e2685a234d3146f602",
+   "mask_px": 205725,
+   "valid": true,
+   "stable": true,
+   "unstable": false,
+   "render_md5_a": "58e5cb4415387ac8e5b1f70c5fbba0da",
+   "render_md5_b": "58e5cb4415387ac8e5b1f70c5fbba0da",
+   "render_diff_px": 0,
+   "render_pairs": 1,
+   "invalid_reason": null,
+   "checks": {
+    "program_errors": 0,
+    "link_fail": 0,
+    "lost": false,
+    "mask_px": 205725,
+    "mask_min": 20000,
+    "mask_ok": true,
+    "buffer_ok": true,
+    "buffer_want": [
+     786,
+     640
+    ],
+    "buffer_got": [
+     786,
+     640
+    ],
+    "stable": true,
+    "render_pairs": 1,
+    "render_diff_px": 0,
+    "console_total": 0,
+    "console": []
+   },
+   "choice": "const",
+   "planes": 170,
+   "bloom": false,
+   "mats": 1,
+   "floors": true,
+   "ms": 4056
+  },
+  {
+   "id": "ceremony-amethyst-x030",
+   "surface": "ceremony",
+   "stone": "amethyst",
+   "tilt": 0.3,
+   "spin": 0,
+   "t": 0,
+   "url": "http://127.0.0.1:5320/index.html?app=fullscreen",
+   "buffer": [
+    786,
+    640
+   ],
+   "png": "ceremony-amethyst-x030.png",
+   "mask_png": "ceremony-amethyst-x030-mask.png",
+   "md5": "b44ec8a4990b2596abac2b9cadf97968",
+   "mask_md5": "bb2bf7d9953e136a95c563b56ba8320f",
+   "mask_px": 200309,
+   "valid": true,
+   "stable": true,
+   "unstable": false,
+   "render_md5_a": "5810cf98b9ef17becf93f8d445a7ca6f",
+   "render_md5_b": "5810cf98b9ef17becf93f8d445a7ca6f",
+   "render_diff_px": 0,
+   "render_pairs": 1,
+   "invalid_reason": null,
+   "checks": {
+    "program_errors": 0,
+    "link_fail": 0,
+    "lost": false,
+    "mask_px": 200309,
+    "mask_min": 20000,
+    "mask_ok": true,
+    "buffer_ok": true,
+    "buffer_want": [
+     786,
+     640
+    ],
+    "buffer_got": [
+     786,
+     640
+    ],
+    "stable": true,
+    "render_pairs": 1,
+    "render_diff_px": 0,
+    "console_total": 0,
+    "console": []
+   },
+   "choice": "const",
+   "planes": 170,
+   "bloom": false,
+   "mats": 1,
+   "floors": true,
+   "ms": 3147
+  },
+  {
+   "id": "ceremony-redberyl-xn030",
+   "surface": "ceremony",
+   "stone": "redberyl",
+   "tilt": -0.3,
+   "spin": 0,
+   "t": 0,
+   "url": "http://127.0.0.1:5320/index.html?app=fullscreen",
+   "buffer": [
+    786,
+    640
+   ],
+   "png": "ceremony-redberyl-xn030.png",
+   "mask_png": "ceremony-redberyl-xn030-mask.png",
+   "md5": "3a1c4b576d2282a605f9f534e03098b8",
+   "mask_md5": "40aa29108d0f5d61c32b7094cca6af7e",
+   "mask_px": 241406,
+   "valid": true,
+   "stable": true,
+   "unstable": false,
+   "render_md5_a": "c2aea77e8b7845250e2d73b523f50199",
+   "render_md5_b": "c2aea77e8b7845250e2d73b523f50199",
+   "render_diff_px": 0,
+   "render_pairs": 1,
+   "invalid_reason": null,
+   "checks": {
+    "program_errors": 0,
+    "link_fail": 0,
+    "lost": false,
+    "mask_px": 241406,
+    "mask_min": 20000,
+    "mask_ok": true,
+    "buffer_ok": true,
+    "buffer_want": [
+     786,
+     640
+    ],
+    "buffer_got": [
+     786,
+     640
+    ],
+    "stable": true,
+    "render_pairs": 1,
+    "render_diff_px": 0,
+    "console_total": 0,
+    "console": []
+   },
+   "choice": "const",
+   "planes": 170,
+   "bloom": false,
+   "mats": 1,
+   "floors": true,
+   "ms": 3597
+  },
+  {
+   "id": "ceremony-redberyl-x000",
+   "surface": "ceremony",
+   "stone": "redberyl",
+   "tilt": 0,
+   "spin": 0,
+   "t": 0,
+   "url": "http://127.0.0.1:5320/index.html?app=fullscreen",
+   "buffer": [
+    786,
+    640
+   ],
+   "png": "ceremony-redberyl-x000.png",
+   "mask_png": "ceremony-redberyl-x000-mask.png",
+   "md5": "557d33592b0e3e26b78e13359c28a0c1",
+   "mask_md5": "4dbe1f864beddbfd3202740f9df9ad89",
+   "mask_px": 206290,
+   "valid": true,
+   "stable": true,
+   "unstable": false,
+   "render_md5_a": "272a6cda320dc472e3152b32ee642096",
+   "render_md5_b": "272a6cda320dc472e3152b32ee642096",
+   "render_diff_px": 0,
+   "render_pairs": 1,
+   "invalid_reason": null,
+   "checks": {
+    "program_errors": 0,
+    "link_fail": 0,
+    "lost": false,
+    "mask_px": 206290,
+    "mask_min": 20000,
+    "mask_ok": true,
+    "buffer_ok": true,
+    "buffer_want": [
+     786,
+     640
+    ],
+    "buffer_got": [
+     786,
+     640
+    ],
+    "stable": true,
+    "render_pairs": 1,
+    "render_diff_px": 0,
+    "console_total": 0,
+    "console": []
+   },
+   "choice": "const",
+   "planes": 170,
+   "bloom": false,
+   "mats": 1,
+   "floors": true,
+   "ms": 2330
+  },
+  {
+   "id": "ceremony-redberyl-x030",
+   "surface": "ceremony",
+   "stone": "redberyl",
+   "tilt": 0.3,
+   "spin": 0,
+   "t": 0,
+   "url": "http://127.0.0.1:5320/index.html?app=fullscreen",
+   "buffer": [
+    786,
+    640
+   ],
+   "png": "ceremony-redberyl-x030.png",
+   "mask_png": "ceremony-redberyl-x030-mask.png",
+   "md5": "7fc41e4eb19c02d1e391942bf22c2dea",
+   "mask_md5": "96fa8c1f5316ab187bf636c8de81a0aa",
+   "mask_px": 199325,
+   "valid": true,
+   "stable": true,
+   "unstable": false,
+   "render_md5_a": "70e03da5681faa8386d7b59caa162392",
+   "render_md5_b": "70e03da5681faa8386d7b59caa162392",
+   "render_diff_px": 0,
+   "render_pairs": 1,
+   "invalid_reason": null,
+   "checks": {
+    "program_errors": 0,
+    "link_fail": 0,
+    "lost": false,
+    "mask_px": 199325,
+    "mask_min": 20000,
+    "mask_ok": true,
+    "buffer_ok": true,
+    "buffer_want": [
+     786,
+     640
+    ],
+    "buffer_got": [
+     786,
+     640
+    ],
+    "stable": true,
+    "render_pairs": 1,
+    "render_diff_px": 0,
+    "console_total": 0,
+    "console": []
+   },
+   "choice": "const",
+   "planes": 170,
+   "bloom": false,
+   "mats": 1,
+   "floors": true,
+   "ms": 2162
+  }
+ ]
+}

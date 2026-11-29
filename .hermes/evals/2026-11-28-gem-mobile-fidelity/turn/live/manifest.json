@@ -1,0 +1,95 @@
+{
+ "tool": "prototype/gems/pixel-oracle.mjs",
+ "generated": "2026-11-28T16:04:13.256Z",
+ "sha": "d19a60a14a204fcc83091173c5e5912e8fac75ed",
+ "root": "/Users/irfan/Documents/Portfolio Redo/crm_proj",
+ "base": "http://127.0.0.1:5320",
+ "mode": "capture",
+ "render": "headless=new --disable-gpu --enable-unsafe-swiftshader --disable-accelerated-2d-canvas",
+ "mask": {
+  "rule": "abs(L(head)-L(no-gem))>6",
+  "min_px": 20000
+ },
+ "tilts": [
+  0
+ ],
+ "stones": [
+  "sapphire"
+ ],
+ "surfaces": [
+  "card"
+ ],
+ "captures": [
+  {
+   "id": "card-sapphire-x000",
+   "surface": "card",
+   "stone": "sapphire",
+   "tilt": 0,
+   "spin": 0,
+   "t": 0,
+   "url": "http://127.0.0.1:5320/gallery.html",
+   "buffer": [
+    640,
+    640
+   ],
+   "png": "card-sapphire-x000.png",
+   "mask_png": "card-sapphire-x000-mask.png",
+   "md5": "73ca77c4fc49951a2811f543282ce94c",
+   "mask_md5": "df4181eeb7712c444c6af3d27c4450ff",
+   "mask_px": 132058,
+   "valid": true,
+   "stable": true,
+   "unstable": false,
+   "render_md5_a": "b8ec42ad396f106faaea352765e4732f",
+   "render_md5_b": "b8ec42ad396f106faaea352765e4732f",
+   "render_diff_px": 0,
+   "render_pairs": 1,
+   "invalid_reason": null,
+   "checks": {
+    "program_errors": 0,
+    "link_fail": 0,
+    "lost": false,
+    "mask_px": 132058,
+    "mask_min": 20000,
+    "mask_ok": true,
+    "buffer_ok": true,
+    "buffer_want": [
+     640,
+     640
+    ],
+    "buffer_got": [
+     640,
+     640
+    ],
+    "stable": true,
+    "render_pairs": 1,
+    "render_diff_px": 0,
+    "console_total": 10,
+    "console": [
+     {
+      "t": "exception",
+      "d": "TypeError: Cannot read properties of undefined (reading 'el')\n    at readout (http://127.0.0.1:5320/src/ds/deck-lab.js:16:32)\n    at http://127.0.0.1:5320/src/ds/deck-lab.js:72:1"
+     },
+     {
+      "t": "exception",
+      "d": "TypeError: Cannot read properties of undefined (reading 'el')\n    at readout (http://127.0.0.1:5320/src/ds/deck-lab.js:16:32)\n    at http://127.0.0.1:5320/src/ds/deck-lab.js:72:1"
+     },
+     {
+      "t": "exception",
+      "d": "TypeError: Cannot read properties of undefined (reading 'el')\n    at readout (http://127.0.0.1:5320/src/ds/deck-lab.js:16:32)\n    at http://127.0.0.1:5320/src/ds/deck-lab.js:72:1"
+     },
+     {
+      "t": "exception",
+      "d": "TypeError: Cannot read properties of undefined (reading 'el')\n    at readout (http://127.0.0.1:5320/src/ds/deck-lab.js:16:32)\n    at http://127.0.0.1:5320/src/ds/deck-lab.js:72:1"
+     }
+    ]
+   },
+   "choice": "const",
+   "planes": 170,
+   "bloom": true,
+   "mats": 1,
+   "floors": true,
+   "ms": 1351
+  }
+ ]
+}

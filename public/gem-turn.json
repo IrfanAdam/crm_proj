@@ -1,0 +1,937 @@
+{
+ "tool": "prototype/gems/bake_turntable.py",
+ "generated": "2026-11-29T06:41:57Z",
+ "plan": "[plan:2026-11-28_210000-gem-mobile-fidelity.md#phase-5]",
+ "format": "webp-lossless",
+ "straight_alpha": true,
+ "rgb_dilation": 4,
+ "tile": 320,
+ "stones": [
+  "sapphire",
+  "citrine",
+  "amethyst",
+  "redberyl"
+ ],
+ "frames": 80,
+ "grid": {
+  "yaw_steps": 4,
+  "yaw_step_rad": 0.19634954084936207,
+  "yaw_step_deg": 11.25,
+  "yaw_period_rad": 0.7853981633974483,
+  "yaw_period_deg": 45.0,
+  "yaw_lattice": 96,
+  "yaw_lattice_deg": 3.75,
+  "yaw_lattice_indices": [
+   0,
+   3,
+   6,
+   9
+  ],
+  "yaw_stride": 3,
+  "yaw_wrap": "index(y) = round((y mod pi/4) / (pi/16)) mod 4 \u2014 the 4 views repeat every 45 deg, so yaw 45 deg IS frame 0",
+  "tilt_steps": 5,
+  "tilt_rad": [
+   -0.14,
+   -0.07,
+   0.0,
+   0.07,
+   0.14
+  ],
+  "stones": [
+   "sapphire",
+   "citrine",
+   "amethyst",
+   "redberyl"
+  ],
+  "order": "stone -> tilt -> yaw"
+ },
+ "format_detail": {
+  "codec": "webp",
+  "lossless": true,
+  "exact": true,
+  "quality": 100,
+  "method": 6,
+  "channels": 4,
+  "alpha_quality": 100,
+  "alpha": "straight (NOT premultiplied), 8-bit coverage; rgb carries the stone colour dilated 4 px under the empty region \u2014 multiply rgb by a at sampling (a source-over compositor does this for you). Premultiplied storage does not survive a lossy round trip and was measured +84 over a on the rim; see findings F17.4b",
+  "decode": "createImageBitmap(new Blob([bytes], {type:'image/webp'}))"
+ },
+ "bytes": {
+  "total": 3159772,
+  "budget": 6000000,
+  "per_stone": {
+   "sapphire": 790806,
+   "citrine": 786524,
+   "amethyst": 804924,
+   "redberyl": 777518
+  },
+  "raw_rgba_total": 32768000,
+  "ratio_vs_raw": 10.37,
+  "over_budget": false
+ },
+ "bake": {
+  "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M1 Max, Unspecified Version)",
+  "bounces": 5,
+  "taps": 3,
+  "supersample": 2,
+  "samples_per_texel": 4,
+  "tau": 1,
+  "bloom": "on, per-stone flood gated",
+  "seconds": 18.84,
+  "max_lod": 5
+ },
+ "periodicity": {
+  "source": "\u2026/gemrad-r1/atlas-period/report.md (measured on the prior 32-yaw, 640-frame atlas)",
+  "distinct_views_per_row": 4,
+  "rows_measured": 20,
+  "alpha_unique_per_row": 4,
+  "alpha_period_frames": 4,
+  "alpha_period_deg": 45.0,
+  "yaw_axis_redundancy": 0.875,
+  "d4_over_d1": "0.7-3.1 % (median 2.0 %)",
+  "lossless_price_this_grid": 4321200,
+  "note": "yaw 45 deg is frame 0 by declaration; it was not re-baked"
+ },
+ "deviations": [
+  {
+   "id": "F17.1",
+   "contract": "6 MB for 4 stones at 96x5x320^2",
+   "measured": "raw 786,432,000 B; WebP lossless 67.8 MB; WebP q75 15.6 MB; AVIF q50 10.9 MB; ASTC 6x6 87.3 MB; ETC2 4bpp 98.3 MB",
+   "shipped": "3159772 B at 4 yaw x 5 tilt x 4 stones (lattice 0,3,6,9 = 11.25 deg apart, 45 deg period)"
+  },
+  {
+   "id": "F17.2",
+   "contract": "bake at 4x supersample",
+   "measured": "4x4 (16 samples) moves 18.1 % of interior px >2/255 vs the live dpr-2 frame; the anti-collar tau and the MSAA resolve are per-device-pixel",
+   "shipped": "2x2 (4 samples/texel) = the live dpr-2 buffer"
+  },
+  {
+   "id": "F17.3",
+   "contract": "8 bounces / 8 taps",
+   "measured": "6 bounces 9.8-25.2 % >2/255, 8 bounces 10.7-26.0 %; 5 taps 0.000 % on 3 stones / 17.6 % on amethyst; the shader's tap block tops out at 5",
+   "shipped": "5 bounces / 3 taps, i.e. the shipped trace"
+  },
+  {
+   "id": "F17.4",
+   "contract": "atlas fidelity after encoding",
+   "measured": "the prior pack was WebP q75: post-encode 80.5 % >2/255, p50 6",
+   "shipped": "WebP lossless exact: decoded RGBA is bit-identical to the render (alpha max delta 0), so parity is the pre-encode parity"
+  },
+  {
+   "id": "F17.5",
+   "contract": "yaw cross-fade",
+   "measured": "the 50/50 cross-fade of two frames 3.75 deg apart is already 58-64 % >8/255 vs the true intermediate pose; at 11.25 deg it is 79-83 %",
+   "shipped": "yaw step remains Task 19's to gate; 4 views/45 deg is the measured information, not a fidelity claim"
+  }
+ ],
+ "stamp": {
+  "head": "d19a60a14a204fcc83091173c5e5912e8fac75ed",
+  "frames_px": [
+   320,
+   320
+  ],
+  "shipped_of_baked": "4 of 96 lattice steps (indices 0,3,6,9), 45 deg period"
+ },
+ "index": [
+  {
+   "stone": "sapphire",
+   "tilt": 0,
+   "yaw": 0,
+   "yaw_lattice_index": 0,
+   "yaw_rad": 0.0,
+   "yaw_deg": 0.0,
+   "offset": 0,
+   "length": 37850
+  },
+  {
+   "stone": "sapphire",
+   "tilt": 0,
+   "yaw": 1,
+   "yaw_lattice_index": 3,
+   "yaw_rad": 0.19634954084936207,
+   "yaw_deg": 11.25,
+   "offset": 37850,
+   "length": 37368
+  },
+  {
+   "stone": "sapphire",
+   "tilt": 0,
+   "yaw": 2,
+   "yaw_lattice_index": 6,
+   "yaw_rad": 0.39269908169872414,
+   "yaw_deg": 22.5,
+   "offset": 75218,
+   "length": 38556
+  },
+  {
+   "stone": "sapphire",
+   "tilt": 0,
+   "yaw": 3,
+   "yaw_lattice_index": 9,
+   "yaw_rad": 0.5890486225480862,
+   "yaw_deg": 33.75,
+   "offset": 113774,
+   "length": 38052
+  },
+  {
+   "stone": "sapphire",
+   "tilt": 1,
+   "yaw": 0,
+   "yaw_lattice_index": 0,
+   "yaw_rad": 0.0,
+   "yaw_deg": 0.0,
+   "offset": 151826,
+   "length": 37660
+  },
+  {
+   "stone": "sapphire",
+   "tilt": 1,
+   "yaw": 1,
+   "yaw_lattice_index": 3,
+   "yaw_rad": 0.19634954084936207,
+   "yaw_deg": 11.25,
+   "offset": 189486,
+   "length": 38894
+  },
+  {
+   "stone": "sapphire",
+   "tilt": 1,
+   "yaw": 2,
+   "yaw_lattice_index": 6,
+   "yaw_rad": 0.39269908169872414,
+   "yaw_deg": 22.5,
+   "offset": 228380,
+   "length": 39196
+  },
+  {
+   "stone": "sapphire",
+   "tilt": 1,
+   "yaw": 3,
+   "yaw_lattice_index": 9,
+   "yaw_rad": 0.5890486225480862,
+   "yaw_deg": 33.75,
+   "offset": 267576,
+   "length": 39810
+  },
+  {
+   "stone": "sapphire",
+   "tilt": 2,
+   "yaw": 0,
+   "yaw_lattice_index": 0,
+   "yaw_rad": 0.0,
+   "yaw_deg": 0.0,
+   "offset": 307386,
+   "length": 37826
+  },
+  {
+   "stone": "sapphire",
+   "tilt": 2,
+   "yaw": 1,
+   "yaw_lattice_index": 3,
+   "yaw_rad": 0.19634954084936207,
+   "yaw_deg": 11.25,
+   "offset": 345212,
+   "length": 40492
+  },
+  {
+   "stone": "sapphire",
+   "tilt": 2,
+   "yaw": 2,
+   "yaw_lattice_index": 6,
+   "yaw_rad": 0.39269908169872414,
+   "yaw_deg": 22.5,
+   "offset": 385704,
+   "length": 38746
+  },
+  {
+   "stone": "sapphire",
+   "tilt": 2,
+   "yaw": 3,
+   "yaw_lattice_index": 9,
+   "yaw_rad": 0.5890486225480862,
+   "yaw_deg": 33.75,
+   "offset": 424450,
+   "length": 41022
+  },
+  {
+   "stone": "sapphire",
+   "tilt": 3,
+   "yaw": 0,
+   "yaw_lattice_index": 0,
+   "yaw_rad": 0.0,
+   "yaw_deg": 0.0,
+   "offset": 465472,
+   "length": 39954
+  },
+  {
+   "stone": "sapphire",
+   "tilt": 3,
+   "yaw": 1,
+   "yaw_lattice_index": 3,
+   "yaw_rad": 0.19634954084936207,
+   "yaw_deg": 11.25,
+   "offset": 505426,
+   "length": 40166
+  },
+  {
+   "stone": "sapphire",
+   "tilt": 3,
+   "yaw": 2,
+   "yaw_lattice_index": 6,
+   "yaw_rad": 0.39269908169872414,
+   "yaw_deg": 22.5,
+   "offset": 545592,
+   "length": 41088
+  },
+  {
+   "stone": "sapphire",
+   "tilt": 3,
+   "yaw": 3,
+   "yaw_lattice_index": 9,
+   "yaw_rad": 0.5890486225480862,
+   "yaw_deg": 33.75,
+   "offset": 586680,
+   "length": 40916
+  },
+  {
+   "stone": "sapphire",
+   "tilt": 4,
+   "yaw": 0,
+   "yaw_lattice_index": 0,
+   "yaw_rad": 0.0,
+   "yaw_deg": 0.0,
+   "offset": 627596,
+   "length": 41780
+  },
+  {
+   "stone": "sapphire",
+   "tilt": 4,
+   "yaw": 1,
+   "yaw_lattice_index": 3,
+   "yaw_rad": 0.19634954084936207,
+   "yaw_deg": 11.25,
+   "offset": 669376,
+   "length": 40250
+  },
+  {
+   "stone": "sapphire",
+   "tilt": 4,
+   "yaw": 2,
+   "yaw_lattice_index": 6,
+   "yaw_rad": 0.39269908169872414,
+   "yaw_deg": 22.5,
+   "offset": 709626,
+   "length": 40664
+  },
+  {
+   "stone": "sapphire",
+   "tilt": 4,
+   "yaw": 3,
+   "yaw_lattice_index": 9,
+   "yaw_rad": 0.5890486225480862,
+   "yaw_deg": 33.75,
+   "offset": 750290,
+   "length": 40516
+  },
+  {
+   "stone": "citrine",
+   "tilt": 0,
+   "yaw": 0,
+   "yaw_lattice_index": 0,
+   "yaw_rad": 0.0,
+   "yaw_deg": 0.0,
+   "offset": 790806,
+   "length": 40438
+  },
+  {
+   "stone": "citrine",
+   "tilt": 0,
+   "yaw": 1,
+   "yaw_lattice_index": 3,
+   "yaw_rad": 0.19634954084936207,
+   "yaw_deg": 11.25,
+   "offset": 831244,
+   "length": 38250
+  },
+  {
+   "stone": "citrine",
+   "tilt": 0,
+   "yaw": 2,
+   "yaw_lattice_index": 6,
+   "yaw_rad": 0.39269908169872414,
+   "yaw_deg": 22.5,
+   "offset": 869494,
+   "length": 39896
+  },
+  {
+   "stone": "citrine",
+   "tilt": 0,
+   "yaw": 3,
+   "yaw_lattice_index": 9,
+   "yaw_rad": 0.5890486225480862,
+   "yaw_deg": 33.75,
+   "offset": 909390,
+   "length": 39542
+  },
+  {
+   "stone": "citrine",
+   "tilt": 1,
+   "yaw": 0,
+   "yaw_lattice_index": 0,
+   "yaw_rad": 0.0,
+   "yaw_deg": 0.0,
+   "offset": 948932,
+   "length": 40390
+  },
+  {
+   "stone": "citrine",
+   "tilt": 1,
+   "yaw": 1,
+   "yaw_lattice_index": 3,
+   "yaw_rad": 0.19634954084936207,
+   "yaw_deg": 11.25,
+   "offset": 989322,
+   "length": 38370
+  },
+  {
+   "stone": "citrine",
+   "tilt": 1,
+   "yaw": 2,
+   "yaw_lattice_index": 6,
+   "yaw_rad": 0.39269908169872414,
+   "yaw_deg": 22.5,
+   "offset": 1027692,
+   "length": 40778
+  },
+  {
+   "stone": "citrine",
+   "tilt": 1,
+   "yaw": 3,
+   "yaw_lattice_index": 9,
+   "yaw_rad": 0.5890486225480862,
+   "yaw_deg": 33.75,
+   "offset": 1068470,
+   "length": 39114
+  },
+  {
+   "stone": "citrine",
+   "tilt": 2,
+   "yaw": 0,
+   "yaw_lattice_index": 0,
+   "yaw_rad": 0.0,
+   "yaw_deg": 0.0,
+   "offset": 1107584,
+   "length": 40478
+  },
+  {
+   "stone": "citrine",
+   "tilt": 2,
+   "yaw": 1,
+   "yaw_lattice_index": 3,
+   "yaw_rad": 0.19634954084936207,
+   "yaw_deg": 11.25,
+   "offset": 1148062,
+   "length": 40514
+  },
+  {
+   "stone": "citrine",
+   "tilt": 2,
+   "yaw": 2,
+   "yaw_lattice_index": 6,
+   "yaw_rad": 0.39269908169872414,
+   "yaw_deg": 22.5,
+   "offset": 1188576,
+   "length": 43788
+  },
+  {
+   "stone": "citrine",
+   "tilt": 2,
+   "yaw": 3,
+   "yaw_lattice_index": 9,
+   "yaw_rad": 0.5890486225480862,
+   "yaw_deg": 33.75,
+   "offset": 1232364,
+   "length": 39594
+  },
+  {
+   "stone": "citrine",
+   "tilt": 3,
+   "yaw": 0,
+   "yaw_lattice_index": 0,
+   "yaw_rad": 0.0,
+   "yaw_deg": 0.0,
+   "offset": 1271958,
+   "length": 38134
+  },
+  {
+   "stone": "citrine",
+   "tilt": 3,
+   "yaw": 1,
+   "yaw_lattice_index": 3,
+   "yaw_rad": 0.19634954084936207,
+   "yaw_deg": 11.25,
+   "offset": 1310092,
+   "length": 38448
+  },
+  {
+   "stone": "citrine",
+   "tilt": 3,
+   "yaw": 2,
+   "yaw_lattice_index": 6,
+   "yaw_rad": 0.39269908169872414,
+   "yaw_deg": 22.5,
+   "offset": 1348540,
+   "length": 39758
+  },
+  {
+   "stone": "citrine",
+   "tilt": 3,
+   "yaw": 3,
+   "yaw_lattice_index": 9,
+   "yaw_rad": 0.5890486225480862,
+   "yaw_deg": 33.75,
+   "offset": 1388298,
+   "length": 38308
+  },
+  {
+   "stone": "citrine",
+   "tilt": 4,
+   "yaw": 0,
+   "yaw_lattice_index": 0,
+   "yaw_rad": 0.0,
+   "yaw_deg": 0.0,
+   "offset": 1426606,
+   "length": 38010
+  },
+  {
+   "stone": "citrine",
+   "tilt": 4,
+   "yaw": 1,
+   "yaw_lattice_index": 3,
+   "yaw_rad": 0.19634954084936207,
+   "yaw_deg": 11.25,
+   "offset": 1464616,
+   "length": 36562
+  },
+  {
+   "stone": "citrine",
+   "tilt": 4,
+   "yaw": 2,
+   "yaw_lattice_index": 6,
+   "yaw_rad": 0.39269908169872414,
+   "yaw_deg": 22.5,
+   "offset": 1501178,
+   "length": 38108
+  },
+  {
+   "stone": "citrine",
+   "tilt": 4,
+   "yaw": 3,
+   "yaw_lattice_index": 9,
+   "yaw_rad": 0.5890486225480862,
+   "yaw_deg": 33.75,
+   "offset": 1539286,
+   "length": 38044
+  },
+  {
+   "stone": "amethyst",
+   "tilt": 0,
+   "yaw": 0,
+   "yaw_lattice_index": 0,
+   "yaw_rad": 0.0,
+   "yaw_deg": 0.0,
+   "offset": 1577330,
+   "length": 41546
+  },
+  {
+   "stone": "amethyst",
+   "tilt": 0,
+   "yaw": 1,
+   "yaw_lattice_index": 3,
+   "yaw_rad": 0.19634954084936207,
+   "yaw_deg": 11.25,
+   "offset": 1618876,
+   "length": 40812
+  },
+  {
+   "stone": "amethyst",
+   "tilt": 0,
+   "yaw": 2,
+   "yaw_lattice_index": 6,
+   "yaw_rad": 0.39269908169872414,
+   "yaw_deg": 22.5,
+   "offset": 1659688,
+   "length": 40908
+  },
+  {
+   "stone": "amethyst",
+   "tilt": 0,
+   "yaw": 3,
+   "yaw_lattice_index": 9,
+   "yaw_rad": 0.5890486225480862,
+   "yaw_deg": 33.75,
+   "offset": 1700596,
+   "length": 41300
+  },
+  {
+   "stone": "amethyst",
+   "tilt": 1,
+   "yaw": 0,
+   "yaw_lattice_index": 0,
+   "yaw_rad": 0.0,
+   "yaw_deg": 0.0,
+   "offset": 1741896,
+   "length": 40082
+  },
+  {
+   "stone": "amethyst",
+   "tilt": 1,
+   "yaw": 1,
+   "yaw_lattice_index": 3,
+   "yaw_rad": 0.19634954084936207,
+   "yaw_deg": 11.25,
+   "offset": 1781978,
+   "length": 41388
+  },
+  {
+   "stone": "amethyst",
+   "tilt": 1,
+   "yaw": 2,
+   "yaw_lattice_index": 6,
+   "yaw_rad": 0.39269908169872414,
+   "yaw_deg": 22.5,
+   "offset": 1823366,
+   "length": 40702
+  },
+  {
+   "stone": "amethyst",
+   "tilt": 1,
+   "yaw": 3,
+   "yaw_lattice_index": 9,
+   "yaw_rad": 0.5890486225480862,
+   "yaw_deg": 33.75,
+   "offset": 1864068,
+   "length": 41396
+  },
+  {
+   "stone": "amethyst",
+   "tilt": 2,
+   "yaw": 0,
+   "yaw_lattice_index": 0,
+   "yaw_rad": 0.0,
+   "yaw_deg": 0.0,
+   "offset": 1905464,
+   "length": 41198
+  },
+  {
+   "stone": "amethyst",
+   "tilt": 2,
+   "yaw": 1,
+   "yaw_lattice_index": 3,
+   "yaw_rad": 0.19634954084936207,
+   "yaw_deg": 11.25,
+   "offset": 1946662,
+   "length": 42090
+  },
+  {
+   "stone": "amethyst",
+   "tilt": 2,
+   "yaw": 2,
+   "yaw_lattice_index": 6,
+   "yaw_rad": 0.39269908169872414,
+   "yaw_deg": 22.5,
+   "offset": 1988752,
+   "length": 44954
+  },
+  {
+   "stone": "amethyst",
+   "tilt": 2,
+   "yaw": 3,
+   "yaw_lattice_index": 9,
+   "yaw_rad": 0.5890486225480862,
+   "yaw_deg": 33.75,
+   "offset": 2033706,
+   "length": 41474
+  },
+  {
+   "stone": "amethyst",
+   "tilt": 3,
+   "yaw": 0,
+   "yaw_lattice_index": 0,
+   "yaw_rad": 0.0,
+   "yaw_deg": 0.0,
+   "offset": 2075180,
+   "length": 39110
+  },
+  {
+   "stone": "amethyst",
+   "tilt": 3,
+   "yaw": 1,
+   "yaw_lattice_index": 3,
+   "yaw_rad": 0.19634954084936207,
+   "yaw_deg": 11.25,
+   "offset": 2114290,
+   "length": 38260
+  },
+  {
+   "stone": "amethyst",
+   "tilt": 3,
+   "yaw": 2,
+   "yaw_lattice_index": 6,
+   "yaw_rad": 0.39269908169872414,
+   "yaw_deg": 22.5,
+   "offset": 2152550,
+   "length": 40402
+  },
+  {
+   "stone": "amethyst",
+   "tilt": 3,
+   "yaw": 3,
+   "yaw_lattice_index": 9,
+   "yaw_rad": 0.5890486225480862,
+   "yaw_deg": 33.75,
+   "offset": 2192952,
+   "length": 38680
+  },
+  {
+   "stone": "amethyst",
+   "tilt": 4,
+   "yaw": 0,
+   "yaw_lattice_index": 0,
+   "yaw_rad": 0.0,
+   "yaw_deg": 0.0,
+   "offset": 2231632,
+   "length": 37818
+  },
+  {
+   "stone": "amethyst",
+   "tilt": 4,
+   "yaw": 1,
+   "yaw_lattice_index": 3,
+   "yaw_rad": 0.19634954084936207,
+   "yaw_deg": 11.25,
+   "offset": 2269450,
+   "length": 37256
+  },
+  {
+   "stone": "amethyst",
+   "tilt": 4,
+   "yaw": 2,
+   "yaw_lattice_index": 6,
+   "yaw_rad": 0.39269908169872414,
+   "yaw_deg": 22.5,
+   "offset": 2306706,
+   "length": 37900
+  },
+  {
+   "stone": "amethyst",
+   "tilt": 4,
+   "yaw": 3,
+   "yaw_lattice_index": 9,
+   "yaw_rad": 0.5890486225480862,
+   "yaw_deg": 33.75,
+   "offset": 2344606,
+   "length": 37648
+  },
+  {
+   "stone": "redberyl",
+   "tilt": 0,
+   "yaw": 0,
+   "yaw_lattice_index": 0,
+   "yaw_rad": 0.0,
+   "yaw_deg": 0.0,
+   "offset": 2382254,
+   "length": 39728
+  },
+  {
+   "stone": "redberyl",
+   "tilt": 0,
+   "yaw": 1,
+   "yaw_lattice_index": 3,
+   "yaw_rad": 0.19634954084936207,
+   "yaw_deg": 11.25,
+   "offset": 2421982,
+   "length": 38074
+  },
+  {
+   "stone": "redberyl",
+   "tilt": 0,
+   "yaw": 2,
+   "yaw_lattice_index": 6,
+   "yaw_rad": 0.39269908169872414,
+   "yaw_deg": 22.5,
+   "offset": 2460056,
+   "length": 39020
+  },
+  {
+   "stone": "redberyl",
+   "tilt": 0,
+   "yaw": 3,
+   "yaw_lattice_index": 9,
+   "yaw_rad": 0.5890486225480862,
+   "yaw_deg": 33.75,
+   "offset": 2499076,
+   "length": 38258
+  },
+  {
+   "stone": "redberyl",
+   "tilt": 1,
+   "yaw": 0,
+   "yaw_lattice_index": 0,
+   "yaw_rad": 0.0,
+   "yaw_deg": 0.0,
+   "offset": 2537334,
+   "length": 38750
+  },
+  {
+   "stone": "redberyl",
+   "tilt": 1,
+   "yaw": 1,
+   "yaw_lattice_index": 3,
+   "yaw_rad": 0.19634954084936207,
+   "yaw_deg": 11.25,
+   "offset": 2576084,
+   "length": 37912
+  },
+  {
+   "stone": "redberyl",
+   "tilt": 1,
+   "yaw": 2,
+   "yaw_lattice_index": 6,
+   "yaw_rad": 0.39269908169872414,
+   "yaw_deg": 22.5,
+   "offset": 2613996,
+   "length": 41516
+  },
+  {
+   "stone": "redberyl",
+   "tilt": 1,
+   "yaw": 3,
+   "yaw_lattice_index": 9,
+   "yaw_rad": 0.5890486225480862,
+   "yaw_deg": 33.75,
+   "offset": 2655512,
+   "length": 39504
+  },
+  {
+   "stone": "redberyl",
+   "tilt": 2,
+   "yaw": 0,
+   "yaw_lattice_index": 0,
+   "yaw_rad": 0.0,
+   "yaw_deg": 0.0,
+   "offset": 2695016,
+   "length": 39642
+  },
+  {
+   "stone": "redberyl",
+   "tilt": 2,
+   "yaw": 1,
+   "yaw_lattice_index": 3,
+   "yaw_rad": 0.19634954084936207,
+   "yaw_deg": 11.25,
+   "offset": 2734658,
+   "length": 39268
+  },
+  {
+   "stone": "redberyl",
+   "tilt": 2,
+   "yaw": 2,
+   "yaw_lattice_index": 6,
+   "yaw_rad": 0.39269908169872414,
+   "yaw_deg": 22.5,
+   "offset": 2773926,
+   "length": 41672
+  },
+  {
+   "stone": "redberyl",
+   "tilt": 2,
+   "yaw": 3,
+   "yaw_lattice_index": 9,
+   "yaw_rad": 0.5890486225480862,
+   "yaw_deg": 33.75,
+   "offset": 2815598,
+   "length": 39240
+  },
+  {
+   "stone": "redberyl",
+   "tilt": 3,
+   "yaw": 0,
+   "yaw_lattice_index": 0,
+   "yaw_rad": 0.0,
+   "yaw_deg": 0.0,
+   "offset": 2854838,
+   "length": 37438
+  },
+  {
+   "stone": "redberyl",
+   "tilt": 3,
+   "yaw": 1,
+   "yaw_lattice_index": 3,
+   "yaw_rad": 0.19634954084936207,
+   "yaw_deg": 11.25,
+   "offset": 2892276,
+   "length": 38390
+  },
+  {
+   "stone": "redberyl",
+   "tilt": 3,
+   "yaw": 2,
+   "yaw_lattice_index": 6,
+   "yaw_rad": 0.39269908169872414,
+   "yaw_deg": 22.5,
+   "offset": 2930666,
+   "length": 40650
+  },
+  {
+   "stone": "redberyl",
+   "tilt": 3,
+   "yaw": 3,
+   "yaw_lattice_index": 9,
+   "yaw_rad": 0.5890486225480862,
+   "yaw_deg": 33.75,
+   "offset": 2971316,
+   "length": 38834
+  },
+  {
+   "stone": "redberyl",
+   "tilt": 4,
+   "yaw": 0,
+   "yaw_lattice_index": 0,
+   "yaw_rad": 0.0,
+   "yaw_deg": 0.0,
+   "offset": 3010150,
+   "length": 37194
+  },
+  {
+   "stone": "redberyl",
+   "tilt": 4,
+   "yaw": 1,
+   "yaw_lattice_index": 3,
+   "yaw_rad": 0.19634954084936207,
+   "yaw_deg": 11.25,
+   "offset": 3047344,
+   "length": 36318
+  },
+  {
+   "stone": "redberyl",
+   "tilt": 4,
+   "yaw": 2,
+   "yaw_lattice_index": 6,
+   "yaw_rad": 0.39269908169872414,
+   "yaw_deg": 22.5,
+   "offset": 3083662,
+   "length": 38878
+  },
+  {
+   "stone": "redberyl",
+   "tilt": 4,
+   "yaw": 3,
+   "yaw_lattice_index": 9,
+   "yaw_rad": 0.5890486225480862,
+   "yaw_deg": 33.75,
+   "offset": 3122540,
+   "length": 37232
+  }
+ ]
+}

@@ -1,5 +1,5 @@
 {
-  "generated": "2026-11-23T12:14:20.752Z",
+  "generated": "2026-11-29T09:20:00.414Z",
   "continuation": "20260909_145218_9888b1",
   "plans": [
     "2026-09-16_180000-crm-design-system.md",
@@ -23,9 +23,19 @@
     "2026-10-31_135705-changelog-safepipe-parity.md",
     "2026-11-02_000000-lump-sum-builds.md",
     "2026-11-16_000000-lump-sum-builds.md",
-    "2026-11-16_225300-mobile-perf-parity.md"
+    "2026-11-16_225300-mobile-perf-parity.md",
+    "2026-11-28_210000-gem-mobile-fidelity.md"
   ],
   "commits": [
+    {
+      "sha": "d19a60a",
+      "full": "d19a60a14a204fcc83091173c5e5912e8fac75ed",
+      "date": "2026-11-23",
+      "time": "17:44",
+      "subject": "docs(plan): rev 11 housekeeping — board-tag Task headers + atlas regen",
+      "plan": "2026-11-16_225300-mobile-perf-parity.md",
+      "anchor": "rev-11"
+    },
     {
       "sha": "d378a17",
       "full": "d378a17419b8372613563bb4be84700226d32947",
@@ -5059,6 +5069,20 @@
     }
   ],
   "wip": [
-    "M  src/arch/atlas.json"
+    "M  gallery.html",
+    "M  pitch.html",
+    "A  prototype/gems/bake_turntable.py",
+    "A  prototype/gems/fidelity_composite.py",
+    "A  prototype/gems/pass_budget.py",
+    "A  prototype/gems/proxy_verify.py",
+    "M  scripts/vite/gem-boot.mjs",
+    "M  src/arch/atlas.json",
+    "A  src/components/GemReward/gem-perf-ext.js",
+    "M  src/components/GemReward/gem-perf-hud.js",
+    "M  src/components/GemReward/gem-perf-tune-ext.js",
+    "M  src/components/GemReward/gem-perf-tune.js",
+    "M  src/components/GemReward/gem-perf.js",
+    "A  src/components/GemReward/gem-sprite.js",
+    "M  src/ds/changelog-names.json"
   ]
 }

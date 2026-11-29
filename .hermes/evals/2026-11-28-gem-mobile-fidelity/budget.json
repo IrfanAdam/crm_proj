@@ -1,0 +1,438 @@
+{
+ "probe": "pass_budget/1",
+ "plan": "2026-11-28_210000-gem-mobile-fidelity.md#task-2",
+ "capture": {
+  "file": ".hermes/evals/2026-11-28-gem-mobile-fidelity/captures/capture-r1.json",
+  "tag": "r1",
+  "gl": {
+   "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M1 Max, Unspecified Version)",
+   "vendor": "Google Inc. (Apple)",
+   "timer": {
+    "mode": "gpu",
+    "ext": "EXT_disjoint_timer_query_webgl2",
+    "gpu": "ANGLE (Apple, ANGLE Metal Renderer: Apple M1 Max, Unspecified Version)",
+    "vendor": "Google Inc. (Apple)",
+    "frames": 0,
+    "disjoint": false,
+    "dropped": 0,
+    "attached": true,
+    "hud": true
+   }
+  },
+  "loadavg": [
+   19.75146484375,
+   33.494140625,
+   29.61181640625
+  ],
+  "loadavg_end": [
+   19.75146484375,
+   33.494140625,
+   29.61181640625
+  ],
+  "rounds": [
+   {
+    "round": 1,
+    "base": 6.588
+   },
+   {
+    "round": 2,
+    "base": 6.605
+   }
+  ],
+  "drift": 0.0026,
+  "frames_per_batch": 40,
+  "url": "http://127.0.0.1:5182/gallery.html?gemtimer=1&gemdpr=1"
+ },
+ "method": {
+  "pass_labels": "window.GEM_TIMER.json() p50 per label, 30 samples per cell",
+  "bloom_ms": "bloom-on @0.5x blur minus bloom-on @0.02x blur, same frame",
+  "comp_ms": "bloom-on @0.02x minus bloom-off, same frame",
+  "fit": "two-point general solve, A,A,B,B cells; 2*t1-t2 is the area-ratio-2 reduction",
+  "tolerance": 0.2
+ },
+ "rows": [
+  {
+   "buffer": "812x356",
+   "px": 289072,
+   "bloom": "off",
+   "gem_ms": 3.405,
+   "bloom_ms": 0.0,
+   "comp_ms": 0.0,
+   "harness_ms": 3.585,
+   "timer_n": 30,
+   "raw": {
+    "bloom_delta_ms": 0.0,
+    "comp_delta_ms": 0.0
+   },
+   "total_ms": 3.405,
+   "check_pct": 5.02,
+   "fixed_ms": 1.739,
+   "ns_px": 5.809
+  },
+  {
+   "buffer": "812x356",
+   "px": 289072,
+   "bloom": "on",
+   "gem_ms": 3.595,
+   "bloom_ms": 0.0,
+   "comp_ms": 0.271,
+   "harness_ms": 3.758,
+   "timer_n": 30,
+   "raw": {
+    "bloom_delta_ms": -0.098,
+    "comp_delta_ms": 0.271,
+    "bloom_off_ms": 3.585,
+    "on_res002_ms": 3.856
+   },
+   "total_ms": 3.866,
+   "check_pct": 2.87,
+   "fixed_ms": 1.83,
+   "ns_px": 5.959,
+   "fit": {
+    "gem": {
+     "fixed_ms": 1.83,
+     "ns_px": 5.959,
+     "r2": 0.9998
+    },
+    "bloom": {
+     "fixed_ms": -0.017,
+     "ns_px": 0.035,
+     "r2": 0.8911
+    },
+    "comp": {
+     "fixed_ms": 0.207,
+     "ns_px": 0.003,
+     "r2": 0.001
+    }
+   }
+  },
+  {
+   "buffer": "786x1000",
+   "px": 786000,
+   "bloom": "off",
+   "gem_ms": 6.325,
+   "bloom_ms": 0.0,
+   "comp_ms": 0.0,
+   "harness_ms": 6.515,
+   "timer_n": 30,
+   "raw": {
+    "bloom_delta_ms": 0.0,
+    "comp_delta_ms": 0.0
+   },
+   "total_ms": 6.325,
+   "check_pct": 2.92,
+   "fixed_ms": 1.739,
+   "ns_px": 5.809
+  },
+  {
+   "buffer": "786x1000",
+   "px": 786000,
+   "bloom": "on",
+   "gem_ms": 6.45,
+   "bloom_ms": 0.0,
+   "comp_ms": 0.115,
+   "harness_ms": 6.607,
+   "timer_n": 30,
+   "raw": {
+    "bloom_delta_ms": -0.022,
+    "comp_delta_ms": 0.115,
+    "bloom_off_ms": 6.515,
+    "on_res002_ms": 6.63
+   },
+   "total_ms": 6.565,
+   "check_pct": 0.64,
+   "fixed_ms": 1.83,
+   "ns_px": 5.959,
+   "fit": {
+    "gem": {
+     "fixed_ms": 1.83,
+     "ns_px": 5.959,
+     "r2": 0.9998
+    },
+    "bloom": {
+     "fixed_ms": -0.017,
+     "ns_px": 0.035,
+     "r2": 0.8911
+    },
+    "comp": {
+     "fixed_ms": 0.207,
+     "ns_px": 0.003,
+     "r2": 0.001
+    }
+   }
+  },
+  {
+   "buffer": "1179x1500",
+   "px": 1768500,
+   "bloom": "off",
+   "gem_ms": 12.005,
+   "bloom_ms": 0.0,
+   "comp_ms": 0.0,
+   "harness_ms": 12.305,
+   "timer_n": 30,
+   "raw": {
+    "bloom_delta_ms": 0.0,
+    "comp_delta_ms": 0.0
+   },
+   "total_ms": 12.005,
+   "check_pct": 2.44,
+   "fixed_ms": 1.739,
+   "ns_px": 5.809
+  },
+  {
+   "buffer": "1179x1500",
+   "px": 1768500,
+   "bloom": "on",
+   "gem_ms": 12.39,
+   "bloom_ms": 0.049,
+   "comp_ms": 0.245,
+   "harness_ms": 12.599,
+   "timer_n": 30,
+   "raw": {
+    "bloom_delta_ms": 0.049,
+    "comp_delta_ms": 0.245,
+    "bloom_off_ms": 12.305,
+    "on_res002_ms": 12.55
+   },
+   "total_ms": 12.684,
+   "check_pct": 0.67,
+   "fixed_ms": 1.83,
+   "ns_px": 5.959,
+   "fit": {
+    "gem": {
+     "fixed_ms": 1.83,
+     "ns_px": 5.959,
+     "r2": 0.9998
+    },
+    "bloom": {
+     "fixed_ms": -0.017,
+     "ns_px": 0.035,
+     "r2": 0.8911
+    },
+    "comp": {
+     "fixed_ms": 0.207,
+     "ns_px": 0.003,
+     "r2": 0.001
+    }
+   }
+  }
+ ],
+ "fits": [
+  {
+   "pass": "gem@bloom-on",
+   "pair": [
+    "812x356",
+    "786x1000"
+   ],
+   "fixed_ms": 1.934,
+   "ns_px": 5.745,
+   "fixed_2t1_t2": 0.74,
+   "area_ratio": 2.719,
+   "form": "two-point general solve (2*t1-t2 only when area ratio == 2)"
+  },
+  {
+   "pass": "gem@bloom-on",
+   "pair": [
+    "786x1000",
+    "1179x1500"
+   ],
+   "fixed_ms": 1.698,
+   "ns_px": 6.046,
+   "fixed_2t1_t2": 0.51,
+   "area_ratio": 2.25,
+   "form": "two-point general solve (2*t1-t2 only when area ratio == 2)"
+  },
+  {
+   "pass": "gem@bloom-on",
+   "pair": "all",
+   "fixed_ms": 1.83,
+   "ns_px": 5.959,
+   "r2": 0.9998,
+   "px": [
+    289072,
+    786000,
+    1768500
+   ],
+   "ms": [
+    3.595,
+    6.45,
+    12.39
+   ],
+   "form": "least squares"
+  },
+  {
+   "pass": "gem@bloom-off",
+   "pair": [
+    "812x356",
+    "786x1000"
+   ],
+   "fixed_ms": 1.706,
+   "ns_px": 5.876,
+   "fixed_2t1_t2": 0.485,
+   "area_ratio": 2.719,
+   "form": "two-point general solve (2*t1-t2 only when area ratio == 2)"
+  },
+  {
+   "pass": "gem@bloom-off",
+   "pair": [
+    "786x1000",
+    "1179x1500"
+   ],
+   "fixed_ms": 1.781,
+   "ns_px": 5.781,
+   "fixed_2t1_t2": 0.645,
+   "area_ratio": 2.25,
+   "form": "two-point general solve (2*t1-t2 only when area ratio == 2)"
+  },
+  {
+   "pass": "gem@bloom-off",
+   "pair": "all",
+   "fixed_ms": 1.739,
+   "ns_px": 5.809,
+   "r2": 1.0,
+   "px": [
+    289072,
+    786000,
+    1768500
+   ],
+   "ms": [
+    3.405,
+    6.325,
+    12.005
+   ],
+   "form": "least squares"
+  },
+  {
+   "pass": "bloom@bloom-on",
+   "pair": [
+    "812x356",
+    "786x1000"
+   ],
+   "fixed_ms": 0.0,
+   "ns_px": 0.0,
+   "fixed_2t1_t2": 0.0,
+   "area_ratio": 2.719,
+   "form": "two-point general solve (2*t1-t2 only when area ratio == 2)"
+  },
+  {
+   "pass": "bloom@bloom-on",
+   "pair": [
+    "786x1000",
+    "1179x1500"
+   ],
+   "fixed_ms": -0.039,
+   "ns_px": 0.05,
+   "fixed_2t1_t2": -0.049,
+   "area_ratio": 2.25,
+   "form": "two-point general solve (2*t1-t2 only when area ratio == 2)"
+  },
+  {
+   "pass": "bloom@bloom-on",
+   "pair": "all",
+   "fixed_ms": -0.017,
+   "ns_px": 0.035,
+   "r2": 0.8911,
+   "px": [
+    289072,
+    786000,
+    1768500
+   ],
+   "ms": [
+    0.0,
+    0.0,
+    0.049
+   ],
+   "form": "least squares"
+  },
+  {
+   "pass": "comp@bloom-on",
+   "pair": [
+    "812x356",
+    "786x1000"
+   ],
+   "fixed_ms": 0.362,
+   "ns_px": -0.314,
+   "fixed_2t1_t2": 0.427,
+   "area_ratio": 2.719,
+   "form": "two-point general solve (2*t1-t2 only when area ratio == 2)"
+  },
+  {
+   "pass": "comp@bloom-on",
+   "pair": [
+    "786x1000",
+    "1179x1500"
+   ],
+   "fixed_ms": 0.011,
+   "ns_px": 0.132,
+   "fixed_2t1_t2": -0.015,
+   "area_ratio": 2.25,
+   "form": "two-point general solve (2*t1-t2 only when area ratio == 2)"
+  },
+  {
+   "pass": "comp@bloom-on",
+   "pair": "all",
+   "fixed_ms": 0.207,
+   "ns_px": 0.003,
+   "r2": 0.001,
+   "px": [
+    289072,
+    786000,
+    1768500
+   ],
+   "ms": [
+    0.271,
+    0.115,
+    0.245
+   ],
+   "form": "least squares"
+  },
+  {
+   "pass": "frame@bloom-on",
+   "pair": [
+    "812x356",
+    "786x1000"
+   ],
+   "fixed_ms": 2.101,
+   "ns_px": 5.733,
+   "fixed_2t1_t2": 0.909,
+   "area_ratio": 2.719,
+   "form": "two-point general solve (2*t1-t2 only when area ratio == 2)"
+  },
+  {
+   "pass": "frame@bloom-on",
+   "pair": [
+    "786x1000",
+    "1179x1500"
+   ],
+   "fixed_ms": 1.813,
+   "ns_px": 6.099,
+   "fixed_2t1_t2": 0.615,
+   "area_ratio": 2.25,
+   "form": "two-point general solve (2*t1-t2 only when area ratio == 2)"
+  },
+  {
+   "pass": "frame@bloom-on",
+   "pair": "all",
+   "fixed_ms": 1.974,
+   "ns_px": 5.993,
+   "r2": 0.9998,
+   "px": [
+    289072,
+    786000,
+    1768500
+   ],
+   "ms": [
+    3.758,
+    6.607,
+    12.599
+   ],
+   "form": "least squares"
+  }
+ ],
+ "refused": [],
+ "notes": [
+  "On ANGLE/Metal the three EXT_disjoint_timer_query labels collapse: gem, bloom and comp p50 all equal the frame time (measured, all three within 1 % of each other). The tension is recorded, not hidden: bloom_ms and comp_ms come from the blur-resolution and bloom toggles.",
+  "bloom-off is not faster than bloom-on at any of the three buffers (measured; the sign also flipped between sessions), so the bloom chain is at or below the noise floor at ratio 1 \u2014 the plan's 33 % bloom share is not reproduced by this instrument.",
+  "gem_ms for a bloom-on row is the timer's gem label, i.e. the whole frame on this build; the bloom-off row is the clean single-pass gem number."
+ ]
+}

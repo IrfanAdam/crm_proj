@@ -1,0 +1,137 @@
+ARM sapp live ANGLE (Apple, ANGLE Metal Renderer: Apple M1 Max, Unspecified Version)
+REF sapp live y0 [640, 640] stable=True
+REF sapp live y3 [640, 640] stable=True
+REF sapp live y6 [640, 640] stable=True
+REF sapp live y9 [640, 640] stable=True
+REF sapp sil y0 [640, 640] stable=True
+REF sapp sil y3 [640, 640] stable=True
+REF sapp sil y6 [640, 640] stable=True
+REF sapp sil y9 [640, 640] stable=True
+REF sapp nopool y0 [640, 640] stable=True
+REF sapp nopool y3 [640, 640] stable=True
+REF sapp nopool y6 [640, 640] stable=True
+REF sapp nopool y9 [640, 640] stable=True
+ARM sapp bake ANGLE (Apple, ANGLE Metal Renderer: Apple M1 Max, Unspecified Version)
+FRAME sapp 26 y0 t0 26ms
+FRAME sapp 16 y3 t0 16ms
+FRAME sapp 17 y6 t0 17ms
+FRAME sapp 18 y9 t0 18ms
+FRAME sapp 21 y0 t1 21ms
+FRAME sapp 16 y3 t1 16ms
+FRAME sapp 16 y6 t1 16ms
+FRAME sapp 16 y9 t1 16ms
+FRAME sapp 15 y0 t2 15ms
+FRAME sapp 16 y3 t2 16ms
+FRAME sapp 15 y6 t2 15ms
+FRAME sapp 17 y9 t2 17ms
+FRAME sapp 16 y0 t3 16ms
+FRAME sapp 17 y3 t3 17ms
+FRAME sapp 17 y6 t3 17ms
+FRAME sapp 17 y9 t3 17ms
+FRAME sapp 17 y0 t4 17ms
+FRAME sapp 18 y3 t4 18ms
+FRAME sapp 16 y6 t4 16ms
+FRAME sapp 17 y9 t4 17ms
+ARM citr live ANGLE (Apple, ANGLE Metal Renderer: Apple M1 Max, Unspecified Version)
+REF citr live y0 [640, 640] stable=True
+REF citr live y3 [640, 640] stable=True
+REF citr live y6 [640, 640] stable=True
+REF citr live y9 [640, 640] stable=True
+REF citr sil y0 [640, 640] stable=True
+REF citr sil y3 [640, 640] stable=True
+REF citr sil y6 [640, 640] stable=True
+REF citr sil y9 [640, 640] stable=True
+REF citr nopool y0 [640, 640] stable=True
+REF citr nopool y3 [640, 640] stable=True
+REF citr nopool y6 [640, 640] stable=True
+REF citr nopool y9 [640, 640] stable=True
+ARM citr bake ANGLE (Apple, ANGLE Metal Renderer: Apple M1 Max, Unspecified Version)
+FRAME citr 20 y0 t0 20ms
+FRAME citr 16 y3 t0 16ms
+FRAME citr 15 y6 t0 15ms
+FRAME citr 16 y9 t0 16ms
+FRAME citr 19 y0 t1 19ms
+FRAME citr 15 y3 t1 15ms
+FRAME citr 16 y6 t1 16ms
+FRAME citr 16 y9 t1 16ms
+FRAME citr 16 y0 t2 16ms
+FRAME citr 17 y3 t2 17ms
+FRAME citr 15 y6 t2 15ms
+FRAME citr 15 y9 t2 15ms
+FRAME citr 15 y0 t3 15ms
+FRAME citr 15 y3 t3 15ms
+FRAME citr 16 y6 t3 16ms
+FRAME citr 14 y9 t3 14ms
+FRAME citr 16 y0 t4 16ms
+FRAME citr 17 y3 t4 17ms
+FRAME citr 17 y6 t4 17ms
+FRAME citr 16 y9 t4 16ms
+ARM amet live ANGLE (Apple, ANGLE Metal Renderer: Apple M1 Max, Unspecified Version)
+REF amet live y0 [640, 640] stable=True
+REF amet live y3 [640, 640] stable=True
+REF amet live y6 [640, 640] stable=True
+REF amet live y9 [640, 640] stable=True
+REF amet sil y0 [640, 640] stable=True
+REF amet sil y3 [640, 640] stable=True
+REF amet sil y6 [640, 640] stable=True
+REF amet sil y9 [640, 640] stable=True
+REF amet nopool y0 [640, 640] stable=True
+REF amet nopool y3 [640, 640] stable=True
+REF amet nopool y6 [640, 640] stable=True
+REF amet nopool y9 [640, 640] stable=True
+ARM amet bake ANGLE (Apple, ANGLE Metal Renderer: Apple M1 Max, Unspecified Version)
+FRAME amet 23 y0 t0 23ms
+FRAME amet 16 y3 t0 16ms
+FRAME amet 18 y6 t0 18ms
+FRAME amet 18 y9 t0 18ms
+FRAME amet 22 y0 t1 22ms
+FRAME amet 16 y3 t1 16ms
+FRAME amet 15 y6 t1 15ms
+FRAME amet 17 y9 t1 17ms
+FRAME amet 16 y0 t2 16ms
+FRAME amet 18 y3 t2 18ms
+FRAME amet 17 y6 t2 17ms
+FRAME amet 16 y9 t2 16ms
+FRAME amet 16 y0 t3 16ms
+FRAME amet 15 y3 t3 15ms
+FRAME amet 17 y6 t3 17ms
+FRAME amet 16 y9 t3 16ms
+FRAME amet 17 y0 t4 17ms
+FRAME amet 18 y3 t4 18ms
+FRAME amet 17 y6 t4 17ms
+FRAME amet 16 y9 t4 16ms
+ARM redb live ANGLE (Apple, ANGLE Metal Renderer: Apple M1 Max, Unspecified Version)
+REF redb live y0 [640, 640] stable=True
+REF redb live y3 [640, 640] stable=True
+REF redb live y6 [640, 640] stable=True
+REF redb live y9 [640, 640] stable=True
+REF redb sil y0 [640, 640] stable=True
+REF redb sil y3 [640, 640] stable=True
+REF redb sil y6 [640, 640] stable=True
+REF redb sil y9 [640, 640] stable=True
+REF redb nopool y0 [640, 640] stable=True
+REF redb nopool y3 [640, 640] stable=True
+REF redb nopool y6 [640, 640] stable=True
+REF redb nopool y9 [640, 640] stable=True
+ARM redb bake ANGLE (Apple, ANGLE Metal Renderer: Apple M1 Max, Unspecified Version)
+FRAME redb 26 y0 t0 26ms
+FRAME redb 21 y3 t0 21ms
+FRAME redb 18 y6 t0 18ms
+FRAME redb 20 y9 t0 20ms
+FRAME redb 20 y0 t1 20ms
+FRAME redb 16 y3 t1 16ms
+FRAME redb 15 y6 t1 15ms
+FRAME redb 17 y9 t1 17ms
+FRAME redb 16 y0 t2 16ms
+FRAME redb 17 y3 t2 17ms
+FRAME redb 18 y6 t2 18ms
+FRAME redb 16 y9 t2 16ms
+FRAME redb 16 y0 t3 16ms
+FRAME redb 15 y3 t3 15ms
+FRAME redb 15 y6 t3 15ms
+FRAME redb 17 y9 t3 17ms
+FRAME redb 16 y0 t4 16ms
+FRAME redb 16 y3 t4 16ms
+FRAME redb 18 y6 t4 18ms
+FRAME redb 16 y9 t4 16ms
+DONE {"event": "done", "adapter": "ANGLE (Apple, ANGLE Metal Renderer: Apple M1 Max, Unspecified Version)", "seconds": 17.19, "frames": 80, "ss": 2, "tau": 1, "bounce": 5, "taps": 3, "pageErrors": ["TypeError: Cannot read properties of undefined (reading 'el')\n    at readout (http://127.0.0.1:5192/src/ds/deck-lab.js:16:32)\n    at http://127.0.0.1:5192/src/ds/deck-lab.js:72:1", "TypeError: Cannot read properties of undefined (reading 'el')\n    at readout (http://127.0.0.1:5192/src/ds/deck-lab.js:16:32)\n    at http://127.0.0.1:5192/src/ds/deck-lab.js:72:1", "TypeError: Cannot read properties of undefined (reading 'el')\n    at readout (http://127.0.0.1:5192/src/ds/deck-lab.js:16:32)\n    at http://127.0.0.1:5192/src/ds/deck-lab.js:72:1", "TypeError: Cannot read properties of undefined (reading 'el')\n    at readout (http://127.0.0.1:5192/src/ds/deck-lab.js:16:32)\n    at http://127.0.0.1:5192/src/ds/deck-lab.js:72:1"]}

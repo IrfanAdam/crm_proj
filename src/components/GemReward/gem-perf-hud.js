@@ -15,6 +15,7 @@ const dm = ua.match(/iPhone|iPad|iPod|Android|Macintosh/), dv = ua.match(/OS (\d
 const dev = (dm ? dm[0].replace('Macintosh', 'Mac') : 'device') + (dm && dm[0] !== 'Macintosh' && dv[1] ? ' ' + dv[1] + (dv[2] ? '.' + dv[2] : '') : '');
 const dpr = Math.round((W.devicePixelRatio || 1) * 100) / 100, sw0 = (W.screen && W.screen.width) || 0, sh0 = (W.screen && W.screen.height) || 0;
 const rigs = function () { const r = W.GEM3D && W.GEM3D.rigs; return (r && r.length) ? r : (rg ? [rg] : 0); }, cfgo = function () { return (W.GEM_PERF && W.GEM_PERF.config) ? W.GEM_PERF.config() : 0; };
+const tier = function () { try { const P = W.GEM_PERF; return (P && P.tier) ? String(P.tier()) : '-'; } catch (e) { return '-'; } };   // the resolved capability row, printed — a screenshot must say which policy made the pixels
 const q = function (src, n) { SR.set(src); if (!n) return SR.subarray(0, 0); const v = SR.subarray(0, n); v.sort(); return v; };
 const pq = function (v, f) { return v.length ? v[Math.min(v.length - 1, Math.floor(v.length * f))] : 0; }, hit = function (a, n) { let c = 0; for (let i = 0; i < n; i++) if (a[i] > 50) c++; return c; };
 const bl = function () { try { return W.GEM_BLOOM && W.GEM_BLOOM.on ? (W.GEM_BLOOM.on() ? 'on' : 'off') : '-'; } catch (e) { return '-'; } };
@@ -23,8 +24,7 @@ const md = function () { const F = W.GEM_FACETS; return F ? (F.choice === 'textu
 const sid = function (r) { const c = r.canvas || {}, d = (c.dataset && c.dataset.gem) || 'gem'; let h = '';
 try { const o = c.closest && (c.closest('[data-panel]') || c.closest('[data-gem-surface]')); h = o ? (o.dataset.panel || o.dataset.gemSurface || '') : ''; } catch (e) { }
 if (!h && c.parentElement) h = String(c.parentElement.className || '').split(' ')[0].slice(0, 12); return d + (h ? ':' + h : ''); };
-// — probe: read the GPU off the LIVE context — a second context costs a device context and can evict the rig's own.
-function probe() { if (gpu) return 1; const r = rigs(); let g = 0;
+function probe() {   // read the GPU off the LIVE context — a second context costs a device context and can evict the rig's own if (gpu) return 1; const r = rigs(); let g = 0;
 if (r) for (let i = 0; i < r.length && !g; i++) try { if (r[i].renderer && r[i].renderer.getContext) g = r[i].renderer.getContext(); } catch (e) { } if (!g) return 0;
 try { const x = g.getExtension('WEBGL_debug_renderer_info'); gpu = String((x && g.getParameter(x.UNMASKED_RENDERER_WEBGL)) || g.getParameter(g.RENDERER) || '?').replace(/\s+/g, ' ').slice(0, 44);
 maxv = g.getParameter(g.MAX_FRAGMENT_UNIFORM_VECTORS) || 0, ver = (W.WebGL2RenderingContext && g instanceof W.WebGL2RenderingContext) ? 'webgl2' : 'webgl1'; } catch (e) { gpu = 'n/a'; }
@@ -36,20 +36,20 @@ function mk() { if (box || !D || !D.body || !D.createElement) return box; const 
 box = D.createElement('div');
 box.style.cssText = 'position:fixed;left:8px;bottom:8px;z-index:2147483647;pointer-events:auto;font:11px/1.35 ui-monospace,SFMono-Regular,Menlo,monospace;white-space:pre-wrap;max-width:calc(100vw - 16px);box-sizing:border-box;background:rgba(0,0,0,.62);color:rgba(255,255,255,.96);padding:6px 8px;border-radius:6px;user-select:text;-webkit-user-select:text';
 box.addEventListener('click', tap); p.appendChild(box); return box; }
-// — copy: promise-or-throw, both land on the same path; a refused clipboard selects the panel text instead of dying silently.
-function done() { tapAt = perf(); draw(); }
+function done() { tapAt = perf(); draw(); }   // copy: promise-or-throw both land here
 function sel() { try { const g = D.createRange(); g.selectNodeContents(box); const s = W.getSelection && W.getSelection(); if (s) { s.removeAllRanges(); s.addRange(g); } } catch (e) { } done(); }
 function tap() { let p = 0;
 try { p = NA.clipboard && NA.clipboard.writeText ? NA.clipboard.writeText(jsn()) : 0; } catch (e) { p = 0; }
 if (p && typeof p.then === 'function') p.then(done, sel); else if (p) done(); else sel(); }
 function jsn() { const r = RS, out = [];
 for (let i = 0; i < r.length; i++) out.push({ stone: r[i].stone, css: r[i].css, buf: r[i].buf, ratio: r[i].ratio, band: r[i].band });
-return JSON.stringify({ at: new Date().toISOString(), ua: ua, url: String(LO.href || ''), vw: num(W.innerWidth, 0), vh: num(W.innerHeight, 0), dpr: dpr, screen: [sw0, sh0], cores: num(NA.hardwareConcurrency, 0), mem: num(NA.deviceMemory, 0), gpu: gpu, vec4: maxv, gl: ver, frame: { med: sm, p95: sp, worst: sw, fps: sm > 0 ? Math.round(1000 / sm) : 0, hitch: sk, n: nF }, js: sj, gpuInferred: sg, longtask: { n: lgN, s: lgT / 1000 }, bloom: bl(), planes: npl(), shader: md(), prog: pg(), min: cmin, ceil: cmax, steps: cur ? cur.steps | 0 : 0, est: cur ? num(cur.est, 0) : 0, fail: cur && cur.failAt < 1e8 ? cur.failAt : null, rigs: out }); }
+return JSON.stringify({ at: new Date().toISOString(), ua: ua, url: String(LO.href || ''), tier: tier(), vw: num(W.innerWidth, 0), vh: num(W.innerHeight, 0), dpr: dpr, screen: [sw0, sh0], cores: num(NA.hardwareConcurrency, 0), mem: num(NA.deviceMemory, 0), gpu: gpu, vec4: maxv, gl: ver, frame: { med: sm, p95: sp, worst: sw, fps: sm > 0 ? Math.round(1000 / sm) : 0, hitch: sk, n: nF }, js: sj, gpuInferred: sg, longtask: { n: lgN, s: lgT / 1000 }, bloom: bl(), planes: npl(), shader: md(), prog: pg(), min: cmin, ceil: cmax, steps: cur ? cur.steps | 0 : 0, est: cur ? num(cur.est, 0) : 0, fail: cur && cur.failAt < 1e8 ? cur.failAt : null, rigs: out }); }
 function draw() { try {
 if (!box && !mk()) return; const sfx = sf(); if (!sfx) { box.style.display = 'none'; return; } box.style.display = ''; if (sfx !== 1 && box.parentNode !== sfx) sfx.appendChild(box); else fsc();
-const c = cfgo(), qf = q(FR, nF), r = rigs(), cf = c || {}; cmin = num(cf.min, 1); cmax = cf.max > 0 ? cf.max : Math.min(dpr, 2);
+const c = cfgo(), qf = q(FR, nF), r = rigs(), cf = c || {}; cmin = num(cf.min, 1);
+const cE = W.GEM_PERF && W.GEM_PERF.cap ? num(W.GEM_PERF.cap(), 0) : 0; cmax = cE > 0 ? cE : (cf.max > 0 ? cf.max : Math.min(dpr, 2));   // the controller's live ceiling, not the raw config — the band must agree with the ratio
 sm = nF ? pq(qf, 0.5) : num(ml, 0), sp = pq(qf, 0.95), sw = pq(qf, 1), sk = hit(FR, nF); const qj = q(JS, nJ); sj = pq(qj, 0.5), sg = sm > sj ? sm - sj : 0;   // frame stats land BEFORE the js sort reuses SR
-let s = 'GEM PERF ' + dev + ' dpr' + dpr + ' ' + sw0 + 'x' + sh0 + '\n' + (gpu || 'gpu ?') + ' vec4 ' + (maxv || '-') + ' ' + (ver || '-') + '\n', k = 0;
+let s = 'GEM PERF ' + dev + ' dpr' + dpr + ' ' + sw0 + 'x' + sh0 + ' tier ' + tier() + '\n' + (gpu || 'gpu ?') + ' vec4 ' + (maxv || '-') + ' ' + (ver || '-') + '\n', k = 0;
 for (let i = 0; r && i < r.length && k < 2; i++) { const g = r[i] || {};
 if (!g.renderer || g.dead || !(g.vis || g.raf)) continue;
 const el = g.renderer.domElement || {}, w = Math.round(g.w || 0), h = Math.round(g.h || 0);

@@ -1,0 +1,322 @@
+{
+ "pose": {
+  "yaw": 0,
+  "tilt": 0.0,
+  "yaw_deg": 0.0,
+  "tilt_rad": 0.0
+ },
+ "stones": {
+  "sapphire": {
+   "live_same_adapter_nopool": {
+    "px": 30759,
+    "gt2": 0.0,
+    "gt8": 0.0,
+    "max": 1,
+    "p50": 1,
+    "p99": 1
+   },
+   "interior_px": 30759,
+   "live_same_adapter_with_pool": {
+    "px": 30759,
+    "gt2": 0.0,
+    "gt8": 0.0,
+    "max": 1,
+    "p50": 1,
+    "p99": 1
+   },
+   "pool_reference_note": "caustic pool left visible: not bit-stable between runs (measured drift, see findings)",
+   "live_oracle": {
+    "px": 30759,
+    "gt2": 1.2842,
+    "gt8": 0.6275,
+    "max": 58,
+    "p50": 0,
+    "p99": 4
+   },
+   "null_pair_metal_vs_oracle": {
+    "px": 30759,
+    "gt2": 1.2842,
+    "gt8": 0.6242,
+    "max": 58,
+    "p50": 0,
+    "p99": 4
+   },
+   "alpha_edge_vs_oracle_mask": {
+    "n": 968,
+    "mean": 0.169,
+    "max": 2,
+    "frac_le_1": 0.999
+   },
+   "alpha_edge_vs_live_silhouette": {
+    "n": 968,
+    "mean": 0.0,
+    "max": 0,
+    "frac_le_1": 1.0
+   },
+   "yaw_crossfade_stride1": {
+    "gt8": 58.1001,
+    "max": 124,
+    "yaw_step_deg": 3.75,
+    "pair": [
+     65,
+     66,
+     65
+    ]
+   },
+   "yaw_crossfade_stride2": {
+    "gt8": 69.2318,
+    "max": 231,
+    "yaw_step_deg": 7.5,
+    "pair": [
+     90,
+     92,
+     91
+    ]
+   },
+   "yaw_crossfade_stride3": {
+    "gt8": 78.8582,
+    "max": 243,
+    "yaw_step_deg": 11.25,
+    "pair": [
+     33,
+     36,
+     34
+    ]
+   },
+   "yaw_crossfade_stride4": {
+    "gt8": 83.0976,
+    "max": 246,
+    "yaw_step_deg": 15.0,
+    "pair": [
+     92,
+     0,
+     94
+    ]
+   },
+   "yaw_crossfade_gt8_pct": 78.8582,
+   "straight_alpha_rim_rgb_over_a": 14
+  },
+  "citrine": {
+   "live_same_adapter_nopool": {
+    "px": 30759,
+    "gt2": 0.0,
+    "gt8": 0.0,
+    "max": 1,
+    "p50": 1,
+    "p99": 1
+   },
+   "interior_px": 30759,
+   "live_same_adapter_with_pool": {
+    "px": 30759,
+    "gt2": 21.1483,
+    "gt8": 15.862,
+    "max": 62,
+    "p50": 1,
+    "p99": 52
+   },
+   "pool_reference_note": "caustic pool left visible: not bit-stable between runs (measured drift, see findings)",
+   "alpha_edge_vs_live_silhouette": {
+    "n": 968,
+    "mean": 0.0,
+    "max": 0,
+    "frac_le_1": 1.0
+   },
+   "yaw_crossfade_stride1": {
+    "gt8": 64.0463,
+    "max": 127,
+    "yaw_step_deg": 3.75,
+    "pair": [
+     64,
+     65,
+     64
+    ]
+   },
+   "yaw_crossfade_stride2": {
+    "gt8": 73.3184,
+    "max": 240,
+    "yaw_step_deg": 7.5,
+    "pair": [
+     90,
+     92,
+     91
+    ]
+   },
+   "yaw_crossfade_stride3": {
+    "gt8": 83.1334,
+    "max": 246,
+    "yaw_step_deg": 11.25,
+    "pair": [
+     54,
+     57,
+     55
+    ]
+   },
+   "yaw_crossfade_stride4": {
+    "gt8": 87.35,
+    "max": 246,
+    "yaw_step_deg": 15.0,
+    "pair": [
+     64,
+     68,
+     66
+    ]
+   },
+   "yaw_crossfade_gt8_pct": 83.1334,
+   "straight_alpha_rim_rgb_over_a": 66
+  },
+  "amethyst": {
+   "live_same_adapter_nopool": {
+    "px": 30759,
+    "gt2": 0.0,
+    "gt8": 0.0,
+    "max": 2,
+    "p50": 1,
+    "p99": 1
+   },
+   "interior_px": 30759,
+   "live_same_adapter_with_pool": {
+    "px": 30759,
+    "gt2": 17.8809,
+    "gt8": 12.3379,
+    "max": 60,
+    "p50": 1,
+    "p99": 50
+   },
+   "pool_reference_note": "caustic pool left visible: not bit-stable between runs (measured drift, see findings)",
+   "alpha_edge_vs_live_silhouette": {
+    "n": 968,
+    "mean": 0.0,
+    "max": 0,
+    "frac_le_1": 1.0
+   },
+   "yaw_crossfade_stride1": {
+    "gt8": 62.8662,
+    "max": 124,
+    "yaw_step_deg": 3.75,
+    "pair": [
+     78,
+     79,
+     78
+    ]
+   },
+   "yaw_crossfade_stride2": {
+    "gt8": 71.7969,
+    "max": 230,
+    "yaw_step_deg": 7.5,
+    "pair": [
+     66,
+     68,
+     67
+    ]
+   },
+   "yaw_crossfade_stride3": {
+    "gt8": 81.2575,
+    "max": 238,
+    "yaw_step_deg": 11.25,
+    "pair": [
+     87,
+     90,
+     88
+    ]
+   },
+   "yaw_crossfade_stride4": {
+    "gt8": 85.1718,
+    "max": 243,
+    "yaw_step_deg": 15.0,
+    "pair": [
+     88,
+     92,
+     90
+    ]
+   },
+   "yaw_crossfade_gt8_pct": 81.2575,
+   "straight_alpha_rim_rgb_over_a": 73
+  },
+  "redberyl": {
+   "live_same_adapter_nopool": {
+    "px": 30759,
+    "gt2": 0.0,
+    "gt8": 0.0,
+    "max": 1,
+    "p50": 1,
+    "p99": 1
+   },
+   "interior_px": 30759,
+   "live_same_adapter_with_pool": {
+    "px": 30759,
+    "gt2": 0.0,
+    "gt8": 0.0,
+    "max": 1,
+    "p50": 1,
+    "p99": 1
+   },
+   "pool_reference_note": "caustic pool left visible: not bit-stable between runs (measured drift, see findings)",
+   "alpha_edge_vs_live_silhouette": {
+    "n": 968,
+    "mean": 0.0,
+    "max": 0,
+    "frac_le_1": 1.0
+   },
+   "yaw_crossfade_stride1": {
+    "gt8": 60.7009,
+    "max": 115,
+    "yaw_step_deg": 3.75,
+    "pair": [
+     55,
+     56,
+     55
+    ]
+   },
+   "yaw_crossfade_stride2": {
+    "gt8": 69.934,
+    "max": 206,
+    "yaw_step_deg": 7.5,
+    "pair": [
+     90,
+     92,
+     91
+    ]
+   },
+   "yaw_crossfade_stride3": {
+    "gt8": 79.4532,
+    "max": 215,
+    "yaw_step_deg": 11.25,
+    "pair": [
+     87,
+     90,
+     88
+    ]
+   },
+   "yaw_crossfade_stride4": {
+    "gt8": 83.0976,
+    "max": 222,
+    "yaw_step_deg": 15.0,
+    "pair": [
+     88,
+     92,
+     90
+    ]
+   },
+   "yaw_crossfade_gt8_pct": 79.4532,
+   "straight_alpha_rim_rgb_over_a": 63
+  }
+ },
+ "codec_vs_source": {
+  "stone": "sapphire",
+  "quality": 75,
+  "vs_source_after_alpha": {
+   "px": 30759,
+   "gt2": 80.1034,
+   "gt8": 35.7359,
+   "max": 76,
+   "p50": 6,
+   "p99": 36
+  },
+  "alpha_exact": true,
+  "decoded_shape": [
+   320,
+   320,
+   4
+  ]
+ }
+}
