@@ -278,7 +278,9 @@ A mid-tier profile is reachable with no URL; `high` produces zero reallocations;
 
 *2 890 plane tests/px: 170 entry + 170 CORE rescan + 3 taps × 5 bounces × 170. The bounce scan is 52 % of a bloom-on frame and 78 % of the gem pass — the only term large enough to matter. Bake it.*
 
-*Status: 0/7 · RE-SCOPED OUT (F1.1)*
+*Status: 0/7 · NOT BUILT — NO VIABLE RUNG (F1.1, F3.1)*
+
+**F3.1 — the bake cannot close entry.** Bounce scan is 52 percent of a bloom-on frame. Entry fill 1.685 ms at 465x608, so the bake's best case is 1.685 x 0.48 = 0.809 ms fill = 75.2 ms projected (x89 + 3.2), against 33. At dpr 1.0 the projection is 35.2 ms, still over, before the bake's own lookup cost. The bake was built for mid, which already passes at 14.99 ms; it is not a path to the entry budget, which only the rejected sprite reached (27.41 ms, F16.5).
 
 | # | Task | Done when |
 |---|------|-----------|
@@ -292,7 +294,7 @@ A mid-tier profile is reachable with no URL; `high` produces zero reallocations;
 
 ### Task 8: Bake spec and harness skeleton ✗ cancelled
 
-Cancelled — re-scoped by F1.1: mid passes at 15.0 ms without the bake.
+Cancelled — mid passes without the bake (F1.1), and the entry-only rung cannot reach 33 ms even with the bounce scan fully removed (F3.1: 75.2 ms at dpr 1.5, 35.2 ms at dpr 1.0). The sprite was the only sub-budget rung and the composite rejected it (F16.5).
 
 **Objective:** A reproducible offline bake with identity stamps, so a stale table is a hard failure instead of a silent wrong stone.
 
@@ -315,7 +317,7 @@ Cancelled — re-scoped by F1.1: mid passes at 15.0 ms without the bake.
 
 ### Task 9: Bake the interior transport ✗ cancelled
 
-Cancelled — re-scoped by F1.1: mid passes at 15.0 ms without the bake.
+Cancelled — mid passes without the bake (F1.1), and the entry-only rung cannot reach 33 ms even with the bounce scan fully removed (F3.1: 75.2 ms at dpr 1.5, 35.2 ms at dpr 1.0). The sprite was the only sub-budget rung and the composite rejected it (F16.5).
 
 **Objective:** Produce the physical quantity the live march computes, at higher quality than live.
 
@@ -338,7 +340,7 @@ Cancelled — re-scoped by F1.1: mid passes at 15.0 ms without the bake.
 
 ### Task 10: Pack the atlas ✗ cancelled
 
-Cancelled — re-scoped by F1.1: mid passes at 15.0 ms without the bake.
+Cancelled — mid passes without the bake (F1.1), and the entry-only rung cannot reach 33 ms even with the bounce scan fully removed (F3.1: 75.2 ms at dpr 1.5, 35.2 ms at dpr 1.0). The sprite was the only sub-budget rung and the composite rejected it (F16.5).
 
 **Objective:** A table a phone can hold and filter.
 
@@ -361,7 +363,7 @@ Cancelled — re-scoped by F1.1: mid passes at 15.0 ms without the bake.
 
 ### Task 11: Runtime sampler and GLSL splice ✗ cancelled
 
-Cancelled — re-scoped by F1.1: mid passes at 15.0 ms without the bake.
+Cancelled — mid passes without the bake (F1.1), and the entry-only rung cannot reach 33 ms even with the bounce scan fully removed (F3.1: 75.2 ms at dpr 1.5, 35.2 ms at dpr 1.0). The sprite was the only sub-budget rung and the composite rejected it (F16.5).
 
 **Objective:** Replace the bounce loop with fetches while leaving everything else untouched.
 
@@ -388,7 +390,7 @@ Cancelled — re-scoped by F1.1: mid passes at 15.0 ms without the bake.
 
 ### Task 12: Resolution ladder ✗ cancelled
 
-Cancelled — re-scoped by F1.1: mid passes at 15.0 ms without the bake.
+Cancelled — mid passes without the bake (F1.1), and the entry-only rung cannot reach 33 ms even with the bounce scan fully removed (F3.1: 75.2 ms at dpr 1.5, 35.2 ms at dpr 1.0). The sprite was the only sub-budget rung and the composite rejected it (F16.5).
 
 **Objective:** Buy the smallest table that passes the look gate — do not guess the grid.
 
@@ -411,7 +413,7 @@ Cancelled — re-scoped by F1.1: mid passes at 15.0 ms without the bake.
 
 ### Task 13: Dispersion and fire parity ✗ cancelled
 
-Cancelled — re-scoped by F1.1: mid passes at 15.0 ms without the bake.
+Cancelled — mid passes without the bake (F1.1), and the entry-only rung cannot reach 33 ms even with the bounce scan fully removed (F3.1: 75.2 ms at dpr 1.5, 35.2 ms at dpr 1.0). The sprite was the only sub-budget rung and the composite rejected it (F16.5).
 
 **Objective:** The bake must not eat the fire — the previous body layer did exactly that (local hue p90 5.15° → 1.12°, fire 6.19 % → 0.11 %).
 
@@ -433,7 +435,7 @@ Cancelled — re-scoped by F1.1: mid passes at 15.0 ms without the bake.
 
 ### Task 14: Tier integration ✗ cancelled
 
-Cancelled — re-scoped by F1.1: mid passes at 15.0 ms without the bake.
+Cancelled — mid passes without the bake (F1.1), and the entry-only rung cannot reach 33 ms even with the bounce scan fully removed (F3.1: 75.2 ms at dpr 1.5, 35.2 ms at dpr 1.0). The sprite was the only sub-budget rung and the composite rejected it (F16.5).
 
 **Objective:** Make the bake the mid-tier default without moving the desktop stone.
 

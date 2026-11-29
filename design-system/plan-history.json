@@ -15291,6 +15291,43 @@
           "state": "3/3"
         }
       ]
+    },
+    {
+      "sha": null,
+      "date": "2026-11-29",
+      "hash": "26d7ae3f",
+      "sections": [
+        {
+          "head": "Phase 1 — Measure the real target {#phase-1}",
+          "hash": "ec50f405",
+          "state": "3/3"
+        },
+        {
+          "head": "Phase 2 — Tier policy that ships on its own {#phase-2}",
+          "hash": "e68eed19",
+          "state": "4/4"
+        },
+        {
+          "head": "Phase 3 — Interior radiance bake {#phase-3}",
+          "hash": "935f12f0",
+          "state": "0/7"
+        },
+        {
+          "head": "Phase 4 — Fidelity composite (machine-judged) {#phase-4}",
+          "hash": "be835e6b",
+          "state": "2/2"
+        },
+        {
+          "head": "Phase 5 — Entry-class fallback: baked turntable {#phase-5}",
+          "hash": "91f303e9",
+          "state": "3/3"
+        },
+        {
+          "head": "Phase 6 — Ship {#phase-6}",
+          "hash": "7d4e1fad",
+          "state": "3/3"
+        }
+      ]
     }
   ]
 }
