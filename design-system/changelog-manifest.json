@@ -1,5 +1,5 @@
 {
-  "generated": "2026-11-30T09:31:54.904Z",
+  "generated": "2026-11-30T09:52:56.981Z",
   "continuation": "20260909_145218_9888b1",
   "plans": [
     "2026-09-16_180000-crm-design-system.md",
@@ -5320,5 +5320,15 @@
       "anchor": "phase-1"
     }
   ],
-  "wip": []
+  "wip": [
+    "M design-system/docs/visual-language.md",
+    "M src/js/mechanics/graphData.decisions.js",
+    "M src/js/mechanics/graphData.js",
+    "M src/js/mechanics/graphData.logic.js",
+    "M src/js/mechanics/graphData.schema.js",
+    "M src/patterns/OppsHome/opps-home.js",
+    "?? design-system/docs/open-decisions.md",
+    "?? scripts/lint-ceremony.mjs",
+    "?? tests/motion-tokens.test.mjs"
+  ]
 }
