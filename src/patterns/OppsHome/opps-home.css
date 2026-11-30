@@ -13,7 +13,7 @@
 .opps__avatar img{width:44px;height:44px;border-radius:var(--radius-full);object-fit:cover;display:block}
 .opps__avatar::after{content:"";position:absolute;right:0;bottom:var(--border-width-medium);width:var(--spacing-3);height:var(--spacing-3);border-radius:var(--radius-full);background:var(--primitive-red-beryl-400);border:var(--border-width-medium) solid var(--bg-primary)}
 .opps__kpi{align-self:center;background:var(--bg-surface);border:var(--border-width-thin) solid var(--border-thin);border-radius:var(--radius-full);padding:var(--spacing-odd-6) var(--spacing-odd-14);font-size:var(--font-size-sm);font-weight:var(--font-weight-semibold);color:var(--text-primary)}
-.opps__kpi b{color:var(--role-measure);font-weight:var(--font-weight-semibold)}
+.opps__kpi b{color:var(--role-measure-strong);font-weight:var(--font-weight-semibold)}
 /* activity-strip moved to src/patterns/ActivityStrip/activity-strip.css */
 .opps__delta{text-align:center;font-size:var(--font-size-xs);color:var(--text-muted)}
 .opps__delta b{color:var(--text-secondary);font-weight:var(--font-weight-semibold)}

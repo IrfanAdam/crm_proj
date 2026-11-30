@@ -35,5 +35,5 @@ Light-first: `--bg-primary var(--primitive-neutral-light-200) #fafafa`, cards `#
 
 - Single-source: every value consumed via `var(--token)`; nothing raw outside `tokens.css` (lint 0 leaks). Spacing/radius/shadow/motion/icon/z/opacity also single-source.
 - Gem hues never leak into UI chrome; Sapphire never decorates — it acts. Swap via `--signal` repoint, not rename.
-- `npm run build` byte-identical (`primitives.json` + `semantic-light/dark` + `motion.json` → `tokens.css`); `npx -y @google/design.md lint DESIGN.md` 0 errors (1 AA-large 4.14 exempt `goal-bar`), `npm test` green.
+- `npm run build` byte-identical (`primitives.json` + `semantic-light/dark` + `motion.json` → `tokens.css`); `npx -y @google/design.md lint DESIGN.md` 0 errors (no AA-large exemptions), `npm test` green.
 - Gallery is proof: `gallery.html` Color tab renders 10 swatches per ramp `background:var(--primitive-*-50…900)` + signal chips toggle live + hex via `getComputedStyle`.

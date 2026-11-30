@@ -8,7 +8,7 @@
 
 **Witnesses:** ref-07 ramps (color 50–900), ref-01/02/03 light screens (semantic), ref-11 dark cards, ref-10-12 mood quarantined (brand only).
 
-**A11y:** All text ≥4.5:1 (contrast.test.mjs 10 pairs, AA-large 4.14 exempt goal-bar `a54cff` on white large/bold only). Focus: `--focus-ring` 2px sapphire 4px offset. `forced-colors:active` maps `border-thin` + `text-primary` to `CanvasText`. `prefers-reduced-motion` disables spring.
+**A11y:** All text ≥4.5:1 (contrast.test.mjs 54 pairs; goal-bar fill `#6e00db` on white is 7.82 at xs/semibold, no AA-large exemption). Focus: `--focus-ring` 2px sapphire 4px offset. `forced-colors:active` maps `border-thin` + `text-primary` to `CanvasText`. `prefers-reduced-motion` disables spring.
 
 **Tokens:** Tier1 `tokens/primitives.json` (50–900 + `signal`/`signal-amber`/`signal-teal`) + `tokens/motion.json` → `design-system/tokens.css` (27 lines) → Tier2 `semantic-light/dark` (`--color-accent-brand:var(--signal)`) + `themes/dark` + `themes/high-contrast` (`forced-colors`).
 

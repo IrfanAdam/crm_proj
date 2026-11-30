@@ -28,7 +28,7 @@ zoom.
 ### 2 — KPI pill
 
 `4/32 closed +2%` in one `--radius-full` pill, centered (`opps-home.css:15-16`). The
-value takes `--role-measure`; the pill itself takes `--bg-surface` + `--border-thin`.
+value takes `--role-measure-strong`; the pill itself takes `--bg-surface` + `--border-thin`.
 
 ### 3 — ActivityStrip
 

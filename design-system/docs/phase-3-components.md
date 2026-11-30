@@ -7,8 +7,8 @@ Witnesses: `../references/ref-01-opportunities.png`, `ref-02-reports.png`,
 
 - **Filter chips:** pill (`--radius-full`), neutral fill (`--bg-surface`), ink text (`--text-primary` / `--primitive-ink`); count badges and red flame for hot; active = ink outline (`--border-accent`). (`Value range`, `Stages`, `Economic 4`.)
 - **Status pills:** solid fill, never outline — `ACCEPTED` green (`--color-accent-success`) with ink text for contrast (`--primitive-ink`), `IN PROGRESS` / `REVIEW` Sapphire (`--primitive-sapphire-ui-500`) + white, `NEW` dark (`--primitive-neutral-dark-600`) + white.
-- **Goal bars:** full-pill (`--radius-full`) Amethyst fill (`--primitive-amethyst-400`); label (`23 Wed`) left, value (`72%`) right, white; gem variant shows multiplier (`1.4x ◇`) on the 700 step (`--primitive-amethyst-700`).
-  Accessibility triage: white on Amethyst-400 is 4.14:1 — passes AA-large (≥3:1) for the large/bold bar values; body-size text on Amethyst must use the 700 step (`goal-bar-gem`).
+- **Goal bars:** full-pill (`--radius-full`) Amethyst fill (`--primitive-amethyst-500`); label (`23 Wed`) left, value (`72%`) right, white; gem variant shows multiplier (`1.4x ◇`) on the 700 step (`--primitive-amethyst-700`).
+  Accessibility: white on Amethyst-500 is 7.82:1 — AA at the shipped xs/semibold fill size; the 700 step stays reserved for the gem variant (`goal-bar-gem`).
 - **Timeline slider bars:** mini pill-bars (`--radius-full`), selected value Sapphire (`--primitive-sapphire-ui-400`), diamond marker on peaked bars.
 
 ## Cards (locked, 2026-09-16)
