@@ -10,7 +10,7 @@
 | Focus | Visible `var(--focus-ring)` `0 0 0 2px var(--primitive-sapphire-ui-400)` + `var(--focus-ring-offset)` 4px `rgba(33,138,234,.15)`; `focus-visible` only; never removed | ✓ |
 | Names/Roles | Button accessible name; Inputs `label` + `aria-describedby` (help/error) + `aria-invalid`; Icons `aria-hidden` or `aria-label`; Modals `role=dialog aria-modal aria-labelledby`; Menus `role=menu/menuitem`; Toast `role=status aria-live=polite`; Chips `aria-pressed` | ✓ |
 | Color | Status never color-alone (pill label + variant `accepted/progress/review/new/caution`); Charts have table fallback; `signal` amber/teal retain labels | ✓ |
-| Contrast | 54 pairs `tests/contrast.test.mjs` — all ≥4.5:1 apart from the size-witnessed AA-large rows (see matrix) | ✓ |
+| Contrast | 54 pairs `tests/contrast.test.mjs` — all ≥4.5:1; every non-large size witness raises its pair to 4.5:1, so nothing is exempted (see matrix) | ✓ |
 | Responsive | 360px→desktop raw-px breakpoints (`var()` invalid in `@media`); card radii 16@≤767 / 20-24@≥768; section gap 24/32; no horizontal scroll at 360px | ✓ |
 | Motion | All respects `prefers-reduced-motion:reduce` → instant/no transform/no tilt/no hue-rotate (ElasticScroll, TiltCard, GemReward) | ✓ |
 

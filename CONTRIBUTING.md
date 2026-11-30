@@ -16,6 +16,6 @@
 - Tokens: 50–900 ramps via `var(--primitive-*-50→900)`, aliases `gray/sapphire/topaz/ruby`, semantic `var(--signal)` re-themes without rename (`--signal`→amber/teal via `setProperty`).
 - Components: `src/components/{Name}/*.css` ≤100 lines, `var(--token)` only (lint:tokens 0 leaks), 44px tap, focus ring `var(--focus-ring)`, `prefers-reduced-motion` disables.
 - Gallery: `gallery.html` 88 lines (desktop DS, full-width `wrap`, left `tabs` with `FOUNDATIONS/COMPONENTS/PATTERNS/MOTION` headings, `data-tab`↔`data-panel`), Color tab 10×28px swatches per ramp + `data-signal` chips live. `gallery.css` layout only. Prototype stays vanilla HTML/CSS/JS in frame; framework deferred — tokens + anatomy carry over.
-- Gates: `npm run build`, `npm run lint:tokens`, `node tests/contrast.test.mjs`, `node tests/a11y/audit.test.mjs`, `npx -y @google/design.md lint DESIGN.md` (0 errors, 1 AA-large 4.14 + 40 orphaned warnings for full palette — expected), `npm run ds:track`.
+- Gates: `npm run build`, `npm run lint:tokens`, `node tests/contrast.test.mjs`, `node tests/a11y/audit.test.mjs`, `npx -y @google/design.md lint DESIGN.md` (0 errors, 0 exemptions across 54 contrast pairs + 40 orphaned warnings for full palette — expected), `npm run ds:track`.
 
 **Release:** Bump `DESIGN.md` version (beta→1.0), update `CHANGELOG.md` (0.13.0→0.14.0 for DS polish), verify `ds-track` + Miller columns, commit with `[plan:<file>#anchor]`.

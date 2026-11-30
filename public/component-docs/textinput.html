@@ -13,6 +13,7 @@
 <tr><td>Hover</td><td>one step deeper border</td><td><code>border.medium</code> on <code>:hover</code></td></tr>
 <tr><td>Focus</td><td>sapphire border + ring shadow</td><td><code>:focus</code>, never outline alone</td></tr>
 <tr><td>Disabled</td><td>dims, muted ink, interactive fill</td><td>native <code>disabled</code> + <code>opacity.disabled</code></td></tr>
+<tr><td>aria-disabled</td><td>dims, cursor not-allowed, stays focusable</td><td><code>aria-disabled="true"</code> + <code>opacity.disabled</code>; activation stays in JS</td></tr>
 <tr><td>Readonly</td><td>dashed hairline, default cursor</td><td>native <code>readonly</code>, still submitted</td></tr>
 <tr><td>Error</td><td>danger border, danger outline on focus</td><td><code>aria-invalid</code> + <code>aria-describedby</code> → error id</td></tr>
 <tr><td>Success</td><td>success border, success outline on focus</td><td><code>aria-describedby</code> → confirmation id</td></tr>

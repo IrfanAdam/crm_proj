@@ -18,6 +18,7 @@
 <table class="ch-roles"><thead><tr><th>State</th><th>What changes</th><th>Code</th></tr></thead><tbody>
 <tr><td>Hover / focus</td><td>deeper border / sapphire ring</td><td>inherits the TextInput table 1:1</td></tr>
 <tr><td>Disabled / readonly</td><td>dims, not-allowed / dashed hairline</td><td>native <code>disabled</code> / <code>readonly</code></td></tr>
+<tr><td>aria-disabled</td><td>dims, cursor not-allowed, stays focusable</td><td><code>aria-disabled="true"</code> + <code>opacity.disabled</code>; activation stays in JS</td></tr>
 <tr><td>Error / success</td><td>danger / success border + focus outline</td><td><code>aria-invalid</code> + <code>aria-describedby</code> → error id</td></tr>
 <tr><td>Count near limit</td><td>count flips to warning ink</td><td><code>--limit</code> + <code>aria-live="polite"</code> past 90%</td></tr>
 <tr><td>Resize</td><td>vertical-only, layout never breaks</td><td><code>resize: vertical</code>, keep it enabled</td></tr>

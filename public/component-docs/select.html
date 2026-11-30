@@ -20,6 +20,7 @@
 <tr><td>Hover</td><td>one step deeper border</td><td><code>border.medium</code> on <code>:hover</code></td></tr>
 <tr><td>Focus / open</td><td>sapphire ring; chevron tints + rotates</td><td><code>:focus-within</code> → <code>role.action</code>, 180°</td></tr>
 <tr><td>Disabled</td><td>dims, no pointer</td><td>native <code>disabled</code> + <code>opacity.disabled</code></td></tr>
+<tr><td>aria-disabled</td><td>dims, cursor not-allowed, stays focusable</td><td><code>aria-disabled="true"</code> + <code>opacity.disabled</code>; activation stays in JS</td></tr>
 <tr><td>Error</td><td>danger border, danger outline on focus</td><td><code>aria-invalid</code> + <code>aria-describedby</code> → error id</td></tr>
 <tr><td>Success</td><td>success border on confirmation</td><td><code>aria-describedby</code> → confirmation id</td></tr>
 </tbody></table>

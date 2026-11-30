@@ -14,7 +14,7 @@ const cls=["goal-bar",size!=="default"?"goal-bar--"+size:"",gem?"goal-bar--gem":
 prev.innerHTML='<div class="'+cls+'"><div class="goal-bar__fill" role="progressbar" aria-valuenow="'+fill+'" aria-valuemin="0" aria-valuemax="100" aria-label="'+esc(label)+'" style="width:'+fill+'%"><span class="goal-bar__label">'+esc(label)+'</span><span class="goal-bar__value">'+fill+"%</span></div></div>";
 const snip='<div class="'+cls+'">\n  <div class="goal-bar__fill" role="progressbar" aria-valuenow="'+fill+'" style="width:'+fill+'%">\n    <span class="goal-bar__label">'+label+'</span><span class="goal-bar__value">'+fill+"%</span>\n  </div>\n</div>";
 if(window.highlight){code.innerHTML=window.highlight(snip);code.classList.add("hl");code.dataset.hlDone="1";}else code.textContent=snip;
-if(rat)rat.textContent="Aa "+(gem?"4.14 gem":"5.2 amethyst")+" · "+size;
+if(rat)rat.textContent="Aa "+(gem?"17.60 gem":"7.82 amethyst")+" · "+size;
 }
 root.addEventListener("click",e=>{
 const s=e.target.closest("[data-carlab-surface]");if(s){stage.dataset.surface=s.dataset.carlabSurface;qa("[data-carlab-surface]").forEach(b=>b.classList.toggle("is-on",b===s));return;}
