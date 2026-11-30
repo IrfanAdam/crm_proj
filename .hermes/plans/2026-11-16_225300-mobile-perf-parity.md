@@ -11,6 +11,10 @@
 
 ## Phase 1 — Load path: stop blocking the parser {#phase-1}
 
+**Status:** 3/3 · GATE PASSED — 25 parser-blocking scripts → 0: `three.min.js` is same-origin and deferred, the 22 classic gem scripts are one deferred asset with `GEM_CUT`/`GEM_RIG`/`GEM3D` intact, and the module entry is preloaded with `font-display:swap`.
+
+*Shipped in b97b1de · Tasks 1–3 · phase-1.*
+
 *Tags: Performance, Mobile*
 
 *2026-11-16 · On a phone the first paint waits on a third-party CDN round-trip for `three.min.js` plus 24 unminified classic gem scripts served raw out of `dist/src/` — 25 parser-blocking requests before the app bundle even executes. Bundle what the app boots with; defer what it does not.*
@@ -34,6 +38,10 @@ Shipped — one deferred request; `window.GEM_CUT`/`GEM_RIG`/`GEM3D` globals ide
 Shipped — no `document.write`-class blocking; LCP not gated on CSS/JS.
 
 ## Phase 2 — Glass compositing: fewer, cheaper backdrop layers {#phase-2}
+
+**Status:** 2/3 done · 1 cancelled — the edge-material stack is right-sized with `will-change` off permanently-animating spans and every glass island carries `contain: paint`/`isolation`; Task 5 was cancelled by the owner (2026-11-23) with no default changed.
+
+*Shipped in b97b1de · Tasks 4, 6 · phase-2 — Task 5 ✗ cancelled (owner 2026-11-23), no code change; `?dock=lean` stays the opt-in flag.*
 
 *Tags: Performance, Glass*
 
@@ -59,6 +67,10 @@ Shipped — trace shows no full-page paint during scroll.
 
 ## Phase 3 — Runtime: WebGL and motion loops {#phase-3}
 
+**Status:** 2/3 done · 1 cancelled — the gem loop no longer measures layout per frame and one shared rAF clock parks all four rigs symmetrically; Task 8 was cancelled by disproof (the candidate scan falls back on 99.6 % of lookups).
+
+*Shipped in b97b1de · Tasks 7, 9 · phase-3 — Task 8 ✗ cancelled (rev 7, disproved); the shipped substitute is the phone dpr ceiling in 1f4f2f2, not a capability tier.*
+
 *Tags: Performance, WebGL*
 
 *2026-11-16 · `gem3d` calls its rig `size()` — a forced layout read — inside the render loop, and every rig paints at DPR 2 with antialias on, whether or not the device can afford it.*
@@ -83,6 +95,10 @@ Shipped — the park contract is symmetric across all four rigs (lane I).
 
 ## Phase 4 — Interaction: scroll and pointer handlers {#phase-4}
 
+**Status:** 2/2 · GATE PASSED — dock-mirror reads went 4.92 → 0.00 `getBoundingClientRect`/frame and every non-cancelling listener is passive (Task 11's zero-long-task bar was withdrawn in rev 4, work landed).
+
+*Shipped in b97b1de · Tasks 10–11 · phase-4.*
+
 *Tags: Performance, Interaction*
 
 *2026-11-16 · The feed scroll handler, elastic scroll and pointer tilt paths re-measure geometry on every event; on a phone that is the difference between 60 fps and 30.*
@@ -102,6 +118,10 @@ Shipped with the done-when bar withdrawn (rev 4) — the listener work landed (3
 
 ## Phase 5 — CSS paint budget {#phase-5}
 
+**Status:** 1/2 done · 1 cancelled — `.ig-cell` carries `content-visibility:auto; contain-intrinsic-size:auto 40px` with document height Δ 0.0000 %; Task 13 was cancelled because no measured shadow stack collapses without weakening it.
+
+*Shipped in 1f4f2f2 · Task 12 · phase-5 — Task 13 ✗ cancelled, no code change.*
+
 *Tags: Performance, CSS*
 
 *2026-11-16 · 119 `box-shadow` declarations and no `content-visibility` anywhere — offscreen feed cards and sheets paint every frame.*
@@ -120,6 +140,10 @@ Shipped (rev 7) — `.ig-cell` carries `content-visibility:auto; contain-intrins
 Cancelled — lane E measured every stack; none collapses without weakening the shadow.
 
 ## Phase 6 — Gate: measure and prove no visual change {#phase-6}
+
+**Status:** 2/2 · GATE PASSED — the oracle is frozen from HEAD and every post-change still diffs ≤0.05 % (15/16 rows byte-identical at `--strict`); throttled 4× CPU / 393×852 DPR 3 traces recorded before and after.
+
+*Shipped in 70367e7 · Tasks 14–15 · phase-6.*
 
 *Tags: Performance, Verification*
 
