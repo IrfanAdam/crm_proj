@@ -11,6 +11,8 @@
 
 **Status:** 3/3 · GATE PASSED (subagent fresh-session live verify: icon-only toggle, anchored dropdown, option filters cards, outside-click + Escape dismiss, 390px bottom sheet)
 
+*Shipped in d719a70, 4bca540 · Tasks 1–3 · phase-1 — d719a70 landed the anchored dropdown (`filter-menu.js` + chips/events rewiring) for both phases 1–2; 4bca540 later hardened the outside-click dismiss it shipped with.*
+
 | # | Task | Done when |
 |---|------|-----------|
 | 1 | Dropdown toggle + menu markup ✓ done | Icon-only funnel button FIRST in chips row (`data-filter-toggle`, `aria-haspopup="dialog"`; active state via pill `.on` + aria-label, no text/caret/count in the button); `div.ds-tag-dropdown[data-tag-dropdown][hidden]` anchored under it with Tags/Status tabs, checkbox (`data-tag-opt`) + radio (`data-status-opt`) options with counts; inline pills + day chip + Clear + timeline chip order unchanged |
