@@ -12,7 +12,7 @@ const setOut = function (k, v) { const o = one('[data-deck-out="' + k + '"]'); i
 const loopPill = function () { return one('[data-deck-loop]'); };
 const readout = function () {
 const r = rigs()[0], el = one('[data-deck-read]');
-if (!r || !el) return;
+if (!r || !el || !r.cam || !Number.isFinite(r.cam.el) || !Number.isFinite(r.cam.p)) return;
 el.textContent = 'el ' + r.cam.el.toFixed(1) + '° · dolly ×' + r.cam.p.toFixed(2) + (r.mode === 'loop' ? ' · loop' : '');
 };
 const syncLoop = function (on) {
