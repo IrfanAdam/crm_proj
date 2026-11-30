@@ -1,6 +1,6 @@
 {
   "meta": {
-    "generatedAt": "2026-11-29T09:18:30.982Z",
+    "generatedAt": "2026-11-30T09:15:18.155Z",
     "resolution": "L1",
     "lenses": [
       "logic",
@@ -22,7 +22,7 @@
       "src/components/FunnelCard": "d3d4c7ac911fbcd1",
       "src/components/FunnelGlyph": "3a06ea1dff470dd3",
       "src/components/GemReward": "8fa29bb0fb294bc5",
-      "src/components/GoalBar": "36a4bf21fffd643d",
+      "src/components/GoalBar": "cc66d614ad0466c8",
       "src/components/Icon": "a422d894761f70c6",
       "src/components/KpiStat": "cc13da74205e6805",
       "src/components/ListRow": "9aea70c0314c2b84",
@@ -50,7 +50,7 @@
       "src/patterns/EmptyState": "1b931bca1c115983",
       "src/patterns/MonitorScreen": "52f574fd368a2b01",
       "src/patterns/OperateScreen": "609f3d04a3a9207b",
-      "src/patterns/OppsHome": "eda67a00a073df4b",
+      "src/patterns/OppsHome": "e21c0b6aae98a1a7",
       "src/patterns/ReportsMatrix": "a0cc257aedab1420"
     }
   },
