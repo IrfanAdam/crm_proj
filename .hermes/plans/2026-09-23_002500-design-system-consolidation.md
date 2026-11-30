@@ -11,8 +11,9 @@
 
 **Goal:** Build the Alphas design system from the ground up to industry bar
 (Material/Carbon/Polaris/HIG, WCAG 2.2) — language first, then a complete token source,
-then all 32 components specced and built on those tokens, then patterns, then composed
-pages, then the gates that keep it true. One system, one chapter order, one icon set.
+then all 32 product components specced and built on those tokens (the gate's scope: 35
+`src/components/*` dirs less `GlassDeck`, `IllusionCube`, `IntelCube`), then patterns, then
+composed pages, then the gates that keep it true. One system, one chapter order, one icon set.
 **Architecture:** Strict layer order, additive from raw material. Today's repo values
 (ramps, screens, refs 01–12, prototype) enter as **intake samples**: reverse-engineered
 into tokens per skill §2, never copied blind. Each phase finishes its layer before the
@@ -28,6 +29,31 @@ truth carried forward, not relitigated.
 ds-track + verify:atlas/mechanics). Build is `node scripts/ds-track.mjs && vite build`.
 **Tags:** Design System, Component, Layout, Tooling
 
+**Counts — measured 2026-11-30** — parsed from this file's `## Phase` → `### Task` headings;
+a task counts as done only when its heading carries `✓ done`. This table is the one place to
+trust; every phase fraction and total below is derived from it.
+
+| Phase | Tasks | Done | Open |
+|---|---|---|---|
+| 1 — Language | 3 | 3 | 0 |
+| 2 — Tokens + foundations | 3 | 3 | 0 |
+| 3 — Core components (batch 1) | 3 | 3 | 0 |
+| 4 — Remaining components (batch 2) | 17 | 16 | 1 |
+| 5 — Feedback, patterns, pages | 3 | 1 | 2 |
+| 6 — Motion, quarantine, gates | 3 | 2 | 1 |
+| 7 — Lock | 4 | 1 | 3 |
+| **Total** | **36** | **29** | **7** |
+
+**Open (7):** 11 · 13 · 15 · 17 · 20 · 21 · 22 — 11 nav+overlays+icon (phase 4); 13 feedback
+per-component refs + 15 pages (phase 5); 17 ceremony gate (phase 6); 20 DESIGN.md warnings +
+21 coverage/intake + 22 final sweep (phase 7).
+
+**Non-task bases:** 32 product components = 35 `src/components/*` dirs less `GlassDeck`,
+`IllusionCube`, `IntelCube` (the three rigs the gate excludes); 6 patterns = the six
+`src/patterns/*` dirs; 23 phased plans = the 23 `*.md` files in `.hermes/plans/`; 31 spec
+articles = the non-`-intro` `public/component-docs/*.html` files (the gate's 32/32 counts
+components documented, not files).
+
 ---
 
 ## 0. Ground truth — raw material vs what must be built (not a phase)
@@ -40,7 +66,8 @@ Today's repo is raw material, not a system. Intake verdicts (§Builder skill §5
 `tokens/semantic-light/dark.json` — bg/border/text/accent/shadow/role groups
 - ref-01–12 witnesses (paper/glass/ceremony registers, Operate order, funnel doctrine)
 - Prototype Opps screen (title 32, KPI hairline, chips `2px ink`, ActivityStrip diamonds)
-- 32 `src/components/*` + 6 `src/patterns/*` implementations (values need tokenizing)
+- 35 `src/components/*` (32 product + the 3 visualisation rigs) + 6 `src/patterns/*`
+implementations (values need tokenizing)
 - Contrast + quarantine lint gates (extend, never rebuild)
 
 **Must be built from the ground up (gaps):**
@@ -51,8 +78,9 @@ stub. A DS *is* its visual language — build it once, as chapter one.
 shadow/motion/glass aliases partial; flat dot-notation discipline unenforced.
 3. Layer 2 — foundations documentation: token tables + live specimens + contrast pairs +
 code snippets per foundation. Today 28–42 line stubs with none of these.
-4. Layer 3 — component specs: 0 of 32 have the full §3 template
-(Purpose/Anatomy/Variants/States/Token Usage/Dos/A11y). Gallery shows renders, not specs.
+4. Layer 3 — component specs: at plan start 0 of 32 product components had the full §3
+template (Purpose/Anatomy/Variants/States/Token Usage/Dos/A11y), and the gallery showed
+renders, not specs. Now 32/32 are documented by the gate across 31 article files.
 5. Layer 4 — pattern library per §4 (combines + layout rules + when-vs-alternative).
 6. Layer 5 — composed pages proving the stack (Opps pinned; Home/Leads on the one
 empty state, not dashed boxes).
@@ -148,7 +176,7 @@ resumes by reading the gate lines: first phase without an approval line is the a
 | 2 Tokens+foundations | Token source diff; every foundation with specimen + contrast + snippet; lint output | `gallery.html` Foundations tabs, `design-system/tokens.css`, terminal output |
 | 3 Core components | 13 component specs (§3, all 7 fields); CSS token-only; gallery captions | `prototype/gallery/actions+identity+cards+data.md`, gallery panels |
 | 4 Rest components | 19 remaining specs; Phosphor-only proof (`grep sprite.svg`) | `prototype/gallery/form+choice+navigation+overlays.md`, gallery panels |
-| 5 Feedback+patterns+pages | Feedback section; 4 pattern recipes; Opps/Home/Leads composed | prototype :5174 (Opps, Home, Leads tabs) |
+| 5 Feedback+patterns+pages | Feedback section; 6 pattern recipes (all `src/patterns/*` dirs); Opps/Home/Leads composed | prototype :5174 (Opps, Home, Leads tabs) |
 | 6 Motion+gates | Motion demos + reduced-motion; quarantine/contrast test outputs | `gallery.html` motion frame, `npm test` output |
 | 7 Lock | Audit checklist doc; DESIGN.md lint 0 errors; coverage boxes checked | `audit-checklist.md`, `DESIGN.md`, this file's tracker |
 
@@ -774,8 +802,8 @@ Gate: both files under `npm test`; deleting the `role.mark` pair fails the run.
 white on `role-measure-strong`, `role-mark` usage note. Never change hex to pass —
 assert exempts as large/bold only.
 - Create: `tests/visual-language.test.mjs` — source asserts (node, no browser):
-Chapter-1 page contains all six roles; every `src/components/*` dir has a §3 spec
-heading; gallery captions link contracts; `opps-home.js` cites the recipe; no pattern
+Chapter-1 page contains all six roles; every product `src/components/*` dir (32 — the gate
+excludes `GlassDeck`/`IllusionCube`/`IntelCube`) has a §3 spec heading; gallery captions link contracts; `opps-home.js` cites the recipe; no pattern
 CSS sets `outline: none` without `:focus-visible`.
 
 **Verify:** both test files + `npm test` green.
