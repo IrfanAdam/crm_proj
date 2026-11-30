@@ -83,7 +83,7 @@ not gem celebration); DON'T put CR/RR/CSAT/NPS anywhere but the strip.
 
 | Variant | Description | Key differences |
 |---|---|---|
-| default | Operate goal | amethyst-100 track, amethyst-400 fill, white value |
+| default | Operate goal | amethyst-100 track, amethyst-500 fill, white value |
 | `goal-bar--gem` | Ceremony/celebration only | amethyst-700 fill, ◇ mark, quarantined copy |
 
 **States** — Fill width animates (`transition.spring`); gem variant never in
@@ -92,16 +92,16 @@ Operate chrome.
 
 | Property | Token |
 |---|---|
-| track / fill / radius | `primitive.amethyst.100` / `400` (gem `700`), `radius.full` |
+| track / fill / radius | `primitive.amethyst.100` / `500` (gem `700`), `radius.full` |
 | fill ink / type | `primitive.gray-white`, `font-size.xs`, `font-weight.semibold` |
 | motion | `transition.spring` |
 
-Deviation: xs fill text on the 400 step reads 4.14 — the AA-large exemption —
-so small fill labels belong on `strong` (white on amethyst-500 AA, gated).
-Visual change; recorded, not applied here. Gem hues stay quarantined to the
-`--gem` variant (quarantine gate, Task 17).
+Fill is `strong` (amethyst-500): white on it measures 7.82 at 12px/600 — AA, no
+exemption. `role.measure` (`400`) is a fill token only; white on it reads 4.14 and
+must never carry small text. Gem hues stay quarantined to the `--gem` variant
+(quarantine gate, Task 17).
 **Dos and Don'ts** — DO keep label-left/value-right; DON'T use `--gem` outside
 ceremony; DON'T restate the value beside the bar.
 **Accessibility** — Fill needs `role=progressbar` + `aria-valuenow` + `aria-label`
-where live; white on amethyst-400 is large/bold-only (see deviation).
+where live; white on amethyst-500 measures 7.82 AA at 12px/600 (gated).
 **Witness:** ref-06 temporal goals.
