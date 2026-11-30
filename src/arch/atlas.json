@@ -1,6 +1,6 @@
 {
   "meta": {
-    "generatedAt": "2026-11-30T09:57:43.703Z",
+    "generatedAt": "2026-11-30T10:39:06.452Z",
     "resolution": "L1",
     "lenses": [
       "logic",
@@ -23,7 +23,7 @@
       "src/components/FunnelGlyph": "3a06ea1dff470dd3",
       "src/components/GemReward": "cec9eae71722bade",
       "src/components/GoalBar": "cc66d614ad0466c8",
-      "src/components/Icon": "a422d894761f70c6",
+      "src/components/Icon": "39bd79411d4b5ce2",
       "src/components/KpiStat": "cc13da74205e6805",
       "src/components/ListRow": "ae5328adbd3b31e7",
       "src/components/OpportunityCard": "3f76d99ce731ba30",
