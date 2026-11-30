@@ -82,12 +82,12 @@ console.log('✓ contrast — all pairs pass');
 // own scope (src/ds/contrast-playground.js). There is no theme toggle and no
 // prefers-color-scheme handler in src or public.
 // The dark block does not re-point the measure role, so a dark surface gets the
-// same amethyst: --role-measure: amethyst-400 (#a54cff) and
-// --role-measure-strong: amethyst-500 (#6e00db) in both themes.
-// Measured on the dark card surface --bg-surface: primitive-gray-800 (#292929):
-//   #ffffff on --role-measure (was the goal-bar fill):        3.52  → fails 4.5
-//   #6e00db (--role-measure-strong) on #292929:              1.86  → fails 4.5
-//   #a54cff (--role-measure) on #292929:                     3.52  → fails 4.5
+// same amethyst — --role-measure amethyst-400 (#a54cff) and --role-measure-strong
+// amethyst-500 (#6e00db) in both themes.
+// Measured on the dark card surface --bg-surface primitive-gray-800 (#292929) —
+//   white on --role-measure at 3.52 — fails 4.5
+//   #6e00db on #292929 at 1.86 — fails 4.5
+//   #a54cff on #292929 at 3.52 — fails 4.5
 // No adapting token exists, so no dark pair is asserted here — adding one would
 // only reds the gate. Tracked as UNGATED in design-system/docs/audit-checklist.md
 // (should carry: tests/contrast-dark.test.mjs, which must read tokens.css).
