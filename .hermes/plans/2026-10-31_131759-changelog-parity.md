@@ -203,18 +203,18 @@
 
 ## Phase 5 — Due scheduling lane {#phase-5}
 
-**Status:** 3/4 · GATE OPEN (Tasks 17–19 live-verified; Task 20 code-complete, live verification blocked on owner secrets `DUE_AUTHOR` + `DUE_TOKEN`)
+**Status:** 4/4 · GATE PASSED (Tasks 17–19 live-verified; Task 20 verified end-to-end in production 2026-11-30 — env provisioned, set→commit→redeploy→clear round-trip observed; page-side caller chain deferred, the changelog page has no auth surface, so deployed picks keep same-device overrides)
 
-*Shipped in e62bfcc (partial) · Tasks 17–19 · phase-5 · Task 20 open — owner secrets.*
+*Shipped in e62bfcc · Tasks 17–20 · phase-5 · Task 20 closed 2026-11-30 on production evidence.*
 
-*What the page gains: deadlines set from the drawer and persist across refresh and devices.*
+*What the page gains: deadlines set from the drawer persist across refresh; the server endpoint carries the commit to any device once a caller chain is wired.*
 
 | # | Task | Done when |
 |---|------|-----------|
 | 17 | Shared matcher + dev write endpoint | `POST /__ds/due` edits plan section; single shared core |
 | 18 | applyDue persistence | Ghost preview + localStorage override + drawer survival across reload |
 | 19 | Drawer + calendar affordances | `Add deadline` / `Deadline · date`, due dots, Due-day filtering |
-| 20 | Server commit endpoint | `api/due.js` allow-listed; needs `DUE_AUTHOR` + `DUE_TOKEN` from owner |
+| 20 | Server commit endpoint | `api/due.js` allow-listed and live-verified in production 2026-11-30 |
 
 ### Task 17: Shared matcher + dev write endpoint ✓ done {#phase-5}
 
@@ -237,23 +237,24 @@
 **Steps:** empty `Add deadline`, set `Deadline · <date>`; calendar due dots as real filter buttons; day predicate matches section Due dates.
 **Verify:** future-Due day filters to the plan (non-empty list).
 
-### Task 20: Server commit endpoint {#phase-5}
+### Task 20: Server commit endpoint ✓ done {#phase-5}
 
 **Objective:** Production writes via allow-listed server commit.
 **Files:** new `api/due.js`
-**Steps:** caller OAuth token as identity proof, `DUE_AUTHOR` allow-list, server-side PAT; one change = one commit. **Blocking input:** owner must supply `DUE_AUTHOR` (login) and provision `DUE_TOKEN` (Contents read+write, repo-only) — one ask, exact values.
-**Verify:** end-to-end pick → redeploy carries value; poll-then-confirm lifecycle per skill references.
+**Steps:** caller token as identity proof, `DUE_AUTHOR` allow-list, server-side PAT; one change = one commit. **Provisioned 2026-11-30:** `DUE_AUTHOR`, `DUE_REPO`, `DUE_BRANCH` config plus `DUE_TOKEN` secret in Vercel Production.
+**Verify:** POST set→commit→auto-redeploy carried the date into the served bundle; POST clear returned the file byte-identical — net-zero proved 2026-11-30 (set `37d956e`, clear `3ac73ce`).
 
 - REF GATE 5 (OPEN · evidence 2026-10-31): due-core 8/8 cases, endpoint guards (shape/traversal/head-404) + set/clear net-zero via curl, full page loop (Add deadline → Saving → reload → Deadline · date + future hollow dot + due-day filter → 1 card), drawer snapshot restores across reload, api/due.js written + syntax-checked. BLOCKED: live redeploy verification needs `DUE_AUTHOR` (GitHub login) + `DUE_TOKEN` (fine-grained PAT, Contents read+write, repo-only) as Vercel env — owner supplies or defers Task 20. Verdict: OPEN.
 - REF GATE 5 · rev 2026-10-31: independent re-verify — all 4 files present (api/due.js 91, due-core.js 32, ds-due-writer.mjs 45, vite.config.js 80), node --check 6/6, env reads isolated to api/due.js, Task 20 heading correctly unmarked. Blocker unchanged.
 - REF GATE 5 · rev 2026-10-31 (close-out pass): code-complete re-confirmed, nothing further doable without secrets. Single ask stands: `DUE_AUTHOR` (your GitHub login) + `DUE_TOKEN` (fine-grained PAT, Contents read+write, repo-only) as Vercel env, then one redeploy-pick to verify end-to-end.
 - REF GATE 5 · rev 2026-11-05: calendar today pulse — `is-today::before` was an empty hit-area (no paint), so today's blob showed no indicator. Ring (ink border, radius-xs) + `ds-today-pulse` opacity pulse, reduced-motion off. Live probe on built page: 1 cell `2026-11-05`, ring 1px ink, animation running. Blocker unchanged.
+- REF GATE 5 · rev 2026-11-30 (close): production verification — readiness probe flipped from `server-misconfigured` to `401 auth` on the redeploy; set `Due: 2026-12-15` on `2026-09-16_203500-ds-polish.md` §Phase 1 committed `37d956e`; the commit-triggered deploy served the date in `changelog-CqPsoQmG.js` (1 hit); clear committed `3ac73ce` and the next deploy served 0 hits with the original `changelog-Ps-GFcDO.js`; GitHub body byte-identical to pre-test. Client call stays dev-endpoint-only (no auth surface) — recorded as follow-up. Verdict: PASSED.
 
 ---
 
 ## Phase 6 — Verify + close {#phase-6}
 
-**Status:** 2/2 · GATE OPEN (Tasks 21–22 done; Task 20 secrets + owner pixel sign-off still pending)
+**Status:** 2/2 · GATE PASSED (Tasks 21–22 done; Task 20 closed 2026-11-30 on production evidence; owner-directed close after live use)
 
 | # | Task | Done when |
 |---|------|-----------|
@@ -276,6 +277,7 @@
 
 - REF GATE 6 (OPEN · evidence 2026-10-31): tracker ×2 stable (384 linked, 0 wip), `npm test` exit 0, `npm run build` green, changelog CSS 160 × var(--cl-) / 0 × space-vars, browser matrix (filters, immunity, evals, orphans, timeline, due loop, 390px cards+rows overlap 0), budget extraction leaves every touched file ≤100 (advisory lint unchanged). Missing: owner pixel sign-off; Task 20 live redeploy (secrets). Verdict: OPEN — corrected record 2026-10-31: full suite green (`npm test` exit 0 incl. lint-tokens 0 over-limit after 6-file extraction + atlas regen, build 4.38s); Task 20 blocked on secrets.
 - REF GATE 6 · rev 2026-10-31: status corrected 1/2 → 2/2 (both task headings ✓ done; rail already computed 2/2); `verify:atlas` staleness from gem `3a28d08` fixed via `npm run gen:atlas`, full suite 0 failures, tree clean; 419/419 DS commits linked (retro-linked `0c50a68` + `415d8b1` to gem plan, no history rewrite). Gate stays OPEN: Phase 5 Task 20 needs owner `DUE_AUTHOR` + `DUE_TOKEN`, plus owner pixel sign-off.
+- REF GATE 6 · rev 2026-11-30: gate closed — Task 20 production round-trip recorded in REF GATE 5 (set `37d956e`, clear `3ac73ce`); Task 21 suite/build evidence stands; owner directed close 2026-11-30 after live use. Client-side caller wiring explicitly deferred. Verdict: PASSED.
 
 ---
 
@@ -292,7 +294,7 @@
 | `src/pitch/pages-changelog.js` | 1, 4 |
 | `src/pitch/changelog-events.js` | 1, 4, 5 |
 | `src/pitch/changelog/timeline.js` + `src/pitch/pitch-changelog-timeline.css` (new) | 4 |
-| `src/pitch/changelog/due-core.js` + `api/due.js` (new), `vite.config.js`, `scripts/ds-due-writer.mjs` (new, Task 20 blocked on secrets) | 5 |
+| `src/pitch/changelog/due-core.js` + `api/due.js` (new), `vite.config.js`, `scripts/ds-due-writer.mjs` (new, Task 20 live-verified 2026-11-30) | 5 |
 | `design-system/tokens.css` (read-only — confirm danger token) | 1 |
 
 *Budget extraction (Phase 6): `changelog/gates.js`, `changelog/panels.js`, `changelog/due-cells.js` (new, from parse/paint-detail/graph) + `scripts/ds-due-writer.mjs` (from vite.config) — every touched file ≤100 lines; behavior unchanged, re-verified live.*
@@ -316,7 +318,7 @@
 | 2 Gates + evals | direct, sequential | 1 (verdict tags share status treatment) |
 | 3 Orphans + triage | direct, sequential | 2 (pane structure) |
 | 4 Timeline drawer | direct, sequential | 1 (chip row + filter interplay) |
-| 5 Due scheduling | direct, sequential; Task 20 blocked on owner secrets | 2 (drawer), 4 (due dots) |
+| 5 Due scheduling | direct, sequential; Task 20 closed on production evidence 2026-11-30 | 2 (drawer), 4 (due dots) |
 | 6 Verify + close | parent | 1–5 |
 
 *No parallel lanes: single live tree + running dev server; sibling-write hazard outweighs fan-out on a 1.2k-line surface.*

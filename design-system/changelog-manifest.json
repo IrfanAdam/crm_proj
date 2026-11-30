@@ -1,5 +1,5 @@
 {
-  "generated": "2026-11-29T10:24:14.501Z",
+  "generated": "2026-11-30T06:42:24.905Z",
   "continuation": "20260909_145218_9888b1",
   "plans": [
     "2026-09-16_180000-crm-design-system.md",
@@ -27,6 +27,15 @@
     "2026-11-28_210000-gem-mobile-fidelity.md"
   ],
   "commits": [
+    {
+      "sha": "35ec3ce",
+      "full": "35ec3ce7e80d33220dbb86a6213e006299870741",
+      "date": "2026-11-29",
+      "time": "15:54",
+      "subject": "docs(plan): correct Phase 3 close-out with the entry-rung arithmetic",
+      "plan": "2026-11-28_210000-gem-mobile-fidelity.md",
+      "anchor": "phase-3"
+    },
     {
       "sha": "210c9a3",
       "full": "210c9a3a3c86e8ca2679972fd7c880fcae550f38",
