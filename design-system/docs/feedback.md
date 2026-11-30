@@ -1,0 +1,68 @@
+# Feedback — five states, one contract
+
+> Law for Task 13 of `2026-09-23_002500-design-system-consolidation.md`. Read out of the components, not invented: every row names the file it was derived from. `[assumption]` marks the few values the code does not settle.
+
+## The law
+
+1. **One state, one owner.** Empty, loading, error, success and partial each have one component that defines copy, shape and timing; a page composes it and never re-types it.
+2. **Motion explains the swap, never decorates it.** Every owner lands its end state instantly under `prefers-reduced-motion: reduce` (`src/components/Button/button-base.css`, `src/patterns/OppsHome/reward-sheet.css`).
+3. **Copy is product voice** — short, sentence case, no exclamation. Celebration copy belongs to the reward sheet only (`design-system/docs/visual-language.md` §Voice).
+
+## Empty — the list resolved to nothing
+
+| Field | Rule |
+|---|---|
+| Trigger | A list, table or tab resolves to zero rows. Callers pass the noun: `EMPTY_HTML(t)` renders the title once (`src/patterns/OppsHome/opps-home.js:19`); the table's filtered-empty row is the tabular variant (`src/ds/table-lab.js:23`). |
+| Copy | Fixed body `Nothing here yet.`; the title is the caller's noun (`src/patterns/EmptyState/empty-state.js:6`). Table variant: `No deals match this filter.` (`src/ds/table-lab.js:23`). |
+| Visual | Ceramic panel: `--bg-surface`, 1px `--border-thin`, `--radius-lg`, `--spacing-8` block padding, centred; title `--type-card` bold, body `--font-size-sm` muted (`src/patterns/EmptyState/empty-state.css`). |
+| Timing | None — static, no transition declared (`src/patterns/EmptyState/empty-state.css`). |
+| a11y | No role and no live region: it renders at rest, so it is read in document order. The title is a `<p>`, not a heading — [assumption] keep it non-live; nothing is announced by arriving, because nothing arrived. |
+| Owner | `src/patterns/EmptyState/empty-state.js` |
+
+## Loading — content has not arrived
+
+| Field | Rule |
+|---|---|
+| Trigger | A fetch or mount is in flight: the pitch shell writes its placeholder before the fragment resolves (`src/pitch/pitch-load.js:24`); a button carries `--loading` / `data-loading="1"` (`src/components/Button/button-base.css`). |
+| Copy | `loading thesis…` — the only loading copy in the app (`src/pitch/pitch-load.js:24`). Skeletons carry no words and are hidden from AT (`aria-hidden="true"`, `src/patterns/OppsHome/reward-sheet.js:14`). |
+| Visual | Shape-matched shimmer bars for content (`src/components/Table/table.css`); a `currentColor` ring for actions (`.btn__spinner`, `src/components/Button/button-base.css`), with the control at `--opacity-subtle` while busy. |
+| Timing | Bar shimmer `--motion-duration-xl` = 600ms, linear, infinite (`tokens/motion.json` duration.xl); ring spins the same 600ms; sheet skeleton pulses 1100ms alternate (`src/patterns/OppsHome/reward-sheet.css:22`). |
+| a11y | `aria-busy="true"` on the row still loading (`src/ds/table-lab.js:33`); bars are `aria-hidden="true"`; the spinner adds no name — the button keeps its text [assumption: the label is not swapped for "Loading…", so the accessible name is stable]; animation `none` under reduced motion (`src/components/Button/button-base.css`). |
+| Owner | `src/components/Button/button-base.css` · `src/components/Table/table.css` |
+
+## Error — the value or the write failed
+
+| Field | Rule |
+|---|---|
+| Trigger | A field fails validation, or an action reports failure. Field: `aria-invalid="true"` (`src/ds/textinput-lab.js:15`). Action: the danger toast at `role="alert"` (`src/ds/overlay-lab.js:37`). |
+| Copy | `Enter a valid amount.` — the shipped field error (`public/gallery-panels/textinput-lab.html:49`); it sits in `.field__error`, tied to the field by id. |
+| Visual | 1px `--role-danger` border; on focus a 2px `--role-danger` outline offset 2px (`src/components/TextInput/text-input.css:61`); text is `--font-size-xs` in `--role-danger` (`src/components/TextInput/text-input.css:85`). The danger toast adds a 2px `--role-danger-strong` left edge (`src/components/Overlay/overlay-toast.css`). |
+| Timing | No timeout — the message persists while the value is invalid [assumption: no dismiss timer exists in `text-input.css`; the caller clears it on re-render]. |
+| a11y | `aria-invalid="true"` plus `aria-describedby` pointing at the error id (`src/ds/textinput-lab.js:15`); colour is never the only signal — the text states the failure. The danger toast raises `role="alert"` inside the `aria-live="polite"` region (`src/ds/overlay-lab.js:37`). |
+| Owner | `src/components/TextInput/text-input.css` · `src/components/Overlay/overlay-toast.css` |
+
+## Success — the write landed
+
+| Field | Rule |
+|---|---|
+| Trigger | A mutation commits: the toast defaults to `Deal saved` with an `Undo` action (`src/ds/overlay-lab.js:12`); the peak bar opens the reward sheet (`src/patterns/OppsHome/reward-sheet.js`). |
+| Copy | `Deal saved` plus `Undo` (`src/ds/overlay-lab.js:12`); celebration `Rock Solid Goals` / `+Rs 4lakh · Beyond Target` (`src/patterns/OppsHome/reward-sheet.js:9`). |
+| Visual | Capsule toast: `--primitive-neutral-dark-700`, `--radius-full`, `--shadow-md`, success tone a 2px `--role-success-strong` edge (`src/components/Overlay/overlay-toast.css`); reward = gem first, copy second. |
+| Timing | Dwell 4000ms; 8000ms when a `.toast__action` exists; hover and focus pause it, leave and blur restart it (`src/components/Overlay/overlay-behavior.js:3`). Enter/exit ride `--transition-spring`. |
+| a11y | Region `aria-live="polite"`, toast `role="status"` (`src/ds/overlay-lab.js:37`); focus is not taken, because a toast is not a dialog (`src/components/Overlay/overlay.js`) [assumption: no focus return on expire]; reduced motion sets the transition to `none`. |
+| Owner | `src/components/Overlay/overlay.js` · `src/patterns/OppsHome/reward-sheet.js` |
+
+## Partial — some of the content resolved
+
+| Field | Rule |
+|---|---|
+| Trigger | Content lands out of order: real rows paint while the last row is still a skeleton (`src/ds/table-lab.js:28`); the reward sheet shows the gem before the copy (`src/patterns/OppsHome/reward-sheet.js`). |
+| Copy | None while it loads — the copy arrives entire: `Rock Solid Goals` (`src/patterns/OppsHome/reward-sheet.js:9`); the skeleton is `aria-hidden`, so nothing half-written is announced. |
+| Visual | Skeleton bars only in the unresolved cells, at their measured widths (`src/ds/table-lab.js:28`); the sheet cross-fades skeleton → `.gem-reward__text` (`src/patterns/OppsHome/reward-sheet.css:24`). |
+| Timing | Rows shimmer 600ms (`src/components/Table/table.css`); sheet: gem at 140ms, text at 420ms, skeleton fade 200ms (`src/patterns/OppsHome/reward-sheet.js`, `src/patterns/OppsHome/reward-sheet.css:18`). |
+| a11y | `aria-busy="true"` marks only the unresolved row (`src/ds/table-lab.js:33`); resolved rows stay readable; the sheet keeps `role="dialog"` + `aria-modal` and moves focus to close after the morph (`src/patterns/OppsHome/reward-sheet.js:6`). |
+| Owner | `src/components/Table/table.css` · `src/patterns/OppsHome/reward-sheet.js` |
+
+## Enforcement
+
+`tests/ds-feedback.test.mjs` fails if this file is missing, if a state loses a field, or if a cited path is not on disk. Disabled is not a sixth state: it is `--opacity-disabled` on a 44px target with `aria-disabled` (`src/components/Button/button-base.css`). Toast is the success carrier, not a state of its own.
