@@ -10,30 +10,20 @@ const trailerOf=(msg)=>{const [first,...rest]=msg.split('\n'); const s=first.tri
   for(const l of rest){const t=l.trim(); const m=/^\[plan:[^\]]+\]$/.test(t)? t.match(TAG):null; if(m) return m} return null};
 const commitOf=(l)=>{const [full,sha,ds,msg='']=l.split('\x1f'); const [date,time]=(ds||'').split('|'); const subject=msg.split('\n')[0].trim(); const m=trailerOf(msg); return {full,sha,date,time:time||null,subject,m,plan:m?.[1]||null,anchor:m?.[2]?.replace(/^\{#|^#|\}$/g,'')||null}};
 let commits=log.trim()? log.split('\x1e').map(s=>s.replace(/^\n/,'')).filter(s=>s.trim()).map(commitOf):[];
-try{const prev=JSON.parse(fs.readFileSync(join(root,'design-system/changelog-manifest.json'),'utf8')); const seen=new Set(commits.map(c=>c.sha)); for(const c of prev.commits||[]) if(!seen.has(c.sha)) commits.push(c)}catch{}
+// Retention may only re-add a prior entry whose commit is still an ancestor of HEAD:
+// rewritten (98c5df3) and amended-off (630cd36) history must not render as shipped work.
+const reachable=(sha)=>{try{execSync(`git merge-base --is-ancestor ${sha} HEAD`,{cwd:root,stdio:'ignore'});return true}catch{return false}};
+try{const prev=JSON.parse(fs.readFileSync(join(root,'design-system/changelog-manifest.json'),'utf8')); const seen=new Set(commits.map(c=>c.full)); for(const c of prev.commits||[]) if(c.full&&!seen.has(c.full)&&reachable(c.full)){seen.add(c.full); commits.push(c)}}catch{}
 let plans=[]; try{plans=fs.readdirSync(join(root,'.hermes/plans')).filter(f=>f.endsWith('.md')).sort()}catch{}
 let wip=[]; try{const s=execSync(`git status --short -- ${DS.join(' ')}`,{encoding:'utf8'}); wip=s.trim()? s.trim().split('\n').map(l=>l.trim()).filter(l=>!l.includes('changelog-manifest.json') && !l.includes('plan-history.json')):[]}catch{}
 const GENERATED=new Set(['design-system/changelog-manifest.json','design-system/plan-history.json','src/arch/atlas.json','src/arch/arch-atlas.json','src/js/mechanics/graphData.js','src/js/mechanics/graphData.decisions.js','src/js/mechanics/graphData.logic.js','src/js/mechanics/graphData.schema.js']);
 function isPlumbing(sha){ try{ const files=execSync(`git show --name-only --format="" ${sha}`,{encoding:'utf8'}).trim().split('\n').filter(Boolean); if(!files.length) return false; return files.every(f=>GENERATED.has(f)); }catch{ return false; } }
 commits=commits.filter(c=>!isPlumbing(c.sha));
+// One row per commit: the full sha is the identity, so a multi-phase `also` link can never clone a row.
+const bySha=new Map(); for(const c of commits) if(c.full&&!bySha.has(c.full)) bySha.set(c.full,c); commits=[...bySha.values()];
 commits.sort((a,b)=> b.date.localeCompare(a.date) || (b.time||'').localeCompare(a.time||'') || b.sha.localeCompare(a.sha));
 let retro={}; try{retro=JSON.parse(fs.readFileSync(join(root,'.hermes/plan-links.json'),'utf8'))}catch{} for(const c of commits) if(retro[c.sha]){c.plan=retro[c.sha].plan; c.anchor=retro[c.sha].anchor;}
 commits.forEach(c=>{ if(c.anchor) c.anchor=c.anchor.replace(/^\{\#|^\#|\}$/g,''); });
-// expand multi-phase commits (also) for tractability
-let expanded=[]
-for(const c of commits){
-  expanded.push(c)
-  const r=retro[c.sha]
-  if(r && r.also && Array.isArray(r.also)){
-    for(const alt of r.also){
-      const [aplan,aanchorRaw]=alt.split('#')
-      const aanchor=(aanchorRaw||'').replace(/^\{\#|^\#|\}$/g,'')
-      if(aplan && aanchor) expanded.push({...c, plan:aplan, anchor:aanchor, subject: c.subject + ` [also ${aanchor}]`})
-    }
-  }
-}
-commits=expanded
-commits.sort((a,b)=> b.date.localeCompare(a.date) || (b.time||'').localeCompare(a.time||'') || b.sha.localeCompare(a.sha));
 let cont='20260909_145218_9888b1'; try{cont=JSON.parse(fs.readFileSync(join(root,'.hermes/continuation.json'),'utf8')).continuation||cont}catch{}
 let linked=commits.filter(c=>c.plan).length;
 let tagged=0; for(const f of plans){ try{const t=fs.readFileSync(join(root,'.hermes/plans',f),'utf8'); if(/\*\*Tags:\*\*/.test(t)) tagged++; }catch{}}
