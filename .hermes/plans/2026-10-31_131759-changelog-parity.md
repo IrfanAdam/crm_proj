@@ -257,6 +257,8 @@
 
 **Status:** 2/2 · GATE PASSED (Tasks 21–22 done; Task 20 closed 2026-11-30 on production evidence; owner-directed close after live use)
 
+*Shipped in 52a838a, 28b37de, 169d99e · Tasks 21–22 · phase-6 — 52a838a extracted the modules to the ≤100 budget and landed the gates/panels/due-cells, 28b37de recorded the close, 169d99e restored the phase record after a paper-close revert (0dcb425 had dropped this line).*
+
 | # | Task | Done when |
 |---|------|-----------|
 | 21 | Full verification matrix | Tracker ×2 stable, tests + build green, browser passes, CSS parity |
