@@ -1,5 +1,5 @@
 {
-  "generated": "2026-11-30T06:42:24.905Z",
+  "generated": "2026-11-30T06:45:45.968Z",
   "continuation": "20260909_145218_9888b1",
   "plans": [
     "2026-09-16_180000-crm-design-system.md",
@@ -27,6 +27,15 @@
     "2026-11-28_210000-gem-mobile-fidelity.md"
   ],
   "commits": [
+    {
+      "sha": "6f8ad9f",
+      "full": "6f8ad9f9013853aec8d66e214eadfb58754a5efa",
+      "date": "2026-11-30",
+      "time": "12:12",
+      "subject": "docs(plan): close changelog parity — Task 20 verified in production",
+      "plan": "2026-10-31_131759-changelog-parity.md",
+      "anchor": "phase-5"
+    },
     {
       "sha": "35ec3ce",
       "full": "35ec3ce7e80d33220dbb86a6213e006299870741",

@@ -249,6 +249,7 @@
 - REF GATE 5 · rev 2026-10-31 (close-out pass): code-complete re-confirmed, nothing further doable without secrets. Single ask stands: `DUE_AUTHOR` (your GitHub login) + `DUE_TOKEN` (fine-grained PAT, Contents read+write, repo-only) as Vercel env, then one redeploy-pick to verify end-to-end.
 - REF GATE 5 · rev 2026-11-05: calendar today pulse — `is-today::before` was an empty hit-area (no paint), so today's blob showed no indicator. Ring (ink border, radius-xs) + `ds-today-pulse` opacity pulse, reduced-motion off. Live probe on built page: 1 cell `2026-11-05`, ring 1px ink, animation running. Blocker unchanged.
 - REF GATE 5 · rev 2026-11-30 (close): production verification — readiness probe flipped from `server-misconfigured` to `401 auth` on the redeploy; set `Due: 2026-12-15` on `2026-09-16_203500-ds-polish.md` §Phase 1 committed `37d956e`; the commit-triggered deploy served the date in `changelog-CqPsoQmG.js` (1 hit); clear committed `3ac73ce` and the next deploy served 0 hits with the original `changelog-Ps-GFcDO.js`; GitHub body byte-identical to pre-test. Client call stays dev-endpoint-only (no auth surface) — recorded as follow-up. Verdict: PASSED.
+- REF GATE 5 (✓ PASSED · evidence 2026-11-30): production round-trip verified — 401 auth on the new deploy, set committed `37d956e` and the commit-triggered deploy served the date (`changelog-CqPsoQmG.js`, 1 hit), clear committed `3ac73ce` and the next deploy served 0 hits with the original chunk; GitHub body byte-identical. Client caller chain deferred (no auth surface). Verdict: PASSED.
 
 ---
 
@@ -278,6 +279,7 @@
 - REF GATE 6 (OPEN · evidence 2026-10-31): tracker ×2 stable (384 linked, 0 wip), `npm test` exit 0, `npm run build` green, changelog CSS 160 × var(--cl-) / 0 × space-vars, browser matrix (filters, immunity, evals, orphans, timeline, due loop, 390px cards+rows overlap 0), budget extraction leaves every touched file ≤100 (advisory lint unchanged). Missing: owner pixel sign-off; Task 20 live redeploy (secrets). Verdict: OPEN — corrected record 2026-10-31: full suite green (`npm test` exit 0 incl. lint-tokens 0 over-limit after 6-file extraction + atlas regen, build 4.38s); Task 20 blocked on secrets.
 - REF GATE 6 · rev 2026-10-31: status corrected 1/2 → 2/2 (both task headings ✓ done; rail already computed 2/2); `verify:atlas` staleness from gem `3a28d08` fixed via `npm run gen:atlas`, full suite 0 failures, tree clean; 419/419 DS commits linked (retro-linked `0c50a68` + `415d8b1` to gem plan, no history rewrite). Gate stays OPEN: Phase 5 Task 20 needs owner `DUE_AUTHOR` + `DUE_TOKEN`, plus owner pixel sign-off.
 - REF GATE 6 · rev 2026-11-30: gate closed — Task 20 production round-trip recorded in REF GATE 5 (set `37d956e`, clear `3ac73ce`); Task 21 suite/build evidence stands; owner directed close 2026-11-30 after live use. Client-side caller wiring explicitly deferred. Verdict: PASSED.
+- REF GATE 6 (✓ PASSED · evidence 2026-11-30): tracker 563/563 linked · 0 wip · 23/23 tagged byte-identical ×2; `npm test` exit 0 with atlas + mechanics fresh; owner directed close after live use. Client caller wiring deferred. Verdict: PASSED.
 
 ---
 
