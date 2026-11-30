@@ -1,5 +1,5 @@
 {
-  "generated": "2026-11-30T08:51:03.140Z",
+  "generated": "2026-11-30T09:00:56.980Z",
   "continuation": "20260909_145218_9888b1",
   "plans": [
     "2026-09-16_180000-crm-design-system.md",
@@ -27,6 +27,51 @@
     "2026-11-28_210000-gem-mobile-fidelity.md"
   ],
   "commits": [
+    {
+      "sha": "d6f88d0",
+      "full": "d6f88d06bc38073a8e782f69bfa13a149e925848",
+      "date": "2026-11-30",
+      "time": "14:30",
+      "subject": "docs(ds): rebuild the pattern library and the OppsHome recipe",
+      "plan": "2026-09-23_002500-design-system-consolidation.md",
+      "anchor": "phase-5"
+    },
+    {
+      "sha": "2fd9c6b",
+      "full": "2fd9c6b63b0b9a4ebde4a38087173ef267cdd6fd",
+      "date": "2026-11-30",
+      "time": "14:30",
+      "subject": "docs(ds): write the feedback law for five states and gate it",
+      "plan": "2026-09-23_002500-design-system-consolidation.md",
+      "anchor": "phase-5"
+    },
+    {
+      "sha": "45e56b3",
+      "full": "45e56b3d0b4c775c9287f46b46de1c73c3249178",
+      "date": "2026-11-30",
+      "time": "14:28",
+      "subject": "docs(plan): mark five delivered tasks and detail the Layers 4–7 build",
+      "plan": "2026-09-23_002500-design-system-consolidation.md",
+      "anchor": "phase-4"
+    },
+    {
+      "sha": "5eeb1ca",
+      "full": "5eeb1ca87efe1210262d47cc8d52b8a99c4ae8b8",
+      "date": "2026-11-30",
+      "time": "14:27",
+      "subject": "docs(plan): mark five delivered tasks and detail the Layers 4–7 build",
+      "plan": "2026-09-23_002500-design-system-consolidation.md",
+      "anchor": "phase-4"
+    },
+    {
+      "sha": "362774b",
+      "full": "362774be441711c58cb083475d70407bd7cc8a30",
+      "date": "2026-11-30",
+      "time": "14:20",
+      "subject": "test(ds): delete the retired SVG atlas tests",
+      "plan": "2026-09-22_082844-arch-atlas.md",
+      "anchor": "phase-2"
+    },
     {
       "sha": "31320c6",
       "full": "31320c6c3627c18d15191d468ec6bbda53e9714a",
@@ -5213,10 +5258,8 @@
     }
   ],
   "wip": [
-    "M prototype/gallery/patterns.md",
-    "D  tests/atlas-layout.test.mjs",
-    "D  tests/atlas-render.test.mjs",
-    "?? design-system/docs/feedback.md",
-    "?? src/patterns/OppsHome/README.md"
+    "M design-system/README.md",
+    "M tests/contrast.test.mjs",
+    "?? design-system/docs/audit-checklist.md"
   ]
 }
