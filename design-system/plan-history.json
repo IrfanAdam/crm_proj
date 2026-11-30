@@ -4876,6 +4876,48 @@
           "state": "1/4"
         }
       ]
+    },
+    {
+      "sha": "69ca4106e0ea1f5e75150c869801bd65273c1b58",
+      "date": "2026-11-30",
+      "hash": "6c34f6d3",
+      "sections": [
+        {
+          "head": "Phase 1 — Register + build Layer 0: the language {#phase-1}",
+          "hash": "8ca9a754",
+          "state": "3/3"
+        },
+        {
+          "head": "Phase 2 — Build Layer 1+2: token source + foundations {#phase-2}",
+          "hash": "4114467b",
+          "state": "3/3"
+        },
+        {
+          "head": "Phase 3 — Build Layer 3, batch 1: core components {#phase-3}",
+          "hash": "36970c53",
+          "state": "3/3"
+        },
+        {
+          "head": "Phase 4 — Build Layer 3, batch 2: remaining components {#phase-4}",
+          "hash": "c44fadc7",
+          "state": "17/17"
+        },
+        {
+          "head": "Phase 5 — Build Layer 4+5: feedback, patterns, pages {#phase-5}",
+          "hash": "f7a660e9",
+          "state": "3/3"
+        },
+        {
+          "head": "Phase 6 — Build Layer 6: motion, quarantine, gates {#phase-6}",
+          "hash": "b5f103da",
+          "state": "3/3"
+        },
+        {
+          "head": "Phase 7 — Lock it: audit loop, DESIGN.md, coverage {#phase-7}",
+          "hash": "6705cbb5",
+          "state": "4/4"
+        }
+      ]
     }
   ],
   "2026-09-23_003000-exhaustive-visual-language.md": [
