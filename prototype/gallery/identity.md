@@ -216,9 +216,9 @@ name (person name).
 
 ## Icon
 **Purpose** — Phosphor-only icon system (`Icon.jsx` registry + web CDN).
-Regular 1.5px stroke unselected; Fill + signal on selected. Legacy
-`sprite.svg` deprecated, fallback only — new work never uses
-`<use href="sprite.svg">`.
+Regular 1.5px stroke unselected; Fill + signal on selected. The 10-glyph
+`sprite.svg` was deleted 2026-11-30 — nothing imported it, and Phosphor
+covers every glyph it held. Phosphor is the single icon source.
 **Anatomy** — `.icon` frame (currentColor) · Phosphor `svg` at 100% ·
 optional size modifier · decorative (`aria-hidden`) or semantic (named).
 **Variants** —
@@ -248,7 +248,7 @@ own. Selected state = fill weight + signal color via `Icon.jsx`.
 
 **Dos and Don'ts** — DO use Phosphor only (registry in `Icon.jsx`); DO mark
 decorative icons `aria-hidden="true"`; DO reserve fill weight for selected
-state; DON'T use `sprite.svg` in new work; DON'T use icons color-alone for
+state; DON'T hand-write or hand-swap an svg; DON'T use icons color-alone for
 meaning (pair with label or accessible name); DON'T invent sizes off the
 xs–xl scale.
 **Accessibility** — Decorative icons: `aria-hidden="true"`, never focusable.

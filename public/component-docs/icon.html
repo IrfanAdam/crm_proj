@@ -1,7 +1,7 @@
 <div class="tp">
 <p class="ch-kicker">Components · Identity · 06 Icon</p>
 <h2 class="ch-hero">Phosphor only. Decorative until named.</h2>
-<p class="ch-lede meta">Icon is the Phosphor-only glyph system — registry plus CDN, currentColor, token sizes. Regular 1.5px stroke by default; fill weight marks selected. Legacy sprite.svg is fallback only; new work never touches it.</p>
+<p class="ch-lede meta">Icon is the Phosphor-only glyph system — registry plus CDN, currentColor, token sizes. Regular 1.5px stroke by default; fill weight marks selected. The 10-glyph sprite was deleted on 2026-11-30 — nothing imported it, and Phosphor covers every glyph it held.</p>
 <ul class="ch-laws">
 <li class="ch-law"><span class="ch-num">01</span><div><p><b>Anatomy — <code>.icon</code> frame · Phosphor <code>svg</code> at 100% · size modifier.</b> The frame inherits context color; the svg fills it edge to edge. Five sizes, xs 12px to xl 32px; md 20px is the base with no modifier.</p><p class="ch-reject">Reject: any glyph outside the Phosphor registry — one foundry only.</p></div></li>
 <li class="ch-law"><span class="ch-num">02</span><div><p><b>Weight means state.</b> Regular is default; fill marks selected or emphasis; bold is high-emphasis only. Selected state is fill weight plus signal color, applied via <code>Icon.jsx</code> — never a hand-swapped svg.</p><p class="ch-reject">Reject: fill weight as decoration — fill always answers selection.</p></div></li>
@@ -34,7 +34,7 @@
 <h3>Snippet — the contract in code</h3>
 <code class="tp-code">&lt;span class="icon icon--sm" aria-hidden="true"&gt;&lt;!-- Phosphor svg --&gt;&lt;/span&gt;
 &lt;button aria-label="Close dialog"&gt;&lt;span class="icon" aria-hidden="true"&gt;&lt;!-- Phosphor svg --&gt;&lt;/span&gt;&lt;/button&gt;</code>
-<div class="ch-voice"><div><b>Do</b><p class="meta">Use Phosphor only via the registry. Mark decorative icons aria-hidden. Reserve fill for selected state. Name semantic icons through their control or role img.</p></div><div><b>Don't</b><p class="meta">Never use sprite.svg in new work. Never carry meaning by color alone. Never invent off-scale sizes. Never leave a semantic icon unnamed.</p></div></div>
+<div class="ch-voice"><div><b>Do</b><p class="meta">Use Phosphor only via the registry. Mark decorative icons aria-hidden. Reserve fill for selected state. Name semantic icons through their control or role img.</p></div><div><b>Don't</b><p class="meta">Never hand-write or hand-swap an svg. Never carry meaning by color alone. Never invent off-scale sizes. Never leave a semantic icon unnamed.</p></div></div>
 <h3>Accessibility — the non-negotiables</h3>
 <p class="meta">Decorative icons: <code>aria-hidden="true"</code>, never focusable · semantic icons: exposed via the control's accessible name (e.g. button <code>aria-label</code>) or standalone <code>role="img"</code> + <code>aria-label</code> · icon color never carries meaning alone — contrast follows the surrounding text pair.</p>
 <h3>Related — neighbours in the system</h3>
