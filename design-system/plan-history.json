@@ -2254,6 +2254,48 @@
           "state": "7/7"
         }
       ]
+    },
+    {
+      "sha": "93763e133e8de0bcca449ae99144d70a2e522bc6",
+      "date": "2026-11-30",
+      "hash": "3853b518",
+      "sections": [
+        {
+          "head": "Phase 1 — Button lab fixes: tertiary ink, concentric tune, brand radius {#phase-1}",
+          "hash": "5c5bd41d",
+          "state": "4/4"
+        },
+        {
+          "head": "Phase 2 — Code syntax highlight: IDE mono blocks for DS docs {#phase-2}",
+          "hash": "f9ad8a74",
+          "state": "2/2"
+        },
+        {
+          "head": "Phase 3 — Component docs loop: per-component intro · lab · spec {#phase-3}",
+          "hash": "9eb2500e",
+          "state": "8/8"
+        },
+        {
+          "head": "Phase 4 — Gallery quick-jump: left sub-rails for every section {#phase-4}",
+          "hash": "630a1f44",
+          "state": "4/4"
+        },
+        {
+          "head": "Phase 5 — Three.js gem: smooth tier {#phase-5}",
+          "hash": "f8fd0273",
+          "state": "9/9"
+        },
+        {
+          "head": "Phase 6 — Pitch page from the positioning bible {#phase-6}",
+          "hash": "5b71afa7",
+          "state": "1/1"
+        },
+        {
+          "head": "Phase 7 — Pitch header/gem/theme revision {#phase-7}",
+          "hash": "e6b8ee8f",
+          "state": "7/7"
+        }
+      ]
     }
   ],
   "2026-09-22_082844-arch-atlas.md": [
