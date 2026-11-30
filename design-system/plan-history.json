@@ -2391,6 +2391,33 @@
           "state": "2/2"
         }
       ]
+    },
+    {
+      "sha": null,
+      "date": "2026-11-30",
+      "hash": "c3809907",
+      "sections": [
+        {
+          "head": "Phase 1 — Essence manifest + generator {#phase-1}",
+          "hash": "1f3639ce",
+          "state": "3/3"
+        },
+        {
+          "head": "Phase 2 — Atlas shell: left nav + right SVG canvas first cut {#phase-2}",
+          "hash": "53df78d8",
+          "state": "3/3"
+        },
+        {
+          "head": "Phase 3 — Depth lenses: Opportunity logic, Components, IA {#phase-3}",
+          "hash": "d2361b3e",
+          "state": "3/3"
+        },
+        {
+          "head": "Phase 4 — Self-improving loop + presentation closeout {#phase-4}",
+          "hash": "181f3843",
+          "state": "2/2"
+        }
+      ]
     }
   ],
   "2026-09-22_122850-museum-refactor.md": [
@@ -4734,6 +4761,48 @@
         {
           "head": "Phase 1 — Name the exhaustive language {#phase-1}",
           "hash": "dfebee9e",
+          "state": "1/3"
+        },
+        {
+          "head": "Phase 2 — Foundations to roles, live and gated {#phase-2}",
+          "hash": "69fe7cd9",
+          "state": "0/3"
+        },
+        {
+          "head": "Phase 3 — Components spec'd to the language {#phase-3}",
+          "hash": "f75eb7a6",
+          "state": "0/3"
+        },
+        {
+          "head": "Phase 4 — Patterns as language recipes {#phase-4}",
+          "hash": "1634facd",
+          "state": "0/3"
+        },
+        {
+          "head": "Phase 5 — Motion, elevation, ceremony quarantine {#phase-5}",
+          "hash": "a87d9616",
+          "state": "0/3"
+        },
+        {
+          "head": "Phase 6 — Teaching gallery and the gates that keep it true {#phase-6}",
+          "hash": "c2b09272",
+          "state": "0/3"
+        },
+        {
+          "head": "Phase 7 — Builder-complete: specs, feedback, audit loop {#phase-7}",
+          "hash": "ac523f04",
+          "state": "0/4"
+        }
+      ]
+    },
+    {
+      "sha": null,
+      "date": "2026-11-30",
+      "hash": "d1f48465",
+      "sections": [
+        {
+          "head": "Phase 1 — Name the exhaustive language {#phase-1}",
+          "hash": "a56aadd8",
           "state": "1/3"
         },
         {
