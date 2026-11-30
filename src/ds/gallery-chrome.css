@@ -54,7 +54,7 @@ code[data-lang]::before{content:attr(data-lang)}
 .ig-ladder td:first-child{font-size:28px;color:var(--text-secondary);width:1%;white-space:nowrap}
 .specimen{border-top:1px solid var(--border-thin);padding:var(--spacing-3) 0}
 .specimen:first-child{border-top:none;padding-top:0}
-.spec-note{font-size:var(--font-size-sm);color:var(--text-secondary);margin-top:var(--spacing-1);max-width:62ch}
+.spec-note{font-size:var(--font-size-sm);color:var(--text-secondary);margin-top:var(--spacing-1);max-width:68ch}
 .spec-more{margin-top:var(--spacing-1)}
 .spec-more summary{font-size:var(--font-size-xs);font-weight:600;color:var(--text-muted);cursor:pointer;min-height:44px;display:flex;align-items:center}
 .spec-more .ch-roles{margin-top:var(--spacing-1)}

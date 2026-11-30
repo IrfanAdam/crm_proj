@@ -1,12 +1,26 @@
 /* ADAM/DS — src/ds/gallery-hero.js · hero + pager [plan:2026-09-29_132702-ds-docs-experience.md#phase-2] */
 // Exports: dsHero, dsPager (globals, consumed by gallery-shell.js)
+// Human label for a panel: the nav button's text, else the slug title-cased
+const dsHeroLabel = (name) => {
+  const btn = document.querySelector('.dnav__item[data-tab="' + name + '"]');
+  const label = btn ? btn.textContent.trim() : '';
+  if (label) return label;
+  return name
+    .split(/[-_]+/)
+    .filter(Boolean)
+    .map((w) => w.charAt(0).toUpperCase() + w.slice(1))
+    .join(' ');
+};
 const dsHero = (name) => {
   const f = document.querySelector('[data-panel="' + name + '"]');
   if (!f) return;
   const ph = f.querySelector('[data-panel-hero] h1');
   const box = f.querySelector('[data-panel-hero]');
   if (!ph || !box) return;
-  if (!ph.textContent) ph.textContent = name;
+  if (!ph.textContent) {
+    const label = dsHeroLabel(name);
+    if (label) ph.textContent = label;
+  }
   box.hidden = false;
 };
 const dsPager = (name) => {
