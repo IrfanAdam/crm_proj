@@ -1,3 +1,6 @@
+/* Recipe: prototype/gallery/patterns.md · OppsHome row (funnel home: compact header, map, list). */
+/* Composes: bg(--bg-surface/--bg-primary/--bg-interactive) · text(--text-primary/muted/secondary) · radius(--radius-full/xl) · shadow(--shadow-md/--focus-ring) · motion(--motion-duration-sm/--motion-duration-map-pulse). */
+/* DO pause the blip off-screen (@media guard below); DON'T transform the live map host — Leaflet pointer math snaps. */
 .opps{display:flex;flex-direction:column;gap:var(--spacing-3)}
 /* fixed header: sticky overlay with zero layout footprint (negative margin cancels
    its own height + the flex gap below), so at rest the title sits on safe-area margin.
@@ -21,7 +24,7 @@
 .opps__map:active{cursor:grabbing}
 /* press feedback never transforms the live map host: scaling it under Leaflet's
    pointer math drags wrong and snaps on release — brightness dents for free */
-.opps__map{transition:filter .16s ease-out}
+.opps__map{transition:filter var(--motion-duration-sm) ease-out}
 .opps__map[data-pressed="true"]{filter:brightness(.96)}
 /* the map's own layers (panes 200-1000, 3D-transformed tiles/pins) live in their own
    stacking context BELOW the overlays — they can never re-order over the pill */
@@ -33,7 +36,7 @@
    badges upright while the tiles turn) */
 .opps__me{position:relative;display:flex;align-items:center;justify-content:center;width:28px;height:28px}
 .opps__me-arrow{display:block;width:26px;height:26px;fill:var(--primitive-sapphire-ui-500);stroke:var(--primitive-gray-white);stroke-width:1.6;stroke-linejoin:round;filter:drop-shadow(var(--shadow-mark))}
-.opps__me::after{content:"";position:absolute;inset:0;border-radius:var(--radius-full);border:var(--border-width-medium) solid var(--primitive-sapphire-ui-400);animation:opps-me 1.8s ease-out infinite;animation-delay:var(--me-delay,0ms)}
+.opps__me::after{content:"";position:absolute;inset:0;border-radius:var(--radius-full);border:var(--border-width-medium) solid var(--primitive-sapphire-ui-400);animation:opps-me var(--motion-duration-map-pulse) ease-out infinite;animation-delay:var(--me-delay,0ms)}
 /* the map marker is the app's only infinite animation: it costs compositor work even when
    the map has been scrolled out of view. opps-home.js flags that state on the root. */
 .opps--map-off .opps__me::after{animation-play-state:paused}

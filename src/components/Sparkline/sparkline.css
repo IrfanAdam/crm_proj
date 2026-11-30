@@ -28,3 +28,4 @@ background: transparent;
 border: var(--border-width-medium) solid var(--primitive-amethyst-400);
 border-bottom: none;
 }
+@media (prefers-reduced-motion:reduce){.sparkline__bar{transition:none}}

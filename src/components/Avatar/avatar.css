@@ -96,3 +96,4 @@
   opacity: var(--opacity-disabled);
   cursor: not-allowed;
 }
+@media (prefers-reduced-motion:reduce) { .avatar--clickable { transition: none; } }

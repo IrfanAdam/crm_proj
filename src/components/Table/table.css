@@ -86,6 +86,7 @@ animation: table-shimmer var(--motion-duration-xl) var(--motion-easing-standard)
 @keyframes table-shimmer{
 to{background-position: -200% 0;}
 }
+@media (prefers-reduced-motion:reduce){.table__skeleton-bar{animation:none}}
 .table__footer{
 display: flex;
 align-items: center;

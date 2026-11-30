@@ -68,3 +68,4 @@ font-size: var(--font-size-xs);
 color: var(--text-muted);
 white-space: nowrap;
 }
+@media (prefers-reduced-motion:reduce){.list-row{transition:none}}

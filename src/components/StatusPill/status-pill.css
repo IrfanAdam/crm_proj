@@ -78,3 +78,4 @@
   opacity: var(--opacity-disabled);
   cursor: not-allowed;
 }
+@media (prefers-reduced-motion:reduce) { .status-pill--clickable { transition: none; } }

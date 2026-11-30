@@ -9,7 +9,14 @@
     "lg": "400ms",
     "xl": "600ms",
     "soft": "200ms",
-    "glide": "350ms"
+    "glide": "350ms",
+    "ceremony-stage-fade": "380ms",
+    "ceremony-stage-scale": "520ms",
+    "ceremony-text-fade": "320ms",
+    "ceremony-text-lift": "420ms",
+    "ceremony-stagger": "40ms",
+    "ceremony-skeleton-pulse": "1100ms",
+    "map-pulse": "1800ms"
   },
   "easing": {
     "standard": "cubic-bezier(0.4, 0, 0.2, 1)",
