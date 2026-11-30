@@ -26,15 +26,15 @@ const gOpen = () => {
   if (gtop) gtop.setAttribute('aria-expanded', 'true');
   if (scrim) scrim.hidden = false;
   if (dnavEl) dnavEl.classList.add('is-open');
-  // mobile: the sticky .gtop bar paints over the drawer's head, so start the drawer under its measured bottom
-  if (dnavEl && window.matchMedia('(max-width:700px)').matches) {
+  // mobile only: the sticky .gtop bar paints over the drawer's head, so publish its measured bottom as
+  // --dnav-top; only the 700px block reads it, so desktop can never inherit and a stale value is harmless
+  if (window.matchMedia('(max-width:700px)').matches) {
     const gbar = document.querySelector('.gtop');
-    if (gbar) dnavEl.style.top = Math.round(gbar.getBoundingClientRect().bottom) + 'px';
+    if (gbar) document.documentElement.style.setProperty('--dnav-top', Math.round(gbar.getBoundingClientRect().bottom) + 'px');
   }
   document.body.classList.add('is-locked');
-  const items = gFocusables();
-  if (items.length) { items[0].focus(); return; }
-  if (dnavEl) { dnavEl.setAttribute('tabindex', '-1'); dnavEl.focus(); }
+  // focus the container, not a field: no soft keyboard on open, and Tab still starts inside the drawer
+  if (dnavEl) { if (!dnavEl.hasAttribute('tabindex')) dnavEl.setAttribute('tabindex', '-1'); dnavEl.focus(); }
 };
 if (gtop) gtop.addEventListener('click', () => {
   const o = gtop.getAttribute('aria-expanded') === 'true';
@@ -52,9 +52,7 @@ document.addEventListener('keydown', (e) => {
   if (e.shiftKey && active === first) { e.preventDefault(); last.focus(); }
   else if (!e.shiftKey && active === last) { e.preventDefault(); first.focus(); }
 });
-// auto-close on nav click at <=700px (enhancement, shell also handles dsTab)
-document.querySelectorAll('.dnav__item,.dnav__subitem').forEach((b) => {
-  b.addEventListener('click', () => {
-    if (window.matchMedia('(max-width:700px)').matches) gClose();
-  });
-});
+// auto-close on nav tap at <=700px — delegated (capture, chips call stopPropagation) so late-built chips close it
+if (dnavEl) dnavEl.addEventListener('click', (e) => {
+  if (e.target.closest('.dnav__item,.dnav__subitem') && window.matchMedia('(max-width:700px)').matches) gClose();
+}, true);

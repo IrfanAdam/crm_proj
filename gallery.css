@@ -92,7 +92,7 @@ body.is-locked{overflow:hidden}
 .wrap{padding:calc(52px) 0 0}
 .grid{grid-template-columns:1fr;gap:0;padding-left:0}
 .gtop{display:flex;top:52px;z-index:31}
-.dnav{position:fixed;inset:52px 0 0 0;transform:translateX(-100%);width:82vw;max-width:300px;max-height:none;overflow:auto;z-index:30;transition:transform var(--transition-normal);border-radius:0;border-right:1px solid var(--border-thin)}
+.dnav{position:fixed;inset:var(--dnav-top,52px) 0 0 0;transform:translateX(-100%);width:82vw;max-width:300px;max-height:none;overflow:auto;z-index:30;transition:transform var(--transition-normal);border-radius:0;border-right:1px solid var(--border-thin)}
 .dnav.is-open{transform:translateX(0)}
 .pad{padding:16px}
 html,body{overflow-x:hidden;max-width:100vw}

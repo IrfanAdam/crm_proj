@@ -7865,6 +7865,38 @@
           "state": "3/3"
         }
       ]
+    },
+    {
+      "sha": null,
+      "date": "2026-11-30",
+      "hash": "f9759ce5",
+      "sections": [
+        {
+          "head": "Phase 1 — Plan registration & IA contract {#phase-1}",
+          "hash": "29ef13d2",
+          "state": "1/1"
+        },
+        {
+          "head": "Phase 2 — Header & desktop presentation {#phase-2}",
+          "hash": "b6561b95",
+          "state": "2/2"
+        },
+        {
+          "head": "Phase 3 — Navigation {#phase-3}",
+          "hash": "2fe91008",
+          "state": "1/1"
+        },
+        {
+          "head": "Phase 4 — Mobile {#phase-4}",
+          "hash": "bcce15fd",
+          "state": "1/1"
+        },
+        {
+          "head": "Phase 5 — Verification, fanout & hygiene {#phase-5}",
+          "hash": "2df8153c",
+          "state": "3/3"
+        }
+      ]
     }
   ],
   "2026-10-03_144222-gem-realism-round2.md": [

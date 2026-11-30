@@ -1,5 +1,5 @@
 /* ADAM/TOOL — tests/ds-docs-delight.test.mjs · delight gate [plan:2026-09-29_143500-ds-docs-delight.md#task-6] */
-// 0-100 self-rating: readability 30 · nav 30 · mobile 25 · hygiene 15 — fails <85. Every detector prints its baseline.
+// 0-100 self-rating: readability 30 · nav 30 · mobile 25 · hygiene 15 — fails <85 or hygiene <12; budget >100 lines hard-fails. Every detector prints its baseline.
 import{readFileSync as rf,readdirSync}from'node:fs';import{join,dirname}from'node:path';import{fileURLToPath}from'node:url';import{execSync}from'node:child_process';
 const root=join(dirname(fileURLToPath(import.meta.url)),'..'),me=rf(fileURLToPath(import.meta.url),'utf8');
 const R=p=>{try{return rf(join(root,p),'utf8')}catch{return''}};
@@ -78,6 +78,7 @@ const budget=['gallery.html','gallery.css','gallery-subnav.css','src/ds/gallery-
 const sizes=budget.map(f=>({f,n:(f.startsWith('tests/')?me:R(f)).split('\n').length})),over=sizes.filter(s=>s.n>100||s.n<2);
 const h2=sizes.length>=10&&!over.length?3:0;hg+=h2;
 P(`hygiene budget: files=${sizes.length} over100=${over.length} max=${Math.max(...sizes.map(s=>s.n))} (this gate=${me.split('\n').length})`);
+if(over.length){console.error(`✗ budget: ${over.map(s=>s.f+' '+s.n).join(', ')} — hard cap 100 lines`);process.exit(1)}
 if(!h2)fix(`hygiene: split to ≤100 lines — ${over.map(s=>s.f+' '+s.n).slice(0,2).join(', ')||'budget file list incomplete'}`);
 const hexFiles=[['gallery.html',gh],['gallery.css',gcss],['gallery-subnav.css',gsub],['src/ds/gallery-chrome.css',gchr],...jsFiles.map(f=>['src/ds/'+f,js[f]]),['tests/ds-docs-delight.test.mjs',me]],hexRe=/#[0-9a-fA-F]{3,8}\b/;
 let leaks=[];for(const[n,t]of hexFiles)for(const[i,l]of t.split('\n').entries()){if(/^\s*--/.test(l))continue;const m=l.match(hexRe);if(m)leaks.push(n+':'+(i+1)+' '+m[0])}
@@ -88,8 +89,8 @@ const dh=(gh.match(/<header[^>]*class="dheader"[^>]*>([\s\S]*?)<\/header>/)||[])
 const bRe=/alphas?\s+ds/gi,bC=s=>(s.match(bRe)||[]).length,bh=bC(dh),bn=bC(nvB),h4=bh&&!bn?3:0;hg+=h4;
 P(`hygiene brand: dheader=${bh} dnav=${bn}`);
 if(!h4)fix('hygiene: '+(!bh?'.dheader must carry the brand mark':`duplicate brand in #dnav (${bn})`)+` — dheader=${bh} dnav=${bn}`);
-const tot=rd+nv+mb+hg;
+const tot=rd+nv+mb+hg,ok=tot>=85&&hg>=12;
 console.log(`docs-delight ${tot}/100 — readability ${rd}/30 · navigation ${nv}/30 · mobile ${mb}/25 · hygiene ${hg}/15`);
 if(F.length)console.log('fixes:\n'+F.slice(0,3).map(f=>'  - '+f).join('\n'));
-if(tot>=85){console.log(`✓ docs-delight ${tot}/100 ≥85`);process.exit(0)}
-console.error(`✗ docs-delight ${tot}/100 <85`);process.exit(1);
+if(ok){console.log(`✓ docs-delight ${tot}/100 ≥85 · hygiene ${hg}/15 ≥12`);process.exit(0)}
+console.error(`✗ docs-delight ${tot}/100 <85 or hygiene ${hg}/15 <12`);process.exit(1);
