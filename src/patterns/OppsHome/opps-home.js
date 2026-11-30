@@ -1,3 +1,4 @@
+/* Recipe pin: prototype/gallery/patterns.md — "OppsHome" row (OperateScreen recipe, 7 steps); this file is its pinned instance. */
 import { mapViewHTML, initMap } from "./nearby-map.js";
 import { sheetHTML, initSheet, openSheet } from "./nearby-sheet.js";
 import { activityStripHTML } from "../ActivityStrip/activity-strip.js";
