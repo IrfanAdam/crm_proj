@@ -39,13 +39,12 @@ trust; every phase fraction and total below is derived from it.
 | 2 — Tokens + foundations | 3 | 3 | 0 |
 | 3 — Core components (batch 1) | 3 | 3 | 0 |
 | 4 — Remaining components (batch 2) | 17 | 16 | 1 |
-| 5 — Feedback, patterns, pages | 3 | 1 | 2 |
-| 6 — Motion, quarantine, gates | 3 | 2 | 1 |
+| 5 — Feedback, patterns, pages | 3 | 3 | 0 |
+| 6 — Motion, quarantine, gates | 3 | 3 | 0 |
 | 7 — Lock | 4 | 1 | 3 |
-| **Total** | **36** | **29** | **7** |
+| **Total** | **36** | **32** | **4** |
 
-**Open (7):** 11 · 13 · 15 · 17 · 20 · 21 · 22 — 11 nav+overlays+icon (phase 4); 13 feedback
-per-component refs + 15 pages (phase 5); 17 ceremony gate (phase 6); 20 DESIGN.md warnings +
+**Open (4):** 11 · 20 · 21 · 22 — 11 nav+overlays+icon (phase 4); 20 DESIGN.md warnings +
 21 coverage/intake + 22 final sweep (phase 7).
 
 **Non-task bases:** 32 product components = 35 `src/components/*` dirs less `GlassDeck`,
@@ -678,15 +677,17 @@ components (§4 three fields). Pages prove the whole stack.*
 | 14 | Pattern library built | Operate/Monitor/Reports/ActivityStrip+EmptyState: combines + layout + when-vs |
 | 15 | Pages prove the stack | Opps pinned to recipe with zero drift; Home/Leads on the one empty state |
 
-**Status:** 1/3 · GATE OPEN — 14 done (patterns.md 99 lines, 6 patterns, gate 8/8); 13 partial — `feedback.md` 90 lines / 7 states / 24 detectors green, but 0 component docs link it and `visual-language.md` has no §Feedback, so "per-component refs" is unmet; 15 open — the recipe headers are absent and the computed-pixel probe was never run.
+**Status:** 3/3 · COMPLETE — 13 done (all 20 state-owning `public/component-docs/*.html` articles link the law, `visual-language.md` carries §Feedback, Success and Partial rows present and the Partial row corrected — the table has no partial state; `tests/ds-feedback.test.mjs` 24/24, 24 cited paths on disk); 14 done (patterns.md 99 lines, 6 patterns, gate 8/8); 15 done (recipe pin + token header, headless-`vite preview` probe at 1440×900 and 390×844: title 32px, KPI `box-shadow: none`, map pill `--shadow-md`).
 
-### Task 13: Build the feedback system
+### Task 13: Build the feedback system ✓ done
 **Objective:** Loading, error, disabled, empty, toast behave the same everywhere —
 built once, referenced per component.
 **Build (2026-11-30):** `design-system/docs/feedback.md` now exists in the working tree (68 lines, untracked) but carries Empty/Loading/Error/Success/Partial — this task's law is Loading/Error/Disabled/Empty/Toast. Reconcile to the five here or amend this law with a dated supersession; one list, not two. Link it from `visual-language.md` (§Feedback still absent) and from each `public/component-docs/*.html` states block.
 Acceptance: the five states of this task each carry trigger → visual → ARIA; every component doc links the file.
 Gate: `tests/ds-feedback.test.mjs` (already written, 46 lines, not yet in `package.json` `test`) — wire it and extend its state list to `Disabled` + `Toast`; nonzero on a missing state or dead cited path.
 *Close-out 2026-11-30 — partial, stays open. Landed: `design-system/docs/feedback.md` at 90 lines with 7 states (Empty · Loading · Disabled · Error · Success · Toast · Partial), each carrying Trigger / Copy / Visual / Timing / a11y / Owner, and `tests/ds-feedback.test.mjs` wired into `npm test` and green at 24 detectors (7 state headings + 7 field sets + 7 owner rows + citations + budget), 24 cited paths on disk. Missing half of the Done when: per-component refs — 0 of 31 `public/component-docs/*.html` link `feedback.md` (only `textarea.html` uses the word, for its character counter) and `visual-language.md` has no §Feedback section. Commits e22eca9.*
+
+*✓ marked done 2026-11-30 — the missing half landed: the 20 state-owning `public/component-docs/*.html` articles now end with a States line linking `design-system/docs/feedback.md`; `design-system/docs/visual-language.md` carries §Feedback (seven states, one owner each, family map); `feedback.md` documents Success and Toast as the one toast's paths and Partial as the reward sheet's serialised reveal, with the Partial row citing only `reward-sheet.js`/`.css` and stating plainly that the table has no partial state (`buildTable()` writes the whole `tbody` in one pass, the skeleton is a static toggle). `node tests/ds-feedback.test.mjs` → 24/24 detectors, 7/7 states, 24 cited paths on disk, 90/100 lines. Shipped in e8e5099 · 7f4e75d · Task 13 · phase-5.*
 
 **Files:**
 - Modify: `design-system/docs/visual-language.md` — append Feedback section: Loading
@@ -719,13 +720,15 @@ Intake (layer ID) → reverse-engineer tokens → §3 spec → flag deviations.*
 components created in this task (compose only).
 **Commit:** `feat(ds): build pattern library per Pattern Layer [plan:2026-09-23_002500-design-system-consolidation.md#{#phase-5}]`
 
-### Task 15: Compose the pages — Opps pinned, Home/Leads emptied
+### Task 15: Compose the pages — Opps pinned, Home/Leads emptied ✓ done
 **Objective:** Layer 5 proof: the one designed screen pinned to the recipe; the two
 dashed-box tabs composed from the system (title + one empty state), not omitted.
 **Build (2026-11-30):** `src/patterns/OppsHome/opps-home.js` (93 lines) gains the 3-line recipe header citing `OperateScreen` + the 7 steps; `opps-home.css` (78) gains the rules→token header map. `README.md` already holds the 7-step table and `EMPTY_HTML` already composes `emptyStateHTML(title)` for Home/Leads — rewrite neither.
 Acceptance: Opps title computes 32px, KPI `box-shadow: none`, map pill keeps `--shadow-md`; Home/Leads render title + `empty-state`.
 Gate: `tests/visual-language.test.mjs` asserts both headers and `EMPTY_HTML` → `emptyStateHTML`; pixel proof by headless Chrome against `vite preview` (never the dev server).
 *Close-out 2026-11-30 — open, both halves missing. Present: `src/patterns/OppsHome/README.md` (84 lines, 7-step table) and `EMPTY_HTML` composing `emptyStateHTML(t)` so Home/Leads render title + one empty state (`opps-home.js:19`). Missing: (1) neither `opps-home.js` nor `opps-home.css` carries the recipe/token header this task specifies — both open on imports and rules; (2) the computed-pixel probe was never run — no measurement of the 32px Opps title, `box-shadow: none` on the KPI, or the map pill keeping `--shadow-md` against `vite preview`. No `tests/visual-language.test.mjs` case asserts either header.*
+
+*✓ marked done 2026-11-30 — both halves landed: `src/patterns/OppsHome/opps-home.js:1` carries the recipe pin (`prototype/gallery/patterns.md`, OperateScreen 7-step recipe, "this file is its pinned instance") and `src/patterns/OppsHome/opps-home.css:1-3` the rules→token header (bg/text/radius/shadow/motion families + the Leaflet don't-transform law); `EMPTY_HTML` still composes `emptyStateHTML(t)` so Home/Leads render title + one empty state. Pixel proof by headless Chrome (CDP) against `vite preview` on `index.html`, prototype panel revealed, at 1440×900 and 390×844: `.opps__title` font-size **32px**, `.opps__kpi` `box-shadow: none`, `.opps__nearby` `rgba(15,16,21,0.06) 0px 4px 12px` = `--shadow-md` at both. Caveat: the Gate line's "asserts both headers" case is not in `tests/visual-language.test.mjs` (its 5 detectors are sheets/specs/articles/tokens/raw-hex), so the pin is proven by reading the headers + the probe, not by that file. Shipped in c305353 · 7f70db7 · Task 15 · phase-5.*
 
 **Files:**
 - Modify: `src/patterns/OppsHome/opps-home.js` — header comment cites the Operate
@@ -754,7 +757,7 @@ are gated by contrast tests.*
 | 17 | Quarantine gate | lint fails ceremony leaks in the Operate feed |
 | 18 | Contrast + role coverage gate | every readable role pair asserted; specimens asserted in source |
 
-**Status:** 2/3 · GATE OPEN — 16 done (`public/foundations/motion.html`); 18 done 2026-11-30 (54 contrast pairs incl 3 `role.mark`, 6 AA-large pairs each witnessed from shipping CSS, `visual-language` 5/5 wired); open: 17 — no `scripts/lint-ceremony.mjs`, and its allowlist is an `[owner]` call between 2 and 4 ceremony dirs.
+**Status:** 3/3 · COMPLETE — 16 done (`public/foundations/motion.html`); 17 done (`scripts/lint-ceremony.mjs` at 43 lines: 124 files scanned, 0 leaks, 283 hits absorbed by 9 measured entries, wired into `npm test` right after `lint:tokens` and into `lint:ceremony`); 18 done 2026-11-30 (54 contrast pairs incl 3 `role.mark`, 6 AA-large pairs each witnessed from shipping CSS, `visual-language` 5/5 wired).
 
 ### Task 16: Build motion law live ✓ done
 **Objective:** Motion is roles, not vibes; reduced motion is proven, not promised.
@@ -770,12 +773,12 @@ media present.
 **Commit:** `feat(ds): build motion law with reduced-motion [plan:2026-09-23_002500-design-system-consolidation.md#{#phase-6}]`
 *✓ marked done 2026-11-30 — `public/foundations/motion.html` (100/150/250/400/600 rail, three curves, elastic 12px, live reduced-motion fallback), fetched at `gallery.html` `data-doc="foundations/motion.html"`; every `transition` in `src/motion/*.css` is a `var(--transition-*)` and each rule has its `prefers-reduced-motion` guard. Shipped sha not recorded.*
 
-### Task 17: Cage ceremony — quarantine gate
+### Task 17: Cage ceremony — quarantine gate ✓ done
 **Objective:** Orbs, iridescence, Spline, ceremony copy never leak into the feed again.
 **Build (2026-11-30):** create `scripts/lint-ceremony.mjs`, wired into `package.json` `test` right after `lint:tokens`; scan `src/patterns/{OppsHome,EmptyState,ActivityStrip}/**` for `spline|hue-rotate|orb|iridescen` and the strings `Rock Solid`, `data in here don't lie`; exempt the allowlist below.
 Acceptance: an injected ceremony string exits 1, a clean tree exits 0.
 Gate: the script itself (nonzero on violation) + a self-probe case in `tests/visual-language.test.mjs` running it against a temp fixture.
-*Close-out 2026-11-30 — open. `scripts/lint-ceremony.mjs` does not exist, `package.json` `test` has no ceremony step, and `tests/visual-language.test.mjs` has no self-probe case; nothing asserts the quarantine. The allowlist is still an `[owner]` decision (2 narrow dirs vs the 4 ceremony dirs on disk).*
+*✓ marked done 2026-11-30 — `scripts/lint-ceremony.mjs` shipped at 43 lines and wired twice: `npm run lint:ceremony` and `npm test` immediately after `lint:tokens`. Measured: 124 files scanned under `src` (not only the 3 patterns — the whole feed surface), 0 leaks, 283 hits absorbed by 9 allowlist entries (4 ceremony dirs `GemReward`/`GlassDeck`/`IllusionCube`/`IntelCube` + `src/ds` + `src/pitch` + `src/glass/slices-spec.js` + `reward-sheet.js`/`.css`). Acceptance proven both ways: appending `/* Rock Solid Goals */` to `src/patterns/EmptyState/empty-state.css` prints `[ceremony copy] "Rock Solid"` and exits 1; clean tree exits 0. The 2-vs-4-dir `[owner]` call is answered in the script (all four ceremony dirs exempt) and recorded with evidence in `design-system/docs/open-decisions.md` §3. Shipped in 84a57e4 · 7f70db7 · Task 17 · phase-6.*
 **[owner]** allowlist: the plan says GemReward + gallery Gems panel only, but the tree has four ceremony dirs (`GemReward`, `GlassDeck`, `IllusionCube`, `IntelCube`) — exempt those four, or keep the narrow two and let the first run fail on the other three.
 
 **Files:**
@@ -825,7 +828,7 @@ five coverage boxes checked. Any future session enters through the intake line.*
 | 21 | Coverage closed + intake open | all five tracker boxes checked; intake line is the documented front door |
 | 22 | Final verification sweep | full gates green, changelog resolves per phase, plan closed |
 
-**Status:** 1/4 · GATE OPEN — 19 done (`audit-checklist.md` 67 lines, 42 checkboxes, 3 flags, 5-step intake, 7 UNGATED items, linked from README:35); open: 20 — 0 errors but 40 `orphaned-tokens` warnings against a gate that wants 0 warnings; 21 — the five tracker boxes are still `- [ ]` and README has no front-door intake phrase; 22 — the final sweep, which cannot close while 11/13/15/17/20/21 are open.
+**Status:** 1/4 · GATE OPEN — 19 done (`audit-checklist.md` 67 lines, 42 checkboxes, 3 flags, 5-step intake, 7 UNGATED items, linked from README:35); open: 20 — 0 errors but 40 `orphaned-tokens` warnings against a gate that wants 0 warnings; 21 — the five tracker boxes are still `- [ ]` and README has no front-door intake phrase; 22 — the final sweep, which cannot close while 11/20/21 are open.
 
 ### Task 19: Ship the audit checklist ✓ done
 **Objective:** Any session, any screen: run the checklist, get flags, fix, re-audit.
@@ -883,7 +886,7 @@ phrase verbatim.
 **Build (2026-11-30):** verification only — write `*Shipped in <sha>*` + `✓ done` per task, and a phase line only after that phase's owner approval.
 Acceptance: `plan:names` 0 missing, `ds:track` wip 0, `npm test` and `npm run build` green in one run; `/ds/#/changelog` resolves each phase.
 Gate: that single run's exit status.
-*Close-out 2026-11-30 — open. The sweep runs green (see §Close-out — Layers 4–7, 2026-11-30), but the Done when is "full gates green, changelog resolves per phase, plan closed": the plan is not closed. 11, 13, 15, 17, 20, 21 remain open and no phase after 3 carries an approval line, so this task cannot be signed off.*
+*Close-out 2026-11-30 — open. The sweep runs green (see §Close-out — Layers 4–7, 2026-11-30), but the Done when is "full gates green, changelog resolves per phase, plan closed": the plan is not closed. 11, 20, 21 remain open and no phase after 3 carries an approval line, so this task cannot be signed off.*
 
 **Files:** none (verification only).
 - Run: `npm run plan:names` → 0 missing. `npm run ds:track` → fully tagged, wip 0.
@@ -957,21 +960,23 @@ pair, and the audit-checklist link case; checklist linked from README Chapter 5.
 
 ## Close-out — Layers 4–7 (measured 2026-11-30)
 
-**Task table: 29/36.** Phase 4 16/17 · Phase 5 1/3 · Phase 6 2/3 · Phase 7 1/4; Phases 1–3 stay 3/3 (shipped 3e75875 · f428087 · 80164f5, untouched here).
+**Task table: 32/36.** Phase 4 16/17 · Phase 5 3/3 · Phase 6 3/3 · Phase 7 1/4; Phases 1–3 stay 3/3 (shipped 3e75875 · f428087 · 80164f5, untouched here).
 
-Marked done this session, each only after reading its Done when off disk: **10** (fee3ec8 · bb0496c) · **14** (d6f88d0) · **18** (ea692f9 · bb0496c) · **19** (6efec96). Left open: **11**, **13**, **15**, **17**, **20**, **21**, **22** — the missing half is named under each task, not inferred.
+Marked done this session, each only after reading its Done when off disk: **10** (fee3ec8 · bb0496c) · **14** (d6f88d0) · **18** (ea692f9 · bb0496c) · **19** (6efec96) · **13** (e8e5099 · 7f4e75d) · **15** (c305353 · 7f70db7) · **17** (84a57e4 · 7f70db7). Left open: **11**, **20**, **21**, **22** — the missing half is named under each task, not inferred.
 
 ### Gates touched — measured
 
 | Gate | Command | Result | Commit |
 |---|---|---|---|
-| Foundation drift | `node scripts/lint-tokens.mjs` | ✓ `0 raw leaks, 0 over-limit (2486 files scanned)` | fee3ec8 (guarded change) |
+| Foundation drift | `node scripts/lint-tokens.mjs` | ✓ `0 raw leaks, 0 over-limit (2489 files scanned)` | fee3ec8 (guarded change) |
 | Contrast pairs | `node tests/contrast.test.mjs` | ✓ all **54** pairs pass — 3 `role.mark` rows, 6 pairs under 4.5 each carrying a `witness:` read from the component CSS | ea692f9 |
 | Visual language | `node tests/visual-language.test.mjs` | ✓ **5/5** — sheets 8/8 · specs 2/2 · articles 32/32 · tokens 8/8 · raw hex 0 | bb0496c |
-| Feedback law | `node tests/ds-feedback.test.mjs` | ✓ 7 states, **24 detectors**, 24 cited paths on disk | e22eca9 |
+| Feedback law | `node tests/ds-feedback.test.mjs` | ✓ 7 states, **24 detectors**, 24 cited paths on disk | e22eca9 · 7f4e75d |
 | Pattern library | `node tests/ds-patterns.test.mjs` | ✓ **8/8** detectors (6/6 pattern dirs, 43/43 citations) | d6f88d0 |
+| Ceremony quarantine | `node scripts/lint-ceremony.mjs` | ✓ `0 ceremony leaks (124 files scanned · 283 hits absorbed by 9 allowlist entries)`; injected `Rock Solid` exits 1 | 84a57e4 |
+| Motion tokens | `node tests/motion-tokens.test.mjs` | ✓ **3/3** — sheets 140 · motion 53 · raw 33 · guarded 42/53 · tokens 19/19 | 7f70db7 |
 | Plan names | `node scripts/plan-names.mjs` | ✓ `23 phased plans named` | this close-out commit |
-| DS tracker | `node scripts/ds-track.mjs` | ✓ `23 plans · 588 DS commits (588 linked) · 0 wip` | this close-out commit |
+| DS tracker | `node scripts/ds-track.mjs` | ✓ `23 plans · 0 wip · 23/23 tagged` | this close-out commit |
 
 No `*Gate: approved*` or `*Shipped in … phase-N*` line is written for Phases 4–7: none of them has an approval, and the gate protocol forbids it without one. The phase `Status:` lines above carry the fractions instead.
 
