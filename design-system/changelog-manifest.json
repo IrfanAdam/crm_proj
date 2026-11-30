@@ -1,5 +1,5 @@
 {
-  "generated": "2026-11-30T08:02:59.190Z",
+  "generated": "2026-11-30T08:03:09.970Z",
   "continuation": "20260909_145218_9888b1",
   "plans": [
     "2026-09-16_180000-crm-design-system.md",
@@ -27,6 +27,15 @@
     "2026-11-28_210000-gem-mobile-fidelity.md"
   ],
   "commits": [
+    {
+      "sha": "1d15074",
+      "full": "1d150748f7f463b0cfdca9465cbad974faa33481",
+      "date": "2026-11-30",
+      "time": "13:32",
+      "subject": "feat(ds): docs heroes read nav labels, language panel h1",
+      "plan": "2026-09-29_143500-ds-docs-delight.md",
+      "anchor": "phase-2"
+    },
     {
       "sha": "1102cd1",
       "full": "1102cd1af96653b55b8adcc7a2ec505f4f5a625a",
@@ -5115,11 +5124,8 @@
   ],
   "wip": [
     "M gallery.css",
-    "M  public/language-panel.html",
     "M src/ds/deck-lab.js",
-    "M  src/ds/gallery-chrome.css",
     "M src/ds/gallery-drawer.js",
-    "M  src/ds/gallery-hero.js",
     "M src/js/mechanics/graphData.decisions.js",
     "M src/js/mechanics/graphData.js",
     "M src/js/mechanics/graphData.logic.js",
