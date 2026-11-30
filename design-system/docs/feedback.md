@@ -1,10 +1,10 @@
-# Feedback — five states, one contract
+# Feedback — seven states, one contract
 
 > Law for Task 13 of `2026-09-23_002500-design-system-consolidation.md`. Read out of the components, not invented: every row names the file it was derived from. `[assumption]` marks the few values the code does not settle.
 
 ## The law
 
-1. **One state, one owner.** Empty, loading, error, success and partial each have one component that defines copy, shape and timing; a page composes it and never re-types it.
+1. **One state, one owner.** Empty, loading, disabled, toast, error, success and partial each have one component that defines copy, shape and timing; a page composes it and never re-types it.
 2. **Motion explains the swap, never decorates it.** Every owner lands its end state instantly under `prefers-reduced-motion: reduce` (`src/components/Button/button-base.css`, `src/patterns/OppsHome/reward-sheet.css`).
 3. **Copy is product voice** — short, sentence case, no exclamation. Celebration copy belongs to the reward sheet only (`design-system/docs/visual-language.md` §Voice).
 
@@ -30,6 +30,17 @@
 | a11y | `aria-busy="true"` on the row still loading (`src/ds/table-lab.js:33`); bars are `aria-hidden="true"`; the spinner adds no name — the button keeps its text [assumption: the label is not swapped for "Loading…", so the accessible name is stable]; animation `none` under reduced motion (`src/components/Button/button-base.css`). |
 | Owner | `src/components/Button/button-base.css` · `src/components/Table/table.css` |
 
+## Disabled — the control cannot act yet
+
+| Field | Rule |
+|---|---|
+| Trigger | The current state forbids the action: pagination on page 1 renders `<button class="pagination__btn" disabled>Prev</button>` (`src/ds/pagination-lab.js:14`); a locked accordion row renders `disabled` (`src/ds/accordion-lab.js:17`). |
+| Copy | `Prev` — the verb stays, the dimmed state is the whole explanation (`src/ds/pagination-lab.js:14`); a locked row names itself `Locked history` (`public/gallery-panels/nav.html:65`). |
+| Visual | `opacity: var(--opacity-disabled)` with `cursor: not-allowed`; native `disabled` adds `pointer-events: none` while `aria-disabled="true"` keeps the pointer (`src/components/Button/button-base.css:59`). Frame, radius and the 44px target are unchanged (`src/components/Button/button-base.css:13`). |
+| Timing | Opacity fades on `--transition-fast`, the same ramp as hover; `none` under reduced motion (`src/components/Button/button-base.css:18`). |
+| a11y | Native `disabled` drops the control from the tab order and swallows activation; `aria-disabled="true"` only dims — it stays focusable so the label can explain the block (`src/components/Button/button-base.css:64`). [assumption: no script guard backs `aria-disabled` — `src/components/Button/button.js:4` checks `.disabled` only]. The 44px target is kept either way. |
+| Owner | `src/components/Button/button-base.css` · `src/ds/pagination-lab.js` |
+
 ## Error — the value or the write failed
 
 | Field | Rule |
@@ -45,12 +56,23 @@
 
 | Field | Rule |
 |---|---|
-| Trigger | A mutation commits: the toast defaults to `Deal saved` with an `Undo` action (`src/ds/overlay-lab.js:12`); the peak bar opens the reward sheet (`src/patterns/OppsHome/reward-sheet.js`). |
-| Copy | `Deal saved` plus `Undo` (`src/ds/overlay-lab.js:12`); celebration `Rock Solid Goals` / `+Rs 4lakh · Beyond Target` (`src/patterns/OppsHome/reward-sheet.js:9`). |
+| Trigger | A mutation commits: the toast defaults to `Deal saved` with an `Undo` action (`src/ds/overlay-toast-lab.js:12`); the peak bar opens the reward sheet (`src/patterns/OppsHome/reward-sheet.js`). |
+| Copy | `Deal saved` plus `Undo` (`src/ds/overlay-toast-lab.js:12`); celebration `Rock Solid Goals` / `+Rs 4lakh · Beyond Target` (`src/patterns/OppsHome/reward-sheet.js:9`). |
 | Visual | Capsule toast: `--primitive-neutral-dark-700`, `--radius-full`, `--shadow-md`, success tone a 2px `--role-success-strong` edge (`src/components/Overlay/overlay-toast.css`); reward = gem first, copy second. |
 | Timing | Dwell 4000ms; 8000ms when a `.toast__action` exists; hover and focus pause it, leave and blur restart it (`src/components/Overlay/overlay-behavior.js:3`). Enter/exit ride `--transition-spring`. |
 | a11y | Region `aria-live="polite"`, toast `role="status"` (`src/ds/overlay-lab.js:37`); focus is not taken, because a toast is not a dialog (`src/components/Overlay/overlay.js`) [assumption: no focus return on expire]; reduced motion sets the transition to `none`. |
 | Owner | `src/components/Overlay/overlay.js` · `src/patterns/OppsHome/reward-sheet.js` |
+
+## Toast — a transient confirmation, not a page change
+
+| Field | Rule |
+|---|---|
+| Trigger | A write confirms without changing context: the toast defaults to `Deal saved` with `Undo` (`src/ds/overlay-toast-lab.js:12`), and `openOverlay` starts the dwell for any `.toast` (`src/components/Overlay/overlay.js:31`). |
+| Copy | `Deal saved` plus `Undo` (`src/ds/overlay-toast-lab.js:12`); a failing write swaps the sentence for the danger tone at `role="alert"` (`src/ds/overlay-lab.js:37`). |
+| Visual | Fixed `.toast-region` at `--z-index-toast`, column stack; capsule on `--primitive-neutral-dark-700`, `--radius-full`, `--shadow-md`, tone as a 2px left edge (`src/components/Overlay/overlay-toast.css:32`). |
+| Timing | Dwell 4000ms, 8000ms with a `.toast__action`; hover and focus pause, leave and blur restart (`src/components/Overlay/overlay-behavior.js:51`); enter/exit ride `--transition-spring`, `none` under reduced motion (`src/components/Overlay/overlay-toast.css:78`). |
+| a11y | Region `aria-live="polite"` with toast `role="status"` announces without moving focus (`public/gallery-panels/overlays.html:74`); focus is never taken because a toast is not a dialog (`src/components/Overlay/overlay.js:28`); Esc closes the top layer (`src/components/Overlay/overlay.js:93`). |
+| Owner | `src/components/Overlay/overlay.js` · `src/components/Overlay/overlay-toast.css` · `src/components/Overlay/overlay-behavior.js` |
 
 ## Partial — some of the content resolved
 
@@ -65,4 +87,4 @@
 
 ## Enforcement
 
-`tests/ds-feedback.test.mjs` fails if this file is missing, if a state loses a field, or if a cited path is not on disk. Disabled is not a sixth state: it is `--opacity-disabled` on a 44px target with `aria-disabled` (`src/components/Button/button-base.css`). Toast is the success carrier, not a state of its own.
+`tests/ds-feedback.test.mjs` asserts each of the seven states twice — a heading exists, and its six fields are non-empty with every cited path on disk. Partial is the seventh: the task's five (loading, error, disabled, empty, toast) plus success and partial, which ship.
