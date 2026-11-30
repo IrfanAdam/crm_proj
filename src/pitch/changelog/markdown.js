@@ -47,7 +47,7 @@ export const marked = {
     const bareRow = (tick, headHtml) => `<section class="ds-subtask"><div class="ds-task-bare"><span class="ds-tick" data-s="${tick}"></span>${headHtml}</div></section>`;
     const cleanName = (raw) => inline(raw.replace(/✓[ \t]*done[ \t]*[—–-]?/gi, '').replace(/✗[ \t]*cancelled[ \t]*[—–-]?/gi, '').replace(/[✓✗]/g, '').replace(/<[^>]+>/g, '').trim());
     const taskItem = (li) => { // norm-shaped "- [x] **N name** flag tail"
-      const m = li.match(/^<li><input type="checkbox"( checked)? disabled> \*\*([\d-]+) (.+?)\*\*\s?(.*)<\/li>$/);
+      const m = li.match(/^<li><input type="checkbox"( checked)? disabled> \*\*([\d-]+[A-Za-z]*) (.+?)\*\*\s?(.*)<\/li>$/);
       if (!m) return null;
       const rest = m[4] || '';
       const tick = /✗|ds-cancelled/.test(rest) ? 'cancelled' : m[1] ? 'done' : 'todo';

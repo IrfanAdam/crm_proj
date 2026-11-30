@@ -22,8 +22,17 @@ export const norm = (body) => {
   } if (cur) blocks.push(cur); if (!blocks.length) return body;
   const head = headLines.join('\n');
   const items = blocks.map((blk) => {
-    const title = blk[0].slice(4).trim(); const m = title.match(/^Task\s+([\d-]+):\s*(.+)$/);
-    const num = m ? m[1] : ''; let name = m ? m[2] : title;
+    // Task numbers may carry a letter suffix after the digits: 12, 12A, 12B, 12AA, 36b.
+    // The suffix is part of `num` (the dashboard keys folds/panels by it), never the name.
+    const title = blk[0].slice(4).trim(); const m = title.match(/^Task\s+([\d-]+[A-Za-z]*):\s*(.+)$/);
+    // Only `### Task N:` heads are task rows. Any other h3 is an implementation note
+    // (rev amendment, lane finding): demote it to an h4 subsection so it keeps its text,
+    // renders inside the open task fold, and never enters the row count or denominator.
+    if (!m) {
+      const note = blk.slice(1).join('\n').trim();
+      return `#### ${title}${note ? '\n' + note : ''}`;
+    }
+    const num = m[1]; let name = m[2];
     const cancelled = /✗/i.test(title); const done = /✓/i.test(title) && !cancelled;
     name = name.replace(/✓\s*done\s*—?/i,'').replace(/✗\s*cancelled\s*—?/i,'').replace(/[✓✗]/g,'').trim().replace(/\.*$/,'.');
     const detail = blk.slice(1).join('\n').trim();
@@ -37,8 +46,10 @@ export const split = (md) => chunks(md).slice(1).map((s) => {
 export const state = (body) => {
   let fence = false; const kept = [];
   for (const ln of body.split('\n')) { if (/^\s*```/.test(ln)) { fence = !fence; continue; } if (!fence) kept.push(ln); }
-  const stripped = kept.join('\n'); const d = (stripped.match(/- \[x\]/gi) || []).length;
-  const t = (stripped.match(/- \[ \]/g) || []).length; return d + t ? `${d}/${d + t}` : '';
+  // Checkboxes only count at the start of a line (leading whitespace allowed): a `- [ ]`
+  // quoted inside prose or an inline code span is a literal, not a task row.
+  const stripped = kept.join('\n'); const d = (stripped.match(/^[ \t]*- \[x\]/gim) || []).length;
+  const t = (stripped.match(/^[ \t]*- \[ \]/gm) || []).length; return d + t ? `${d}/${d + t}` : '';
 };
 export const isDone = (frac) => {
   const m = String(frac || '').match(/(\d+)\/(\d+)/); return !!m && Number(m[2]) > 0 && Number(m[1]) === Number(m[2]);

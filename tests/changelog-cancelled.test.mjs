@@ -21,11 +21,13 @@ eq('Phase 2 state() unchanged (cancelled stays complete)', state(p2.body), '0/9'
 ok('Phase 2 whole-phase cancelled (head ✗ wins)', phaseCancelled(p2.head, p2.body) === true);
 eq('Phase 2 secStatus', secStatus(p2.head, p2.body), 'cancelled');
 
-// — Phase 10: closed with five cancelled rows; live fraction still equals state()
+// — Phase 10: closed with five cancelled rows; the five `### A35–A39` amendment notes are
+//   subsections, never rows, so the body is exactly ds-track's 12 task rows (7 ✓ / 5 ✗):
+//   live 7/7 closes the phase, the reported fraction counts the withdrawn rows (7/12).
 const p10 = phase(10);
 eq('Phase 10 cancelled rows', cancelled(p10.body), 5);
-eq('Phase 10 live fraction drops withdrawals', liveState(p10.body), '12/12');
-eq('Phase 10 reported fraction still counts them', state(p10.body), '12/17');
+eq('Phase 10 live fraction drops withdrawals', liveState(p10.body), '7/7');
+eq('Phase 10 reported fraction still counts them', state(p10.body), '7/12');
 ok('Phase 10 closes done', secStatus(p10.head, p10.body) === 'done');
 
 // — norm() flags a withdrawal as `- [ ] … <span class="ds-cancelled">`, so state() counts it
@@ -79,7 +81,8 @@ eq('prose ✗ live fraction', liveState(proseX), '1/2');
 eq('raw heading cancel counted', cancelled('### Task 58: Fold the plane set ✗ withdrawn\n\nbody'), 1);
 eq('fenced rows ignored', cancelled('```\n- [x] **1 x** ✗ cancelled\n```'), 0);
 
-// — Division: mixed Open/Done keeps the fraction honest on the gem plan
-ok('gem buildState excludes withdrawals', buildState(gem) === '33/33', buildState(gem));
+// — Division: mixed Open/Done keeps the fraction honest on the gem plan. 28 live task rows
+//   (33 included the five A35–A39 amendment notes, which are subsections now).
+ok('gem buildState excludes withdrawals', buildState(gem) === '28/28', buildState(gem));
 if (fails) { console.error(`✗ changelog-cancelled — ${fails} fail`); process.exit(1); }
 console.log('✓ changelog-cancelled — cancelled tasks leave the live fraction; whole-phase cancel wins');
