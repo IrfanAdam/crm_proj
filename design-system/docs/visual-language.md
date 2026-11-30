@@ -80,6 +80,10 @@ Celebration (short, boastful — reward moment only):
 
 Celebration copy never appears in Operate chrome. Product copy never boasts.
 
+## Feedback — seven states, one owner each
+
+Empty, loading, disabled, error, success, toast and partial each have one component that fixes copy, shape and timing; a page composes it and never re-types it. The law is `design-system/docs/feedback.md`; `tests/ds-feedback.test.mjs` gates it — a heading plus six non-empty fields per state, every cited path on disk. Families: empty → EmptyState (table variant); loading → Button, Table; disabled → Button, Pagination; error → TextInput, Overlay toast; success and toast → Overlay, reward sheet; partial → Table, reward sheet.
+
 ## Only here, never there (dated, do not revert)
 
 - **2026-09-22 — Nav:** Product nav is 3 tabs (Home, Leads, Opportunities), aluminium capsule dock, Phosphor House/Users/Handshake, signal light on the selected icon. ref-01's 5-glyph position-only dot is the witness, not the law.
