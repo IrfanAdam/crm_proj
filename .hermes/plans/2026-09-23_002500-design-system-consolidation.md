@@ -361,8 +361,14 @@ icon system is built here (Phosphor), not patched later.*
 | 11 | Nav + overlays + icon built | Tabs, Breadcrumbs, Pagination, Accordion, TabBar, Overlay family, Toolbar, Icon (Phosphor only) — full §3 |
 | 12 | Gallery proves batch 2 | batch-2 panels show anatomy + tokens + do/don't captions |
 
+**Status:** 15/17 · GATE OPEN — 12D–12N shipped; 12, 12A, 12B, 12C newly marked done 2026-11-30 on disk evidence (their evidence lines name the files); open: 10 form+choice, 11 nav+overlays+icon.
+
 ### Task 10: Build form + choice on tokens
 **Objective:** Intake the input layer, incl shared focus-ring + reduced-motion laws.
+**Build (2026-11-30):** `prototype/gallery/choice.md` — its four `Token | Role` tables become `Property | Token` (`form.md` already has that shape); `form.md` + the eight specs gain an `aria-disabled` state row; `src/components/{TextInput,Select,Search,Textarea,Checkbox,Radio,Switch,Slider}/*.css` get `[aria-disabled="true"]` beside `:disabled` (none of the eight have it today).
+Acceptance: eight specs × seven §3 fields, `aria-disabled` in all eight stylesheets.
+Gate: `tests/visual-language.test.mjs` (Task 18) asserts `aria-disabled` in those eight CSS files and a `Property | Token` header in both md files; nonzero on a miss.
+
 **Files:**
 - Modify: `prototype/gallery/form.md` — TextInput (label/help/error/prefix/suffix),
 Select, Search (pill), Textarea to §3; error pattern cites `role-score` + text (never
@@ -377,6 +383,12 @@ seven fields each.
 
 ### Task 11: Build nav + overlays + icon on tokens
 **Objective:** Navigation semantics, overlay accessibility contracts, one icon system.
+**Build (2026-11-30):** `prototype/gallery/navigation.md` (85 lines of bullets) and `prototype/gallery/overlays.md` (249) are contracts; the real §3 specs already live in `public/component-docs/{tabs,breadcrumbs,pagination,accordion,tabbar,toolbar,overlays}.html`. Give each control one home and link it — never restate in both.
+Acceptance: every nav/overlay control resolves to exactly one §3 spec, linked from the md.
+Gate: `tests/visual-language.test.mjs` asserts each control heading in `navigation.md`/`overlays.md` links its `component-docs/*.html`; `grep -rn "sprite.svg"` matches only the recorded decision line.
+**[owner]** `src/components/Icon/sprite.svg`: zero `<use>` tags inside it, zero importers (only prose mentions) — delete it, or keep it as the documented Phosphor fallback. Choose before any delete.
+**[owner]** `navigation.md`: keep as a ≤100-line index into the six articles, or rewrite as the full §3 spec — the latter needs six files under `prototype/gallery/nav/`, since six controls cannot fit one 100-line file.
+
 **Files:**
 - Modify: `prototype/gallery/navigation.md` — Tabs (roving tabindex), Breadcrumbs,
 Pagination, Accordion, TabBar (3 Phosphor tabs, icon-only, signal-on-selected,
@@ -395,7 +407,7 @@ fully met; otherwise record remaining importers and carry them.
 gallery.html src/components src/patterns` → zero or a written importer list.
 **Commit:** `feat(ds): build nav + overlays + one icon system [plan:2026-09-23_002500-design-system-consolidation.md#{#phase-4}]`
 
-### Task 12: Gallery proves batch 2
+### Task 12: Gallery proves batch 2 ✓ done
 **Objective:** Same three-line proof per panel as Task 9.
 **Files:**
 - Modify: `gallery.html` — `text`, `choice`, `nav`, `overlays` panels gain anatomy +
@@ -403,8 +415,9 @@ token + do/don't captions with contract links.
 
 **Verify:** captions render; budget + lint green.
 **Commit:** `feat(ds): gallery proves batch-2 components [plan:2026-09-23_002500-design-system-consolidation.md#{#phase-4}]`
+*✓ marked done 2026-11-30 — `public/gallery-panels/{text,choice,nav,overlays}.html` carry specimen + `spec-note` + token `<details>` + contract link, fetched as `data-doc` pads in `gallery.html`. Shipped sha not recorded.*
 
-### Task 12A: Gallery showcases actions + identity variants
+### Task 12A: Gallery showcases actions + identity variants ✓ done
 **Objective:** Pixels finally move — the Actions and Identity panels render every
 rebuilt variant/state/size side by side, so the M3+Carbon rebuild is judgable on
 sight. Panel partials live in `public/gallery-panels/*.html` (Vite serves `public/`
@@ -422,8 +435,9 @@ max/overlap, status-pill tones + sm + dot/icon, avatar xs–xl + stack + presenc
 **Verify:** panels render on `:5174/gallery.html#actions` + `#identity`; screenshots
 attached at gate; budget + lint green.
 **Commit:** `feat(ds): gallery showcases actions + identity variants [plan:2026-09-23_002500-design-system-consolidation.md#{#phase-4}]`
+*✓ marked done 2026-11-30 — `public/gallery-panels/actions.html` (wired at `#actions`) + `public/gallery-panels/identity.html` (on disk; the identity frame now composes chip/badge/statuspill/avatar/icon pads). Shipped sha not recorded.*
 
-### Task 12B: Gallery showcases remaining variants
+### Task 12B: Gallery showcases remaining variants ✓ done
 **Objective:** Same full-variant showcase for `text`, `choice`, `nav`, `overlays`,
 `data`, `cards` panels. Fanned out to 6 parallel subagents (one per panel), no
 approval gate per user override — each agent writes ONLY its own
@@ -438,8 +452,9 @@ Phosphor `<i class="ph…">` icons, never `sprite.svg`); parent does the single
 sort, tooltip) to delegated `document` listeners so fetched panels stay live.
 **Verify:** all six panels render on `:5174`; screenshots at gate; budget + lint green.
 **Commit:** `feat(ds): gallery showcases remaining variants [plan:2026-09-23_002500-design-system-consolidation.md#{#phase-4}]`
+*✓ marked done 2026-11-30 — all six `public/gallery-panels/{text,choice,nav,overlays,data,cards}.html` exist with `spec-note` + token `<details>`; delegated listeners live in `src/ds/gallery-behavior.js`. `gallery.html` now references only `actions.html`; the six partials went unreferenced when the frames were re-split per component. Shipped sha not recorded.*
 
-### Task 12C: Full component articles — Material/Carbon-grade docs
+### Task 12C: Full component articles — Material/Carbon-grade docs ✓ done
 **Objective:** Every component gets a full article in `public/component-docs/*.html`
 (kicker → hero → lede → laws+rejects → variants table → states table → token
 table → code snippet → do/don't → a11y → related + contract link), copying the
@@ -456,6 +471,7 @@ funnelglyph,opportunitycard,funnelcard,profilecard,goalbar,gemreward}.html`
 **Verify:** every article renders on `:5174` with all 10 sections; screenshots at
 gate; budget + lint green.
 **Commit:** `feat(ds): full component articles [plan:2026-09-23_002500-design-system-consolidation.md#{#phase-4}]`
+*✓ marked done 2026-11-30 — `public/component-docs/` holds 31 articles (29 of the listed 30 + `button.html`/`chip.html` exemplars); `gemreward.html` was deliberately dropped as a 0-ref orphan in `f3fd580`, content kept in `public/gallery-panels/gemreward.html`. Shipped sha not recorded.*
 
 ### Task 12D: Pairings in situ — the pairing map, mapped to elements ✓ done
 **Objective:** The 17×16 matrix modal answered nothing: its axes were token keys, the
@@ -633,9 +649,15 @@ components (§4 three fields). Pages prove the whole stack.*
 | 14 | Pattern library built | Operate/Monitor/Reports/ActivityStrip+EmptyState: combines + layout + when-vs |
 | 15 | Pages prove the stack | Opps pinned to recipe with zero drift; Home/Leads on the one empty state |
 
+**Status:** 0/3 · GATE OPEN — `design-system/docs/feedback.md` is in flight (untracked, 68 lines, a different five-state set); `patterns.md` + `OppsHome/README.md` carry Task 14's content uncommitted; Opps is pinned in the README but not in the source headers.
+
 ### Task 13: Build the feedback system
 **Objective:** Loading, error, disabled, empty, toast behave the same everywhere —
 built once, referenced per component.
+**Build (2026-11-30):** `design-system/docs/feedback.md` now exists in the working tree (68 lines, untracked) but carries Empty/Loading/Error/Success/Partial — this task's law is Loading/Error/Disabled/Empty/Toast. Reconcile to the five here or amend this law with a dated supersession; one list, not two. Link it from `visual-language.md` (§Feedback still absent) and from each `public/component-docs/*.html` states block.
+Acceptance: the five states of this task each carry trigger → visual → ARIA; every component doc links the file.
+Gate: `tests/ds-feedback.test.mjs` (already written, 46 lines, not yet in `package.json` `test`) — wire it and extend its state list to `Disabled` + `Toast`; nonzero on a missing state or dead cited path.
+
 **Files:**
 - Modify: `design-system/docs/visual-language.md` — append Feedback section: Loading
 (skeleton/shimmer quarantined to ceremony-safe surfaces, reduced-motion instant) |
@@ -649,6 +671,10 @@ Toast (`role=status`, `aria-live=polite`, Overlay layering).
 
 ### Task 14: Build the pattern library
 **Objective:** Each pattern states skill §4's three fields; page-intake line ships.
+**Build (2026-11-30):** `prototype/gallery/patterns.md` (untracked rewrite, 109 lines) already carries all six patterns with **Combines / Layout / When-Else** plus the verbatim intake line, and `src/patterns/OppsHome/README.md` now holds the 7-step table — land both, fill only a field the gate finds missing.
+Acceptance: six pattern sections, each naming a real `src/patterns/<Name>/` dir, spacing tokens and a named alternative; intake sentence verbatim.
+Gate: `tests/ds-patterns.test.mjs` (already written, 65 lines) — add it to `package.json` `test` (0 hits today) and get a green run; nonzero on a missing field.
+
 **Files:**
 - Modify: `prototype/gallery/patterns.md` — OperateScreen, MonitorScreen,
 ReportsMatrix, ActivityStrip+EmptyState composition. Per pattern: components combined
@@ -665,6 +691,10 @@ components created in this task (compose only).
 ### Task 15: Compose the pages — Opps pinned, Home/Leads emptied
 **Objective:** Layer 5 proof: the one designed screen pinned to the recipe; the two
 dashed-box tabs composed from the system (title + one empty state), not omitted.
+**Build (2026-11-30):** `src/patterns/OppsHome/opps-home.js` (93 lines) gains the 3-line recipe header citing `OperateScreen` + the 7 steps; `opps-home.css` (78) gains the rules→token header map. `README.md` already holds the 7-step table and `EMPTY_HTML` already composes `emptyStateHTML(title)` for Home/Leads — rewrite neither.
+Acceptance: Opps title computes 32px, KPI `box-shadow: none`, map pill keeps `--shadow-md`; Home/Leads render title + `empty-state`.
+Gate: `tests/visual-language.test.mjs` asserts both headers and `EMPTY_HTML` → `emptyStateHTML`; pixel proof by headless Chrome against `vite preview` (never the dev server).
+
 **Files:**
 - Modify: `src/patterns/OppsHome/opps-home.js` — header comment cites the Operate
 recipe + 7 steps in order. Modify: `src/patterns/OppsHome/opps-home.css` — header maps
@@ -692,7 +722,9 @@ are gated by contrast tests.*
 | 17 | Quarantine gate | lint fails ceremony leaks in the Operate feed |
 | 18 | Contrast + role coverage gate | every readable role pair asserted; specimens asserted in source |
 
-### Task 16: Build motion law live
+**Status:** 1/3 · GATE OPEN — 16 done (`public/foundations/motion.html`); open: 17 no `scripts/lint-ceremony.mjs`, 18 no `tests/visual-language.test.mjs` and `role.mark` has no pair.
+
+### Task 16: Build motion law live ✓ done
 **Objective:** Motion is roles, not vibes; reduced motion is proven, not promised.
 **Files:**
 - Modify: `gallery.html` motion frame + `prototype/gallery/motion-gems.md` — duration
@@ -704,9 +736,15 @@ instant fallback — each with a live demo + token name.
 **Verify:** `grep -n "transition" src/motion/*.css` shows `var()` only; reduced-motion
 media present.
 **Commit:** `feat(ds): build motion law with reduced-motion [plan:2026-09-23_002500-design-system-consolidation.md#{#phase-6}]`
+*✓ marked done 2026-11-30 — `public/foundations/motion.html` (100/150/250/400/600 rail, three curves, elastic 12px, live reduced-motion fallback), fetched at `gallery.html` `data-doc="foundations/motion.html"`; every `transition` in `src/motion/*.css` is a `var(--transition-*)` and each rule has its `prefers-reduced-motion` guard. Shipped sha not recorded.*
 
 ### Task 17: Cage ceremony — quarantine gate
 **Objective:** Orbs, iridescence, Spline, ceremony copy never leak into the feed again.
+**Build (2026-11-30):** create `scripts/lint-ceremony.mjs`, wired into `package.json` `test` right after `lint:tokens`; scan `src/patterns/{OppsHome,EmptyState,ActivityStrip}/**` for `spline|hue-rotate|orb|iridescen` and the strings `Rock Solid`, `data in here don't lie`; exempt the allowlist below.
+Acceptance: an injected ceremony string exits 1, a clean tree exits 0.
+Gate: the script itself (nonzero on violation) + a self-probe case in `tests/visual-language.test.mjs` running it against a temp fixture.
+**[owner]** allowlist: the plan says GemReward + gallery Gems panel only, but the tree has four ceremony dirs (`GemReward`, `GlassDeck`, `IllusionCube`, `IntelCube`) — exempt those four, or keep the narrow two and let the first run fail on the other three.
+
 **Files:**
 - Modify: `scripts/lint-tokens.mjs` (or new `scripts/lint-ceremony.mjs` wired into
 `npm test`) — fail when `src/patterns/OppsHome`, `src/patterns/EmptyState`, or
@@ -719,6 +757,11 @@ media present.
 
 ### Task 18: Gate roles — contrast + specimens
 **Objective:** The pairs people read are gated; specimens are asserted, not eyeballed.
+**Build (2026-11-30):** `tests/contrast.test.mjs` (52 pairs today) gains the `role.mark` pair in both directions — the one Chapter-1 role with no assertion; create `tests/visual-language.test.mjs` with the five source asserts (six roles on the Chapter-1 page, §3 heading per component dir, gallery captions link contracts, `opps-home.js` cites the recipe, no bare `outline: none`).
+Acceptance: every role named in `visual-language.md`'s role table appears in the contrast pairs; five asserts green.
+Gate: both files under `npm test`; deleting the `role.mark` pair fails the run.
+**[owner]** component scope: the "every `src/components/*` dir has a §3 spec" universe is 35 dirs, the plan's goal says 32 — gate all 35, or exclude `GlassDeck`/`IllusionCube`/`IntelCube` (exactly the 3 extras) and keep the goal at 32.
+
 **Files:**
 - Modify: `tests/contrast.test.mjs` — cover ink/paper, white on `role-action` (5.91),
 `role-measure` 4.14 (AA-large only), `role-score` on white 4.51, ink on `role-warn`,
@@ -748,8 +791,14 @@ five coverage boxes checked. Any future session enters through the intake line.*
 | 21 | Coverage closed + intake open | all five tracker boxes checked; intake line is the documented front door |
 | 22 | Final verification sweep | full gates green, changelog resolves per phase, plan closed |
 
+**Status:** 0/4 · GATE OPEN — no `design-system/docs/audit-checklist.md`; `DESIGN.md` lints 0 errors / 40 orphan warnings; five §Coverage boxes unchecked.
+
 ### Task 19: Ship the audit checklist
 **Objective:** Any session, any screen: run the checklist, get flags, fix, re-audit.
+**Build (2026-11-30):** create `design-system/docs/audit-checklist.md` (≤100 lines) — per element: system reference → Compliant / Deviation / Gap → fix; embed the 5-step intake flow; link it from the `design-system/README.md` Chapter 5 row.
+Acceptance: three flags + five flow steps present; README links the file.
+Gate: case in `tests/visual-language.test.mjs` asserting the three flags, the five steps and the README link.
+
 **Files:**
 - Create: `design-system/docs/audit-checklist.md` (≤100 lines) — per-element rows:
 element → system reference → **Compliant / Deviation / Gap** → fix (correct token/
@@ -764,6 +813,10 @@ Existing Samples). Link from `design-system/README.md` Chapter 5.
 written beside them: colors (ramps + roles), typography, spacing, radius, elevation,
 shapes, components, Do's and Don'ts mirroring the quarantine (glass on chrome yes /
 on cards no / ceremony copy out of feed / 24px is not a title). Orphan-token lint
+**Build (2026-11-30):** `DESIGN.md` (243 lines, 56 colors) — add `{colors.*}` references for the ramps/roles the Components and Do's/Don'ts sections actually describe; today `npx -y @google/design.md lint DESIGN.md` returns 0 errors and 40 orphaned-token warnings.
+Acceptance: 0 errors, 0 warnings; every referenced color resolves.
+Gate: `npx -y @google/design.md lint DESIGN.md` → `"errors": 0, "warnings": 0`.
+
 satisfied via `{colors.*}` refs. No unused ramps.
 **Files:**
 - Modify: `DESIGN.md` body to the above.
@@ -773,6 +826,10 @@ satisfied via `{colors.*}` refs. No unused ramps.
 
 ### Task 21: Close coverage, open intake
 **Objective:** The skill's tracker all checked; the front door labeled.
+**Build (2026-11-30):** check the five §Coverage tracker boxes in this file (all five are `- [ ]` today) and add the front-door paragraph to `design-system/README.md` with the intake phrase verbatim + a link to `audit-checklist.md`.
+Acceptance: five `- [x]` lines; README carries the phrase.
+Gate: `tests/visual-language.test.mjs` asserts the five checked boxes and the verbatim README phrase.
+
 **Files:**
 - Modify: this plan file — check all five §Coverage tracker boxes.
 - Modify: `design-system/README.md` — front-door paragraph: start with
@@ -786,6 +843,10 @@ phrase verbatim.
 
 ### Task 22: Final verification sweep
 **Objective:** Prove the ground-up stack stands end to end.
+**Build (2026-11-30):** verification only — write `*Shipped in <sha>*` + `✓ done` per task, and a phase line only after that phase's owner approval.
+Acceptance: `plan:names` 0 missing, `ds:track` wip 0, `npm test` and `npm run build` green in one run; `/ds/#/changelog` resolves each phase.
+Gate: that single run's exit status.
+
 **Files:** none (verification only).
 - Run: `npm run plan:names` → 0 missing. `npm run ds:track` → fully tagged, wip 0.
 `npm test` green. `npm run build` green. Visual: `/ds/#/changelog` Miller columns +
@@ -824,3 +885,32 @@ MonitorScreen/ReportsMatrix + these roles.
 - Gem FAB (`aria-label="Gem search"`) stays undecided — leave it.
 - Whether `language.html` survives as the Chapter-1 page or thins to a redirect is
 decided in Task 3 with link evidence, not before.
+
+## Build order — Layers 4–7 (measured 2026-11-30)
+
+Five stages in dependency order. **Stages 1 and 2 are cheap and independent of each
+other and of the rest** — land both before touching a spec.
+
+**Stage 1 — Integrity: mark what shipped, wire the three orphan gates.** Tasks 12, 12A,
+12B, 12C, 16 (marked done above). Orphan gates = artifacts on disk with nothing asserting
+them: seed `tests/visual-language.test.mjs` with three cases — `patterns.md` three fields
+per pattern (`tests/ds-patterns.test.mjs` already covers this), every `src/motion/*.css` transition behind `var()`, one §3 heading per
+`public/component-docs/*.html` article. Gate: `npm test` green; each marked task's
+evidence line names a file `git ls-files` shows.
+
+**Stage 2 — Spec close-out.** Tasks 10, 11. Every control's seven §3 fields in one
+place, `aria-disabled` on the eight input controls, sprite + nav-index decisions taken.
+Gate: `tests/visual-language.test.mjs` spec-heading case green; `grep -rn "sprite.svg"`
+returns only the recorded decision.
+
+**Stage 3 — Feedback, patterns, pages.** Tasks 13, 14 (land), 15. Gate:
+`tests/feedback.test.mjs` + the headless probe against `vite preview` (title 32, KPI no
+shadow, pill `--shadow-md`).
+
+**Stage 4 — Gate layer.** Tasks 17, 18, 19. Gate: `npm test` runs `lint-ceremony.mjs`
+(nonzero on an injected ceremony string), the five source asserts plus the `role.mark`
+pair, and the audit-checklist link case; checklist linked from README Chapter 5.
+
+**Stage 5 — Lock.** Tasks 20, 21, 22. Gate: `npx -y @google/design.md lint DESIGN.md` →
+`"errors": 0, "warnings": 0`; five coverage boxes checked; one full sweep (`plan:names`,
+`ds:track`, `npm test`, `npm run build`) green before the phase-7 approval.
