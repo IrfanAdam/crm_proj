@@ -42,7 +42,9 @@ What eBay bar still misses (this plan):
 | 2 | Language index scaffold | `language.html` expands to exhaustive index (desktop, ≤200 lines, no raw hex); `gallery.html` lede points to it |
 | 3 | Spec outline | `design-system/docs/visual-language-exhaustive.md` exists with 7 sections and cites ref-01–12 + prototype |
 
-*Shipped in pending · Tasks 1–3 · phase-1.*
+*Measured 2026-11-30 — not shipped: 1 of 22 tasks is done under this file (Task 1 only), and 0 commits link to this plan. Tasks 2–3 were re-homed and delivered under `2026-09-23_002500-design-system-consolidation.md`, not here. See "Audit map — measured 2026-11-30" at the end of this file.*
+
+> **Target note:** `language.html` — named by Tasks 2, 5, 13, 14 — was deleted in `66f8054`. The live language page is `public/language-panel.html`; per-foundation specimens live in `public/foundations/*.html`.
 
 ### Task 1: Register this plan ✓ done
 **Objective:** Changelog sees this file before any other edit.
@@ -398,4 +400,48 @@ Output conventions enforced: tokens by name, tables for variants/mappings, direc
 - Whether to add a dark product theme is out of scope — roles exist in `semantic-dark.json`, but no dark frame in this plan.
 - Funnel full Reports screen remains product work later — compose from `MonitorScreen`/`ReportsMatrix` + these roles.
 - Gem FAB (`aria-label="Gem search"`) stays undecided — leave it.
+
+---
+
+## Audit map — measured 2026-11-30
+
+Read-only audit at HEAD `287cce5`, before any edit to this file. Verdict counts: **11 SATISFIED · 5 SUPERSEDED · 6 SALVAGEABLE · 0 DEAD**. A task is SATISFIED when its deliverable exists in the tree; SUPERSEDED when the deliverable exists but the artifact this plan named is gone or was replaced by another plan's artifact; SALVAGEABLE when part of the deliverable exists and part does not.
+
+| # | Task | Verdict | Where it lives today / evidence |
+|---|---|---|---|
+| 1 | Names entry | **SATISFIED** | `src/ds/changelog-names.json:34-37` (23 plans named, key present); `node scripts/plan-names.mjs` → `✓ 23 phased plans named` |
+| 2 | Language index scaffold | **SUPERSEDED** | `language.html` absent (deleted `66f8054`); `public/language-panel.html` (29 lines) is the chapter, hosted by `gallery.html` Language tab |
+| 3 | Exhaustive spec outline | **SUPERSEDED** | `design-system/docs/visual-language-exhaustive.md` absent; `design-system/docs/visual-language.md` (88 lines) carries principles §10-21, materials §25-31, roles §35-43, recipes §47-65, voice §67-81 |
+| 4 | Foundation token audit | **SATISFIED** | `design-system/tokens.css:4-19` — `--role-*`, `--type-title`, `--spacing-4`, `--radius-lg`, `--shadow-sm`, `--motion-duration-sm`, `--glass-chrome-blur:4.5px`, `--opacity-*` |
+| 5 | Live specimens in index | **SUPERSEDED** | `language.html` gone; `public/foundations/{color,typography,spacing,radius,shadow,motion}.html` each ship a "Specimens —" block (`spacing.html` "the grid, drawn"; `shadow.html` "hairline vs depth") |
+| 6 | Lint foundation drift | **SALVAGEABLE** | half shipped: `scripts/lint-tokens.mjs:42-44` fails raw `border-radius: Npx` in `src/patterns`, `src/components`, `src/styles`; no space or motion drift check exists |
+| 7 | Component language table | **SATISFIED** | 31 specs under `public/component-docs/*.html`, each with "Variants —", "States —", "Tokens — nothing else may paint it", "Accessibility", "Related" (`chip.html`, `button.html`) |
+| 8 | Gallery components teach | **SATISFIED** | 23 `public/component-docs/*-intro.html` carry a teaching lede + `Reject:` law (`chip-intro.html:5-6`) |
+| 9 | One icon system enforced | **SATISFIED** (minus soft warn) | `gallery.html` has 0 `sprite.svg` refs; sprite marked deprecated at `public/foundations/iconography.html:70` and `public/component-docs/icon.html:37`; the lint warn was never added |
+| 10 | Pattern recipes in spec | **SATISFIED** | `design-system/docs/visual-language.md:47-65`; empty-state law at `:61` |
+| 11 | Gallery patterns prove recipes | **SATISFIED** | `gallery.html:35-37` — operate frame cites "P2 order law", monitor "7 states", reports "ref-06 matrix" |
+| 12 | Opps pinned to recipe | **SALVAGEABLE** | `src/patterns/OppsHome/opps-home.js:1` begins with `import`; `opps-home.css:1` begins with `.opps{` — no recipe citation anywhere |
+| 13 | Motion tokens live | **SUPERSEDED** | `public/foundations/motion.html` — "Time — the 100→600 scale", "Curves — one family, three voices", "Specimens — the three speeds, live", "Reduced motion — the instant fallback"; `prefers-reduced-motion` present in `src/motion/*.css` |
+| 14 | Elevation law live | **SUPERSEDED** | `public/foundations/shadow.html` — "Hairlines carry the UI. Shadow is for depth.", "Specimens — hairline vs depth" |
+| 15 | Ceremony quarantine proven | **SALVAGEABLE** | doc half live (`visual-language.md:20-21`, `:81`; `DESIGN.md:242` DON'T); gate absent — a `grep -rln` for `spline` or `iridescen` across `tests` and `scripts` hits only `scripts/extract-illusion-*.mjs` |
+| 16 | Gallery teaches before atoms | **SATISFIED** | `gallery.html:18` — Language is the first nav group and the active item; stage defaults to it |
+| 17 | Contrast + role coverage gate | **SALVAGEABLE** | `tests/contrast.test.mjs:9,13,14` asserts `role-action`, `role-score`, `role-measure` only — no `role-warn`/`role-mark`; `tests/visual-language.test.mjs` absent |
+| 18 | DESIGN.md exhaustive, lint-clean | **SATISFIED** (lint not re-run) | `DESIGN.md:190-243` — roles named at `:199`, "Do's and Don'ts" at `:233`, ceremony DON'T at `:242`; `design.md lint` needs network and was not run |
+| 19 | Opacity + token-first sweep | **SATISFIED** | `design-system/tokens.css:12` (`--opacity-disabled/overlay/subtle/glass`); `grep "opacity: 0\." src/components src/patterns` returns 0 non-`var()` hits |
+| 20 | Full component specs to template | **SATISFIED** | 31/31 specs carry Do/Don't + Tokens + A11y; 46 files mention Anatomy; 35 `src/components/*` dirs map to specs (Overlay → 7 `overlay-*.html`, GlassDeck → `deck.html`, IntelCube/IllusionCube → `cube` panel) |
+| 21 | Pattern library per Pattern Layer | **SALVAGEABLE** | `prototype/gallery/patterns.md` (12 lines) has combines, layout, tokens, a11y — no "when vs alternative" field per pattern and no page-intake line |
+| 22 | Audit checklist + coverage tracker | **SALVAGEABLE** | `design-system/docs/audit-checklist.md` absent (`ls` → No such file); nothing asserts Compliant/Deviation/Gap |
+
+**Why the tracker shows a ghost.** Zero commits link to this plan. Every trailer written for it reads `[plan:2026-09-23_003000-exhaustive-visual-language.md#{#phase-1}]` — the doubled `#{` is a malformed anchor, so `scripts/ds-track.mjs` never resolved a phase. `git log --grep exhaustive-visual` therefore returns 0 commits, while `design-system/plan-history.json` still holds the pre-registration snapshot from `d10b870` (phase 1 at `1/3`, phases 2–7 at `0/3`). The name itself is fine (`plan:names` passes; key at `src/ds/changelog-names.json:34-37`); only the anchor is broken. That snapshot is the sole reason the file reads as 1 of 22 done.
+
+**Disposition.** 16 of 22 tasks are already delivered under other plans — the 11 SATISFIED plus the 5 SUPERSEDED, whose deliverables were re-homed into `public/language-panel.html`, `public/foundations/*.html`, and `design-system/docs/visual-language.md` by the consolidation plan. The six SALVAGEABLE survivors are being absorbed by the consolidation plan's phases 4 to 7:
+
+1. **Space and motion drift lint** (Task 6, the missing half) rides `scripts/lint-tokens.mjs` — owned by `2026-09-23_002500-design-system-consolidation.md` **Task 6 "Lint foundation drift"** (Phase 2), whose done-when already reads "fails raw paint/space/radius/motion in components/patterns".
+2. **The ceremony gate** (Task 15, the missing half) — owned by consolidation **Task 17 "Cage ceremony — quarantine gate"** (Phase 6), which wires the `spline|iridescen|orb` check into `scripts/lint-tokens.mjs` or a new `scripts/lint-ceremony.mjs`.
+3. **`role-warn` and `role-mark` coverage** (Task 17, the missing roles) — owned by consolidation **Task 18 "Gate roles — contrast + specimens"** (Phase 6): every readable role pair asserted, specimens asserted in source.
+4. **`audit-checklist.md`** (Task 22) — owned by consolidation **Task 19 "Ship the audit checklist"** (Phase 7), same path `design-system/docs/audit-checklist.md`, same Compliant/Deviation/Gap contract.
+5. **`patterns.md` when-versus-alternative plus intake** (Task 21) — owned by consolidation **Task 14 "Build the pattern library"** (Phase 5), done-when "combines + layout + when-vs"; the page-intake front door lands in consolidation **Task 21 "Close coverage, open intake"** (Phase 7).
+6. **The OppsHome recipe citation** (Task 12) — owned by consolidation **Task 15 "Compose the pages — Opps pinned, Home/Leads emptied"** (Phase 5), which pins Opps to the recipe with zero drift.
+
+No task heading in this file is marked cancelled and no completion mark has been changed: cancellation is the owner's call, not the auditor's. **Do not dispatch work under this file.** It stays open as a record until the owner decides whether to cancel it in favour of the consolidation plan's phases 4 to 7.
 
