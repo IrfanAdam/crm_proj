@@ -78,12 +78,12 @@
 
 | Field | Rule |
 |---|---|
-| Trigger | Content lands out of order: real rows paint while the last row is still a skeleton (`src/ds/table-lab.js:28`); the reward sheet shows the gem before the copy (`src/patterns/OppsHome/reward-sheet.js`). |
-| Copy | None while it loads — the copy arrives entire: `Rock Solid Goals` (`src/patterns/OppsHome/reward-sheet.js:9`); the skeleton is `aria-hidden`, so nothing half-written is announced. |
-| Visual | Skeleton bars only in the unresolved cells, at their measured widths (`src/ds/table-lab.js:28`); the sheet cross-fades skeleton → `.gem-reward__text` (`src/patterns/OppsHome/reward-sheet.css:24`). |
-| Timing | Rows shimmer 600ms (`src/components/Table/table.css`); sheet: gem at 140ms, text at 420ms, skeleton fade 200ms (`src/patterns/OppsHome/reward-sheet.js`, `src/patterns/OppsHome/reward-sheet.css:18`). |
-| a11y | `aria-busy="true"` marks only the unresolved row (`src/ds/table-lab.js:33`); resolved rows stay readable; the sheet keeps `role="dialog"` + `aria-modal` and moves focus to close after the morph (`src/patterns/OppsHome/reward-sheet.js:6`). |
-| Owner | `src/components/Table/table.css` · `src/patterns/OppsHome/reward-sheet.js` |
+| Trigger | Only the reward sheet resolves in stages: the gem paints before the copy (`src/patterns/OppsHome/reward-sheet.js:14`). The table has no partial state — `buildTable()` assembles the whole `tbody` and `render()` writes it in one `innerHTML`, so a skeleton row is a static toggle, never streaming. |
+| Copy | None while it loads — the copy arrives entire: `Rock Solid Goals` (`src/patterns/OppsHome/reward-sheet.js:13`); the skeleton is `aria-hidden`, so nothing half-written is announced. |
+| Visual | Skeleton bars sit under the stage until the text lands, then cross-fade out (`src/patterns/OppsHome/reward-sheet.css:18`, `src/patterns/OppsHome/reward-sheet.css:24`); the table's bars are its whole-table loading toggle, not per-row progress. |
+| Timing | Gem at 140ms, text at 420ms (`src/patterns/OppsHome/reward-sheet.js:35`); skeleton fade `var(--motion-duration-soft)` = 200ms, pulse 1100ms (`src/patterns/OppsHome/reward-sheet.css:18`, `src/patterns/OppsHome/reward-sheet.css:22`). |
+| a11y | The sheet keeps `role="dialog"` + `aria-modal="true"` (`src/patterns/OppsHome/reward-sheet.js:10`) and moves focus to the close button after the morph (`src/patterns/OppsHome/reward-sheet.js:36`); the skeleton is `aria-hidden="true"`, so the half-drawn shape is never announced (`src/patterns/OppsHome/reward-sheet.js:14`). |
+| Owner | `src/patterns/OppsHome/reward-sheet.js` · `src/patterns/OppsHome/reward-sheet.css` |
 
 ## Enforcement
 

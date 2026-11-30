@@ -10,6 +10,7 @@
 <tr><td>Open</td><td>fade + rise / slide in</td><td><code>.overlay--open</code> / <code>.drawer--open</code> / <code>.toast--visible</code> + <code>--transition-fast</code></td></tr>
 <tr><td>Closing</td><td>exit to opacity 0, then unmount</td><td><code>.is-closing</code> over <code>--motion-duration-sm</code></td></tr>
 <tr><td>Persistent</td><td>ignores scrim + Esc, explicit close</td><td><code>.overlay--persistent</code> / <code>.drawer--persistent</code> (no trap)</td></tr>
+<tr><td>Success</td><td>confirmed write — <code>Deal saved</code> + <code>Undo</code>, the success path of the one toast, not a second component</td><td><code>.toast--success</code> · dwell 4000ms, 8000ms with <code>.toast__action</code>; hover/focus pauses, leave/blur restarts</td></tr>
 <tr><td>Reduced motion</td><td>snaps, no slide/fade</td><td><code>prefers-reduced-motion</code> disables transitions</td></tr>
 </tbody></table>
 <h3>Tokens — nothing else may paint it</h3>
@@ -27,4 +28,5 @@
 <p class="meta">Dialogs: labelledby/describedby, focus in on open, Tab wrap, Esc, return-focus, background inert · menus: roving arrows · tooltips: describedby, Esc, never focusable · toasts: <code>role=status</code> (<code>alert</code> for danger), container <code>aria-live</code>, action Tab-reachable, no focus steal.</p>
 <h3>Related — neighbours in the system</h3>
 <p class="meta">Toolbar — overflow opens a menu, not a dialog · Accordion — inline expand instead of floating detail · Full spec: <a href="prototype/gallery/overlays.md">overlays.md</a></p>
+<p class="meta">States — Toast, Success — owned by the feedback law: <a href="design-system/docs/feedback.md">feedback.md</a>.</p>
 </div>

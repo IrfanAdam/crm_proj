@@ -14,6 +14,7 @@
 <tr><td>Selected</td><td>active wash + sapphire rail</td><td><code>.table__row--selected</code></td></tr>
 <tr><td>Empty</td><td>centered muted row, AT-readable</td><td><code>.table__empty</code></td></tr>
 <tr><td>Loading</td><td>shimmer bars, never focusable</td><td><code>.table__skeleton-bar</code> + <code>aria-busy</code></td></tr>
+<tr><td>Partial</td><td>no partial state today — rows render atomically</td><td>no per-row resolve: <code>buildTable()</code> returns the whole <code>tbody</code> and one <code>innerHTML</code> write paints it; skeleton bars are a static toggle, not streaming</td></tr>
 </tbody></table>
 <h3>Tokens — nothing else may paint it</h3>
 <table class="ch-roles"><thead><tr><th>Property</th><th>Token</th></tr></thead><tbody>
@@ -30,4 +31,5 @@
 <p class="meta">Header cells carry <code>scope=col</code> · <code>aria-sort</code> ascending/descending with Enter/Space toggling and an audible announcement · checkbox column needs <code>scope</code> plus row <code>aria-selected</code> · empty state is a real row · skeleton is <code>aria-busy</code>, never focusable.</p>
 <h3>Related — neighbours in the system</h3>
 <p class="meta">ListRow — navigates, never compares · Pagination — lives in the footer slot · KpiStat — the headline above the ledger · Full spec: <a href="prototype/gallery/data.md">data.md</a></p>
+<p class="meta">States — Empty, Loading, Partial — owned by the feedback law: <a href="design-system/docs/feedback.md">feedback.md</a>.</p>
 </div>
