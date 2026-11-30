@@ -2,9 +2,14 @@ import fs from 'fs'; import {execSync} from 'child_process'; import {fileURLToPa
 import { chunks, split, hash } from '../src/pitch/changelog-parse.js';
 const root=join(dirname(fileURLToPath(import.meta.url)),'..');
 const DS=['DESIGN.md','design-system','tokens','src','prototype','preview.html','scripts','tests','gallery.css','public/foundations','public/language-panel.html','index.html','gallery.html','pitch.html','pitch-changelog.html','changelog.html','vite.config.js','public/pitch','public/pitch-v2'];
-let log=''; try{log=execSync(`git log --format='%H|%h|%ad|%s' --date=format:'%Y-%m-%d|%H:%M' -- ${DS.join(' ')}`,{encoding:'utf8'})}catch{log=''}
 const TAG=/\[plan:([^\]#\s]+)(?:#([^\]]+))?\]/;
-let commits=log.trim()? log.trim().split('\n').map(l=>{const [full,sha,date,time,...rest]=l.split('|'); const subject=rest.join('|'); const m=subject.match(TAG); return {full,sha,date,time:time||null,subject,m,plan:m?.[1]||null,anchor:m?.[2]?.replace(/^\{\#|^\#|\}$/g,'')||null}}):[];
+let log=''; try{log=execSync(`git log --format='%H%x1f%h%x1f%ad%x1f%B%x1e' --date=format:'%Y-%m-%d|%H:%M' -- ${DS.join(' ')}`,{encoding:'utf8'})}catch{log=''}
+// Trailer = the subject tag when present, else the first body line that is nothing but a [plan:…] tag.
+// Line-anchored on purpose: prose that merely mentions a trailer is not a trailer.
+const trailerOf=(msg)=>{const [first,...rest]=msg.split('\n'); const s=first.trim().match(TAG); if(s) return s;
+  for(const l of rest){const t=l.trim(); const m=/^\[plan:[^\]]+\]$/.test(t)? t.match(TAG):null; if(m) return m} return null};
+const commitOf=(l)=>{const [full,sha,ds,msg='']=l.split('\x1f'); const [date,time]=(ds||'').split('|'); const subject=msg.split('\n')[0].trim(); const m=trailerOf(msg); return {full,sha,date,time:time||null,subject,m,plan:m?.[1]||null,anchor:m?.[2]?.replace(/^\{#|^#|\}$/g,'')||null}};
+let commits=log.trim()? log.split('\x1e').map(s=>s.replace(/^\n/,'')).filter(s=>s.trim()).map(commitOf):[];
 try{const prev=JSON.parse(fs.readFileSync(join(root,'design-system/changelog-manifest.json'),'utf8')); const seen=new Set(commits.map(c=>c.sha)); for(const c of prev.commits||[]) if(!seen.has(c.sha)) commits.push(c)}catch{}
 let plans=[]; try{plans=fs.readdirSync(join(root,'.hermes/plans')).filter(f=>f.endsWith('.md')).sort()}catch{}
 let wip=[]; try{const s=execSync(`git status --short -- ${DS.join(' ')}`,{encoding:'utf8'}); wip=s.trim()? s.trim().split('\n').map(l=>l.trim()).filter(l=>!l.includes('changelog-manifest.json') && !l.includes('plan-history.json')):[]}catch{}

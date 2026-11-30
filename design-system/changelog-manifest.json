@@ -1,5 +1,5 @@
 {
-  "generated": "2026-11-30T10:36:21.733Z",
+  "generated": "2026-11-30T10:44:09.395Z",
   "continuation": "20260909_145218_9888b1",
   "plans": [
     "2026-09-16_180000-crm-design-system.md",
@@ -33,8 +33,8 @@
       "date": "2026-11-30",
       "time": "16:06",
       "subject": "fix(ds): count only task headings and stop recording null snapshots",
-      "plan": null,
-      "anchor": null
+      "plan": "2026-09-23_002500-design-system-consolidation.md",
+      "anchor": "phase-7"
     },
     {
       "sha": "0a335d6",
@@ -42,8 +42,8 @@
       "date": "2026-11-30",
       "time": "16:06",
       "subject": "docs(ds): give the DS README its front door and true coverage",
-      "plan": null,
-      "anchor": null
+      "plan": "2026-09-23_002500-design-system-consolidation.md",
+      "anchor": "phase-7"
     },
     {
       "sha": "ba6ad2a",
@@ -51,8 +51,8 @@
       "date": "2026-11-30",
       "time": "16:05",
       "subject": "docs(ds): trim DESIGN.md to shipping truth and document the ceremony quarantine",
-      "plan": null,
-      "anchor": null
+      "plan": "2026-09-23_002500-design-system-consolidation.md",
+      "anchor": "phase-7"
     },
     {
       "sha": "9697860",
@@ -60,8 +60,8 @@
       "date": "2026-11-30",
       "time": "16:05",
       "subject": "docs(ds): make navigation.md an index of the six specs",
-      "plan": null,
-      "anchor": null
+      "plan": "2026-09-23_002500-design-system-consolidation.md",
+      "anchor": "phase-4"
     },
     {
       "sha": "3975489",
@@ -69,8 +69,8 @@
       "date": "2026-11-30",
       "time": "16:05",
       "subject": "chore(ds): delete the unused icon sprite",
-      "plan": null,
-      "anchor": null
+      "plan": "2026-09-23_002500-design-system-consolidation.md",
+      "anchor": "phase-4"
     },
     {
       "sha": "c305353",
@@ -5410,5 +5410,7 @@
       "anchor": "phase-1"
     }
   ],
-  "wip": []
+  "wip": [
+    "M scripts/ds-track.mjs"
+  ]
 }
