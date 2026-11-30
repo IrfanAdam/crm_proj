@@ -4,6 +4,7 @@
 <tr><td><code>.tabs</code> underline</td><td>default view switch</td><td><code>--role-action</code> ink bar under active</td></tr>
 <tr><td><code>.tabs--contained</code></td><td>segmented switch</td><td>pill on <code>--bg-interactive</code>, active lifts on <code>--bg-surface</code> + <code>--shadow-sm</code></td></tr>
 <tr><td><code>.tab__trigger--active</code></td><td>selected tab</td><td>mirrors <code>aria-selected="true"</code>, never alone</td></tr>
+<tr><td>scrollable row</td><td>narrow widths</td><td><code>overflow-x: auto</code> on the <code>role=tablist</code> row; triggers go <code>white-space: nowrap</code></td></tr>
 </tbody></table>
 <h3>States — every frame it can be in</h3>
 <table class="ch-roles"><thead><tr><th>State</th><th>What changes</th><th>Code</th></tr></thead><tbody>
@@ -24,8 +25,8 @@
 &lt;button class="tab__trigger" role="tab" aria-selected="false" tabindex="-1"&gt;Activity&lt;/button&gt;&lt;/div&gt;</code>
 <div class="ch-voice"><div><b>Do</b><p class="meta">Keep one tab stop with arrow-key travel. Scroll the row on narrow widths. Mirror active class and aria-selected.</p></div><div><b>Don't</b><p class="meta">Never render Tabs beside a TabBar for the same views. Never wrap labels. Never leave disabled tabs arrow-reachable.</p></div></div>
 <h3>Accessibility — the non-negotiables</h3>
-<p class="meta">Tablist semantics · roving tabindex with Arrow/Home/End travel · <code>aria-selected</code> mirrors the active class · labelled panels · visible focus ring.</p>
+<p class="meta">Tablist semantics · roving tabindex with Arrow/Home/End travel · <code>aria-selected</code> mirrors the active class · panels <code>role=tabpanel</code> + <code>hidden</code> when inactive · visible focus ring.</p>
 <h3>Related — neighbours in the system</h3>
-<p class="meta">TabBar — the dock twin, never co-rendered · Accordion — stacked detail, not peer views · Full spec: <a href="prototype/gallery/navigation.md">navigation.md</a></p>
+<p class="meta">TabBar — the dock twin, never co-rendered · Accordion — stacked detail, not peer views · Index: <a href="prototype/gallery/navigation.md">navigation.md</a></p>
 <p class="meta">States — Disabled — owned by the feedback law: <a href="design-system/docs/feedback.md">feedback.md</a>.</p>
 </div>
