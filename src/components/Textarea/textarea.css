@@ -13,6 +13,10 @@ textarea.field__input {
   min-height: var(--spacing-16); }
 .textarea__input--lg {
   min-height: 160px; }
+/* Textarea composes .field__input; aria-disabled keeps the dim without leaving the tab order. */
+textarea.field__input[aria-disabled="true"] {
+  opacity: var(--opacity-disabled);
+  cursor: not-allowed; }
 .textarea__count {
   margin-left: auto;
   font-size: var(--font-size-xs);

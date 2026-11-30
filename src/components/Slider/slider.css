@@ -54,7 +54,8 @@
 .slider:focus-visible { outline: none; }
 .slider:focus-visible::-webkit-slider-thumb { box-shadow: var(--focus-ring); }
 .slider:focus-visible::-moz-range-thumb { box-shadow: var(--focus-ring); }
-.slider:disabled {
+.slider:disabled,
+.slider[aria-disabled="true"] {
   opacity: var(--opacity-disabled);
   cursor: not-allowed;
 }

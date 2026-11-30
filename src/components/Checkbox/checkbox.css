@@ -46,8 +46,10 @@
 .check input:active + .check__box { background: var(--bg-interactive-active); }
 .check input:checked:active + .check__box { background: var(--role-action-strong); }
 .check input:focus-visible + .check__box { box-shadow: var(--focus-ring); }
-.check input:disabled ~ .check__label { color: var(--text-muted); }
-.check input:disabled + .check__box { opacity: var(--opacity-disabled); }
+.check input:disabled ~ .check__label,
+.check input[aria-disabled="true"] ~ .check__label { color: var(--text-muted); }
+.check input:disabled + .check__box,
+.check input[aria-disabled="true"] + .check__box { opacity: var(--opacity-disabled); }
 .check--disabled { cursor: not-allowed; }
 .check--error .check__box { border-color: var(--role-danger); }
 .check--error .check__label { color: var(--role-danger-strong); }
@@ -83,5 +85,6 @@
 }
 @media (forced-colors: active) {
   .check input:checked + .check__box { background: Highlight; }
-  .check input:disabled + .check__box { opacity: 1; }
+  .check input:disabled + .check__box,
+  .check input[aria-disabled="true"] + .check__box { opacity: 1; }
 }

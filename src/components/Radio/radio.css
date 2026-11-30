@@ -55,8 +55,10 @@
 .radio input:checked + .radio__dot { border-color: var(--role-action); }
 .radio input:active + .radio__dot { background: var(--bg-interactive-active); }
 .radio input:focus-visible + .radio__dot { box-shadow: var(--focus-ring); }
-.radio input:disabled + .radio__dot { opacity: var(--opacity-disabled); }
-.radio input:disabled ~ .radio__label { color: var(--text-muted); }
+.radio input:disabled + .radio__dot,
+.radio input[aria-disabled="true"] + .radio__dot { opacity: var(--opacity-disabled); }
+.radio input:disabled ~ .radio__label,
+.radio input[aria-disabled="true"] ~ .radio__label { color: var(--text-muted); }
 .radio--disabled { cursor: not-allowed; }
 .radio--error .radio__dot { border-color: var(--role-danger); }
 .radio--error input:checked + .radio__dot { border-color: var(--role-danger); }
@@ -78,5 +80,6 @@
 }
 @media (forced-colors: active) {
   .radio input:checked + .radio__dot::after { background: Highlight; }
-  .radio input:disabled + .radio__dot { opacity: 1; }
+  .radio input:disabled + .radio__dot,
+  .radio input[aria-disabled="true"] + .radio__dot { opacity: 1; }
 }

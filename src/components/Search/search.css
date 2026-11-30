@@ -19,7 +19,8 @@
   outline-style: none;
   border-color: var(--primitive-sapphire-ui-400);
   box-shadow: var(--focus-ring); }
-.search__input:disabled {
+.search__input:disabled,
+.search__input[aria-disabled="true"] {
   opacity: var(--opacity-disabled);
   cursor: not-allowed;
   color: var(--text-muted); }

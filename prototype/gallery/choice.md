@@ -47,21 +47,21 @@ error (`--role-danger` border/fill, `--role-danger-strong` label).
 
 **Tokens:**
 
-| Token | Role |
+| Property | Token |
 |---|---|
-| `var(--bg-surface)` | box face |
-| `var(--border-strong)` | resting border |
-| `var(--role-action)` / `--role-action-strong` | checked fill, hover border, pressed fill |
-| `var(--primitive-gray-white)` | tick |
-| `var(--role-danger)` / `--role-danger-strong` | error border/fill, error label |
-| `var(--text-primary)` / `--text-muted` | label / disabled label |
-| `var(--focus-ring)` | focus-visible ring |
-| `var(--opacity-disabled)` | disabled |
-| `var(--spacing-2)` | control–label gap |
-| `var(--icon-size-sm/md/lg)` | sm / default / lg box |
-| `var(--icon-size-xs)` | tick |
-| `var(--radius-sm)` | box corner |
-| `var(--transition-fast)` | paint + tick travel |
+| box face | `var(--bg-surface)` |
+| resting border | `var(--border-strong)` |
+| checked fill, hover border, pressed fill | `var(--role-action)` / `--role-action-strong` |
+| tick ink | `var(--primitive-gray-white)` |
+| error border/fill, error label | `var(--role-danger)` / `--role-danger-strong` |
+| label / disabled label | `var(--text-primary)` / `--text-muted` |
+| focus-visible ring | `var(--focus-ring)` |
+| disabled dim | `var(--opacity-disabled)` |
+| control–label gap | `var(--spacing-2)` |
+| sm / default / lg box | `var(--icon-size-sm/md/lg)` |
+| tick glyph size | `var(--icon-size-xs)` |
+| box corner | `var(--radius-sm)` |
+| paint + tick travel | `var(--transition-fast)` |
 
 **Do:** wrap `input` in `label`; use `indeterminate` only for partial-group.
 **Don't:** fake with divs; shrink below 16px; put two checkboxes on one label.
@@ -91,19 +91,19 @@ disabled (opacity + muted label) → error (danger ring; checked dot danger).
 
 **Tokens:**
 
-| Token | Role |
+| Property | Token |
 |---|---|
-| `var(--bg-surface)` | dot well |
-| `var(--border-strong)` | resting ring |
-| `var(--role-action)` / `--role-action-strong` | checked ring, dot, hover |
-| `var(--role-danger)` | error ring/dot |
-| `var(--text-primary)` / `--text-muted` | label / disabled |
-| `var(--focus-ring)` | focus-visible ring |
-| `var(--opacity-disabled)` | disabled |
-| `var(--spacing-2)` / `--spacing-4` | vertical / horizontal group gap |
-| `var(--icon-size-sm/md/lg)` | dot sizes |
-| `var(--radius-full)` | outer + inner circle |
-| `var(--transition-fast)` | ring + dot travel |
+| dot well | `var(--bg-surface)` |
+| resting ring | `var(--border-strong)` |
+| checked ring, dot, hover | `var(--role-action)` / `--role-action-strong` |
+| error ring/dot | `var(--role-danger)` |
+| label / disabled | `var(--text-primary)` / `--text-muted` |
+| focus-visible ring | `var(--focus-ring)` |
+| disabled dim | `var(--opacity-disabled)` |
+| vertical / horizontal group gap | `var(--spacing-2)` / `--spacing-4` |
+| dot sizes | `var(--icon-size-sm/md/lg)` |
+| outer + inner circle | `var(--radius-full)` |
+| ring + dot travel | `var(--transition-fast)` |
 
 **Do:** share one `name`; `fieldset` + `legend`; pre-select a sane default.
 **Don't:** mix radios and checkboxes in one group; disable all options without
@@ -138,21 +138,21 @@ error (danger border).
 
 **Tokens:**
 
-| Token | Role |
+| Property | Token |
 |---|---|
-| `var(--bg-interactive)` / `--bg-interactive-active` | off track / pressed |
-| `var(--role-action)` / `--role-action-strong` | on track / pressed-on |
-| `var(--border-strong)` | resting track border |
-| `var(--bg-surface)` | thumb face |
-| `var(--role-action-strong)` | on-icon tint |
-| `var(--role-danger)` | error border |
-| `var(--shadow-sm)` | thumb lift |
-| `var(--focus-ring)` | focus-visible ring |
-| `var(--opacity-disabled)` | disabled |
-| `var(--spacing-2)` | track–label gap |
-| `var(--radius-full)` | track + thumb |
-| `var(--transition-fast)` | track paint |
-| `var(--transition-spring)` | thumb travel |
+| off track / pressed | `var(--bg-interactive)` / `--bg-interactive-active` |
+| on track / pressed-on | `var(--role-action)` / `--role-action-strong` |
+| resting track border | `var(--border-strong)` |
+| thumb face | `var(--bg-surface)` |
+| on-icon tint | `var(--role-action-strong)` |
+| error border | `var(--role-danger)` |
+| thumb lift | `var(--shadow-sm)` |
+| focus-visible ring | `var(--focus-ring)` |
+| disabled dim | `var(--opacity-disabled)` |
+| track–label gap | `var(--spacing-2)` |
+| track + thumb | `var(--radius-full)` |
+| track paint | `var(--transition-fast)` |
+| thumb travel | `var(--transition-spring)` |
 
 **Do:** label the governed thing ("Email alerts", not "On"); keep effect
 instant; expose `role="switch"` semantics.
@@ -188,22 +188,22 @@ danger progress).
 
 **Tokens:**
 
-| Token | Role |
+| Property | Token |
 |---|---|
-| `var(--bg-interactive)` | track |
-| `var(--role-action)` / `--role-action-strong` | progress, thumb ring, hover |
-| `var(--bg-surface)` | thumb face |
-| `var(--border-strong)` | discrete tick marks |
-| `var(--role-danger)` | error ring/progress |
-| `var(--text-muted)` | tick labels |
-| `var(--shadow-sm)` / `--shadow-md` | thumb rest / hover |
-| `var(--focus-ring)` | focus + dragging ring |
-| `var(--opacity-disabled)` | disabled |
-| `var(--border-width-medium)` | thumb ring width |
-| `var(--icon-size-sm/md/lg)` | thumb sizes |
-| `var(--font-size-xs)` | tick labels |
-| `var(--radius-full)` | track, progress, thumb |
-| `var(--transition-fast)` | thumb paint |
+| track | `var(--bg-interactive)` |
+| progress, thumb ring, hover | `var(--role-action)` / `--role-action-strong` |
+| thumb face | `var(--bg-surface)` |
+| discrete tick marks | `var(--border-strong)` |
+| error ring/progress | `var(--role-danger)` |
+| tick labels | `var(--text-muted)` |
+| thumb rest / hover | `var(--shadow-sm)` / `--shadow-md` |
+| focus + dragging ring | `var(--focus-ring)` |
+| disabled dim | `var(--opacity-disabled)` |
+| thumb ring width | `var(--border-width-medium)` |
+| thumb sizes | `var(--icon-size-sm/md/lg)` |
+| tick label size | `var(--font-size-xs)` |
+| track, progress, thumb corner | `var(--radius-full)` |
+| thumb paint | `var(--transition-fast)` |
 
 **Do:** pair with a live value readout (`output` / `aria-valuetext`); step +
 tick count must match; keep tick labels short.
