@@ -34,6 +34,10 @@ Generator is product-only: `GROUP_BY_FILE` maps only `src/logic/* → machines|s
 
 ## Phase 1 — Mechanics scaffold into crm_proj (verbatim engine, zero scheme opinion) {#phase-1}
 
+**Status:** 3/3 · GATE PASSED — `--stone-*`/`--violet-*`/`--amber-*`/`--emerald-*`/`--rose-*`/`--orange-*`/`--blue-600` aliases resolve over `--bg-primary`/`--bg-surface`/`--border-thin`, `src/styles/mechanics.css` is 58 lines tokens-only, and the verbatim 8-module engine plus `gen:mechanics`/`verify:mechanics` are in the tree.
+
+*Shipped in 3bf2bd9 · Tasks 1–3 · phase-1 — the SVG→canvas swap landed as one commit, so phases 1–4 share 3bf2bd9 and have no per-phase sha of their own.*
+
 *Tags: Tooling, Canvas*
 
 Ship the engine cleanly — no domain wiring yet. App builds, canvas renders a placeholder graph.
@@ -101,6 +105,10 @@ Ship the engine cleanly — no domain wiring yet. App builds, canvas renders a p
 
 ## Phase 2 — Scheme taxonomy & generator per lens (the raised bar) {#phase-2}
 
+**Status:** 2/2 · GATE PASSED — `graphData.{decisions,schema,logic}.js` emit from the single `CORE`, `graph.js` swaps the three stores atomically via `setMode()`, and `verify:mechanics` is green.
+
+*Shipped in 3bf2bd9 · Tasks 4–5 · phase-2 (the freshness check was later content-hashed in dee15c3 so it survives a fresh checkout) — no per-phase commit; phases 1–4 rode the single 3bf2bd9 swap.*
+
 *Tags: Tooling, Function, Design System*
 
 Define the domain — one scheme graph per lens, each optimized for connector density at scheme level.
@@ -165,6 +173,10 @@ Define the domain — one scheme graph per lens, each optimized for connector de
 
 ## Phase 3 — Atlas → Mechanics canvas swap (retain lenses as view modes) {#phase-3}
 
+**Status:** 2/2 · GATE PASSED — `#panel-architecture` hosts `canvas#mechanics-canvas` under three product lenses (Decisions/Schema/Logic), `atlas-state` + `lens-{decisions,schema,logic}.js` drive selection/detail, and `atlas-viewport.js`/`atlas-layout.js`/`atlas-render.js` are retired.
+
+*Shipped in 3bf2bd9 · Tasks 6–7 · phase-3 — no per-phase commit; phases 1–4 rode the single 3bf2bd9 swap (the SVG modules were deleted in it).*
+
 *Tags: Layout, Component, Interaction*
 
 Replace SVG picture with mechanics canvas — keep left nav + detail lenses, change only the picture.
@@ -211,6 +223,10 @@ Replace SVG picture with mechanics canvas — keep left nav + detail lenses, cha
 
 ## Phase 4 — Scheme-level connector density + kind semantics (raise the bar) {#phase-4}
 
+**Status:** 2/2 · GATE PASSED — `call`/`data`/`signal` edges carry kind dots and per-lens legends, highway routing keeps corridor guards with `p=0.38` text scaling, and stale nodes badge from source mtimes.
+
+*Shipped in 3bf2bd9 · Tasks 8–9 · phase-4 — no per-phase commit; phases 1–4 rode the single 3bf2bd9 swap.*
+
 *Tags: Design System, Motion, Tooling*
 
 The alphabet must read as a system:mono edges, kind dots, dashed signals, `both` heads, highway spread — legible at 0.3–3.8×.
@@ -252,6 +268,10 @@ The alphabet must read as a system:mono edges, kind dots, dashed signals, `both`
 ---
 
 ## Phase 5 — Polish, a11y, docs, gates {#phase-5}
+
+**Status:** 2/2 · GATE PASSED — 640px chrome, DPR cap 2, scale clamp .18–3.8, arrow-key node cycling and `prefers-reduced-motion` stills are live; `docs/decisions/mechanics-atlas.md`, the `ARCHITECTURE.md` layer map and both generated-graph verifiers are green.
+
+*Shipped in 3bf2bd9, 2c1aa0f · Tasks 10–11 · phase-5 — 2c1aa0f restored the reduced-motion `drawNodes` guard the swap had dropped (nodes were invisible under it).*
 
 *Tags: Layout, Docs, Tests*
 
