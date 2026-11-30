@@ -28,8 +28,18 @@ let cont='20260909_145218_9888b1'; try{cont=JSON.parse(fs.readFileSync(join(root
 let linked=commits.filter(c=>c.plan).length;
 let tagged=0; for(const f of plans){ try{const t=fs.readFileSync(join(root,'.hermes/plans',f),'utf8'); if(/\*\*Tags:\*\*/.test(t)) tagged++; }catch{}}
 const manifest={generated:new Date().toISOString(), continuation:cont, plans, commits:commits.map(c=>({sha:c.sha,full:c.full,date:c.date,time:c.time,subject:c.subject.replace(TAG,'').trim(),plan:c.plan,anchor:c.anchor})), wip};
-try{const prev=JSON.parse(fs.readFileSync(join(root,'design-system/changelog-manifest.json'),'utf8')); if(JSON.stringify({plans:manifest.plans,commits:manifest.commits,wip:manifest.wip})===JSON.stringify({plans:prev.plans,commits:prev.commits,wip:prev.wip})) manifest.generated=prev.generated;}catch{}
-fs.mkdirSync(join(root,'design-system'),{recursive:true}); fs.writeFileSync(join(root,'design-system/changelog-manifest.json'),JSON.stringify(manifest,null,2));
+let prevManifest=null; try{prevManifest=JSON.parse(fs.readFileSync(join(root,'design-system/changelog-manifest.json'),'utf8'))}catch{}
+try{if(prevManifest&&JSON.stringify({plans:manifest.plans,commits:manifest.commits,wip:manifest.wip})===JSON.stringify({plans:prevManifest.plans,commits:prevManifest.commits,wip:prevManifest.wip})) manifest.generated=prevManifest.generated;}catch{}
+// Fail-safe against shallow-clone data loss (e.g. Vercel): old SHAs fail
+// `git merge-base --is-ancestor`, so retention re-add drops most history.
+// Refuse to overwrite a fuller committed manifest with a smaller one.
+let isShallow=false; try{isShallow=execSync('git rev-parse --is-shallow-repository',{encoding:'utf8',cwd:root}).trim()==='true'}catch{}
+const prevCount=Array.isArray(prevManifest?.commits)?prevManifest.commits.length:0;
+if(prevCount>0&&manifest.commits.length<prevCount){
+  console.warn(`⚠ ds-track — refusing to overwrite changelog-manifest.json: new=${manifest.commits.length} < prev=${prevCount}${isShallow?' (shallow clone)':''}; keeping existing file.`);
+}else{
+  fs.mkdirSync(join(root,'design-system'),{recursive:true}); fs.writeFileSync(join(root,'design-system/changelog-manifest.json'),JSON.stringify(manifest,null,2));
+}
 
 // --- plan-history (iteration tracking) ---
 const HIST_PATH=join(root,'design-system/plan-history.json');
