@@ -7,12 +7,6 @@ colors:
   secondary: "#525252"
   tertiary: "#218aea"
   neutral: "#fafafa"
-  neutral-50: "#ffffff"
-  neutral-100: "#f5f5f5"
-  neutral-200: "#e0e0e0"
-  neutral-300: "#cccccc"
-  neutral-700: "#525252"
-  neutral-900: "#141414"
   sapphire-50: "#f5f9ff"
   sapphire-100: "#ebf5fe"
   sapphire-200: "#c1e0fd"
@@ -21,29 +15,19 @@ colors:
   sapphire-500: "#1666af"
   sapphire-600: "#0b4377"
   sapphire-700: "#032443"
-  sapphire-800: "#021a30"
   sapphire-900: "#011020"
-  citrine-50: "#fff8e6"
-  citrine-100: "#fff1d6"
   citrine-200: "#ffe0a3"
   citrine-300: "#ffc752"
   citrine-400: "#ffb01e"
   citrine-500: "#9d6a00"
-  citrine-600: "#704a00"
   citrine-700: "#452c00"
   citrine-800: "#2e1e00"
-  citrine-900: "#1a1100"
-  redberyl-50: "#fff0f4"
-  redberyl-100: "#ffe2eb"
   redberyl-200: "#ffaac5"
   redberyl-300: "#ff85ab"
   redberyl-400: "#ea005e"
   redberyl-500: "#a80035"
   redberyl-600: "#6b0022"
   redberyl-700: "#330010"
-  redberyl-800: "#1f000a"
-  redberyl-900: "#0f0005"
-  amethyst-50: "#fcf5ff"
   amethyst-100: "#f7eeff"
   amethyst-200: "#debeff"
   amethyst-300: "#c48aff"
@@ -51,8 +35,6 @@ colors:
   amethyst-500: "#6e00db"
   amethyst-600: "#490091"
   amethyst-700: "#27004d"
-  amethyst-800: "#190033"
-  amethyst-900: "#0f001f"
   success: "#18d824"
   warning: "#f57f26"
   error: "#ff1f1f"
@@ -133,6 +115,11 @@ components:
     textColor: "{colors.signal}"
     rounded: "{rounded.lg}"
     padding: 16px
+  funnel-glyph-body:
+    backgroundColor: "{colors.sapphire-400}"
+    textColor: "{colors.sapphire-900}"
+    rounded: "{rounded.lg}"
+    padding: 16px
   chance-value:
     backgroundColor: "#FFFFFF"
     textColor: "{colors.redberyl-400}"
@@ -154,9 +141,29 @@ components:
     rounded: "{rounded.lg}"
     padding: 16px
   goal-bar:
-    backgroundColor: "{colors.amethyst-400}"
+    backgroundColor: "{colors.amethyst-500}"
     textColor: "#FFFFFF"
     rounded: "{rounded.pill}"
+    padding: 12px
+  goal-bar-gem:
+    backgroundColor: "{colors.amethyst-700}"
+    textColor: "#FFFFFF"
+    rounded: "{rounded.pill}"
+    padding: 12px
+  goal-bar-track:
+    backgroundColor: "{colors.amethyst-100}"
+    textColor: "{colors.primary}"
+    rounded: "{rounded.pill}"
+    padding: 12px
+  sparkline-bar:
+    backgroundColor: "{colors.amethyst-300}"
+    textColor: "{colors.primary}"
+    rounded: "{rounded.sm}"
+    padding: 4px
+  overlay-toast:
+    backgroundColor: "{colors.primary}"
+    textColor: "{colors.citrine-300}"
+    rounded: "{rounded.md}"
     padding: 12px
   gem-reward-sapphire:
     backgroundColor: "{colors.sapphire-300}"
@@ -173,9 +180,64 @@ components:
     textColor: "#FFFFFF"
     rounded: "{rounded.xl}"
     padding: 24px
-  goal-bar-gem:
-    backgroundColor: "{colors.amethyst-700}"
+  gem-cut-citrine:
+    backgroundColor: "{colors.citrine-200}"
+    textColor: "{colors.citrine-800}"
+    rounded: "{rounded.xl}"
+    padding: 24px
+  gem-specimen-amethyst:
+    backgroundColor: "{colors.amethyst-400}"
+    textColor: "#0F001F"
+    rounded: "{rounded.xl}"
+    padding: 24px
+  gem-cut-amethyst:
+    backgroundColor: "{colors.amethyst-200}"
+    textColor: "{colors.amethyst-600}"
+    rounded: "{rounded.xl}"
+    padding: 24px
+  gem-cut-redberyl:
+    backgroundColor: "{colors.redberyl-200}"
+    textColor: "{colors.redberyl-600}"
+    rounded: "{rounded.xl}"
+    padding: 24px
+  pitch-hero:
+    backgroundColor: "{colors.sapphire-50}"
+    textColor: "{colors.sapphire-500}"
+    rounded: "{rounded.lg}"
+    padding: 24px
+  pitch-table:
+    backgroundColor: "#FFFFFF"
+    textColor: "{colors.sapphire-600}"
+    rounded: "{rounded.md}"
+    padding: 8px
+  pitch-footer:
+    backgroundColor: "{colors.sapphire-900}"
+    textColor: "{colors.sapphire-200}"
+    rounded: "{rounded.lg}"
+    padding: 24px
+  pitch-footer-band:
+    backgroundColor: "{colors.redberyl-300}"
+    textColor: "{colors.primary}"
+    rounded: "{rounded.md}"
+    padding: 8px
+  pitch-nav-dot:
+    backgroundColor: "{colors.redberyl-500}"
     textColor: "#FFFFFF"
+    rounded: "{rounded.pill}"
+    padding: 4px
+  signal-swap-amber:
+    backgroundColor: "{colors.citrine-500}"
+    textColor: "#FFFFFF"
+    rounded: "{rounded.pill}"
+    padding: 12px
+  signal-amber-ink:
+    backgroundColor: "#FFFFFF"
+    textColor: "{colors.signal-amber}"
+    rounded: "{rounded.pill}"
+    padding: 12px
+  signal-swap-teal:
+    backgroundColor: "{colors.primary}"
+    textColor: "{colors.signal-teal}"
     rounded: "{rounded.pill}"
     padding: 12px
 ---
@@ -192,11 +254,11 @@ quiet: hairlines carry elevation, one blue carries action, gems carry ceremony.
 - **Primary (#222222):** headlines, card titles, body ink. (Housed as `--primitive-ink` — see docs/phase-1.)
 - **Secondary (#525252):** supporting copy, timestamps.
 - **Tertiary Sapphire (#218aea):** the SOLE action hue — CTAs, links, active states, funnel body, recenter control. Never used decoratively. Full ramp 50–900 (`#f5f9ff`→`#011020`) lives in `tokens/primitives.json` (Tier 1) and maps via `--signal` swap-slot (`--signal:var(--primitive-sapphire-ui-500)` → `--color-accent-brand:var(--signal)`), so re-theming never renames components.
-- **Neutral (#FAFAFA):** canvas; cards stay pure white. Neutral light 50–900 + dark 50–900 form the 50–950 gray continuum.
-- **Citrine (#FFB01E 50–900), Red Beryl (#EA005E 50–900), Amethyst (#A54CFF 50–900):** gamification gem categories + goal-bar fills. Each now ships 50/100/200/300/400/500/600/700/800/900. Never UI chrome. Alternate amber/teal signals via `--signal-amber`/`--signal-teal`.
+- **Neutral (#FAFAFA):** canvas; cards stay pure white. The 50–950 gray continuum (`neutral-light` + `neutral-dark` 50–900) lives in `tokens/primitives.json`; screens consume it through semantic roles, not raw stops.
+- **Citrine (#FFB01E), Red Beryl (#EA005E), Amethyst (#A54CFF):** gamification gem categories + goal-bar fills. Ramps ship 50–900 in `tokens/primitives.json`; this spec declares only the stops its components and specimens consume. Never UI chrome. Alternate amber/teal signals via `--signal-amber`/`--signal-teal`.
 - **Success / Warning / Error:** messaging + status pills only.
 
-Action, Measure, Score, Warn are roles (`--role-action` → Sapphire / `--signal`, `--role-measure`/`--role-mark` → Amethyst, `--role-score` → Red Beryl, `--role-warn` → Citrine) aliasing the ramps so screens say \"measure\" without picking a hex; gem category hues themselves stay ceremony-only and never color UI chrome; `--signal` remains the swap-slot for re-theming.
+Action, Measure, Score, Warn are roles (`--role-action` → Sapphire / `--signal`, `--role-measure`/`--role-mark` → Amethyst, `--role-score` → Red Beryl, `--role-warn` → Citrine) aliasing the ramps so screens say “measure” without picking a hex; gem category hues themselves stay ceremony-only and never color UI chrome; `--signal` remains the swap-slot for re-theming.
 
 ## Typography
 
@@ -228,7 +290,21 @@ capsules are the only organic forms.
 `button-primary` and `filter-chip` are the only high-emphasis tappables per
 row. `goal-bar` is always full-pill with label-left/value-right. Status pills
 are solid fill + white text, never outline. `gem-reward-sapphire` recolors per
-category via its gem token, never via a CSS filter or separate assets. All now reference `{colors.signal}` via the swap-slot.
+category via its gem token, never via a CSS filter or separate assets. Action
+components reference `{colors.signal}` via the swap-slot.
+
+`signal-amber-ink` and the `signal-swap-*` entries are spec specimens, not
+product surfaces: they record the amber/teal swap-slot variants. `gem-cut-*`
+and `gem-specimen-amethyst` record the gem ramps' light face (cube glow stops)
+and deep ink (the DS contrast pairs). Everything else is a shipped surface.
+
+### Ceremony quarantine
+
+Gem, spline, iridescent, prism, facet and sparkle vocabulary belongs only to
+GemReward, IllusionCube, IntelCube, GlassDeck, the gallery gem specimens, the
+pitch hero and the OppsHome reward sheet. `scripts/lint-ceremony.mjs` is the
+gate — it fails outside that allowlist, so ceremony in the feed is a leak, not
+a style choice.
 
 ## Do's and Don'ts
 
