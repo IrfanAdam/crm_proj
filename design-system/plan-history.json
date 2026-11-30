@@ -2393,7 +2393,7 @@
       ]
     },
     {
-      "sha": null,
+      "sha": "362774be441711c58cb083475d70407bd7cc8a30",
       "date": "2026-11-30",
       "hash": "c3809907",
       "sections": [
@@ -3340,7 +3340,7 @@
       ]
     },
     {
-      "sha": null,
+      "sha": "81779efa25345ca53b16d23436ee07f6fe734d0b",
       "date": "2026-11-30",
       "hash": "0eaa122e",
       "sections": [
@@ -4752,90 +4752,6 @@
       ]
     },
     {
-      "sha": null,
-      "date": "2026-11-30",
-      "hash": "701febe8",
-      "sections": [
-        {
-          "head": "Phase 1 — Register + build Layer 0: the language {#phase-1}",
-          "hash": "8ca9a754",
-          "state": "3/3"
-        },
-        {
-          "head": "Phase 2 — Build Layer 1+2: token source + foundations {#phase-2}",
-          "hash": "4114467b",
-          "state": "3/3"
-        },
-        {
-          "head": "Phase 3 — Build Layer 3, batch 1: core components {#phase-3}",
-          "hash": "36970c53",
-          "state": "3/3"
-        },
-        {
-          "head": "Phase 4 — Build Layer 3, batch 2: remaining components {#phase-4}",
-          "hash": "4924dee6",
-          "state": "15/17"
-        },
-        {
-          "head": "Phase 5 — Build Layer 4+5: feedback, patterns, pages {#phase-5}",
-          "hash": "6b11200f",
-          "state": "0/3"
-        },
-        {
-          "head": "Phase 6 — Build Layer 6: motion, quarantine, gates {#phase-6}",
-          "hash": "811de497",
-          "state": "1/3"
-        },
-        {
-          "head": "Phase 7 — Lock it: audit loop, DESIGN.md, coverage {#phase-7}",
-          "hash": "71844593",
-          "state": "1/6"
-        }
-      ]
-    },
-    {
-      "sha": null,
-      "date": "2026-11-30",
-      "hash": "10eb9527",
-      "sections": [
-        {
-          "head": "Phase 1 — Register + build Layer 0: the language {#phase-1}",
-          "hash": "8ca9a754",
-          "state": "3/3"
-        },
-        {
-          "head": "Phase 2 — Build Layer 1+2: token source + foundations {#phase-2}",
-          "hash": "4114467b",
-          "state": "3/3"
-        },
-        {
-          "head": "Phase 3 — Build Layer 3, batch 1: core components {#phase-3}",
-          "hash": "36970c53",
-          "state": "3/3"
-        },
-        {
-          "head": "Phase 4 — Build Layer 3, batch 2: remaining components {#phase-4}",
-          "hash": "4924dee6",
-          "state": "15/17"
-        },
-        {
-          "head": "Phase 5 — Build Layer 4+5: feedback, patterns, pages {#phase-5}",
-          "hash": "8fa0d7b2",
-          "state": "0/3"
-        },
-        {
-          "head": "Phase 6 — Build Layer 6: motion, quarantine, gates {#phase-6}",
-          "hash": "811de497",
-          "state": "1/3"
-        },
-        {
-          "head": "Phase 7 — Lock it: audit loop, DESIGN.md, coverage {#phase-7}",
-          "hash": "71844593",
-          "state": "1/6"
-        }
-      ]
-    },
-    {
       "sha": "d8df66f2a460f37e8fed333898f11b855d7bda40",
       "date": "2026-11-30",
       "hash": "46a25224",
@@ -4873,7 +4789,7 @@
         {
           "head": "Phase 7 — Lock it: audit loop, DESIGN.md, coverage {#phase-7}",
           "hash": "5e0e0a8f",
-          "state": "2/9"
+          "state": "1/4"
         }
       ]
     },
@@ -4915,7 +4831,7 @@
         {
           "head": "Phase 7 — Lock it: audit loop, DESIGN.md, coverage {#phase-7}",
           "hash": "5e0e0a8f",
-          "state": "2/9"
+          "state": "1/4"
         }
       ]
     },
@@ -4957,7 +4873,7 @@
         {
           "head": "Phase 7 — Lock it: audit loop, DESIGN.md, coverage {#phase-7}",
           "hash": "ecc2ba58",
-          "state": "2/9"
+          "state": "1/4"
         }
       ]
     }
@@ -5006,7 +4922,7 @@
       ]
     },
     {
-      "sha": null,
+      "sha": "52d9f42a7dfbe25ff03b244a15dc884e7edc4638",
       "date": "2026-11-30",
       "hash": "d1f48465",
       "sections": [
@@ -8114,71 +8030,7 @@
       ]
     },
     {
-      "sha": null,
-      "date": "2026-11-30",
-      "hash": "d826ce97",
-      "sections": [
-        {
-          "head": "Phase 1 — Plan registration & IA contract {#phase-1}",
-          "hash": "29ef13d2",
-          "state": "1/1"
-        },
-        {
-          "head": "Phase 2 — Header & desktop presentation {#phase-2}",
-          "hash": "b6561b95",
-          "state": "2/2"
-        },
-        {
-          "head": "Phase 3 — Navigation {#phase-3}",
-          "hash": "2fe91008",
-          "state": "1/1"
-        },
-        {
-          "head": "Phase 4 — Mobile {#phase-4}",
-          "hash": "7a9f7628",
-          "state": "1/1"
-        },
-        {
-          "head": "Phase 5 — Verification, fanout & hygiene {#phase-5}",
-          "hash": "2df8153c",
-          "state": "3/3"
-        }
-      ]
-    },
-    {
-      "sha": null,
-      "date": "2026-11-30",
-      "hash": "0bc5da08",
-      "sections": [
-        {
-          "head": "Phase 1 — Plan registration & IA contract {#phase-1}",
-          "hash": "29ef13d2",
-          "state": "1/1"
-        },
-        {
-          "head": "Phase 2 — Header & desktop presentation {#phase-2}",
-          "hash": "b6561b95",
-          "state": "2/2"
-        },
-        {
-          "head": "Phase 3 — Navigation {#phase-3}",
-          "hash": "2fe91008",
-          "state": "1/1"
-        },
-        {
-          "head": "Phase 4 — Mobile {#phase-4}",
-          "hash": "7a9f7628",
-          "state": "1/1"
-        },
-        {
-          "head": "Phase 5 — Verification, fanout & hygiene {#phase-5}",
-          "hash": "2df8153c",
-          "state": "3/3"
-        }
-      ]
-    },
-    {
-      "sha": null,
+      "sha": "287cce5829e3112e94420398010fbc9f32b7f2c2",
       "date": "2026-11-30",
       "hash": "f9759ce5",
       "sections": [
@@ -9160,7 +9012,7 @@
         {
           "head": "Phase 10 — Material accuracy (round 10) {#phase-10}",
           "hash": "63582ebc",
-          "state": "0/8"
+          "state": "0/7"
         }
       ]
     },
@@ -9217,7 +9069,7 @@
         {
           "head": "Phase 10 — Material accuracy (round 10) {#phase-10}",
           "hash": "cd3ff895",
-          "state": "0/9"
+          "state": "0/7"
         }
       ]
     },
@@ -9274,7 +9126,7 @@
         {
           "head": "Phase 10 — Material accuracy (round 10) {#phase-10}",
           "hash": "c8bfe574",
-          "state": "0/9"
+          "state": "0/7"
         },
         {
           "head": "Phase 11 — Optical parameter surface {#phase-11}",
@@ -9294,7 +9146,7 @@
         {
           "head": "Phase 14 — Independent eval and close {#phase-14}",
           "hash": "f6a2717a",
-          "state": "0/4"
+          "state": "0/2"
         }
       ]
     },
@@ -9351,7 +9203,7 @@
         {
           "head": "Phase 10 — Material accuracy (round 10) {#phase-10}",
           "hash": "c8bfe574",
-          "state": "0/9"
+          "state": "0/7"
         },
         {
           "head": "Phase 11 — Optical parameter surface {#phase-11}",
@@ -9371,7 +9223,7 @@
         {
           "head": "Phase 14 — Independent eval and close {#phase-14}",
           "hash": "bd28dd92",
-          "state": "0/4"
+          "state": "0/2"
         },
         {
           "head": "Phase 15 — The trace becomes the stone (owner re-anchor: \"realism, and we are not close\") {#phase-15}",
@@ -9433,7 +9285,7 @@
         {
           "head": "Phase 10 — Material accuracy (round 10) {#phase-10}",
           "hash": "c8bfe574",
-          "state": "0/9"
+          "state": "0/7"
         },
         {
           "head": "Phase 11 — Optical parameter surface {#phase-11}",
@@ -9453,7 +9305,7 @@
         {
           "head": "Phase 14 — Independent eval and close {#phase-14}",
           "hash": "bd28dd92",
-          "state": "0/4"
+          "state": "0/2"
         },
         {
           "head": "Phase 15 — The trace becomes the stone (owner re-anchor: \"realism, and we are not close\") {#phase-15}",
@@ -9515,7 +9367,7 @@
         {
           "head": "Phase 10 — Material accuracy (round 10) {#phase-10}",
           "hash": "c8bfe574",
-          "state": "0/9"
+          "state": "0/7"
         },
         {
           "head": "Phase 11 — Optical parameter surface {#phase-11}",
@@ -9535,7 +9387,7 @@
         {
           "head": "Phase 14 — Independent eval and close {#phase-14}",
           "hash": "bd28dd92",
-          "state": "0/4"
+          "state": "0/2"
         },
         {
           "head": "Phase 15 — The trace becomes the stone (owner re-anchor: \"realism, and we are not close\") {#phase-15}",
@@ -9602,7 +9454,7 @@
         {
           "head": "Phase 10 — Material accuracy (round 10) {#phase-10}",
           "hash": "c8bfe574",
-          "state": "0/9"
+          "state": "0/7"
         },
         {
           "head": "Phase 11 — Optical parameter surface {#phase-11}",
@@ -9622,7 +9474,7 @@
         {
           "head": "Phase 14 — Independent eval and close {#phase-14}",
           "hash": "bd28dd92",
-          "state": "0/4"
+          "state": "0/2"
         },
         {
           "head": "Phase 15 — The trace becomes the stone (owner re-anchor: \"realism, and we are not close\") {#phase-15}",
@@ -9689,7 +9541,7 @@
         {
           "head": "Phase 10 — Material accuracy (round 10) {#phase-10}",
           "hash": "c8bfe574",
-          "state": "0/9"
+          "state": "0/7"
         },
         {
           "head": "Phase 11 — Optical parameter surface {#phase-11}",
@@ -9709,7 +9561,7 @@
         {
           "head": "Phase 14 — Independent eval and close {#phase-14}",
           "hash": "bd28dd92",
-          "state": "0/4"
+          "state": "0/2"
         },
         {
           "head": "Phase 15 — The trace becomes the stone (owner re-anchor: \"realism, and we are not close\") {#phase-15}",
@@ -9776,7 +9628,7 @@
         {
           "head": "Phase 10 — Material accuracy (round 10) {#phase-10}",
           "hash": "c8bfe574",
-          "state": "0/9"
+          "state": "0/7"
         },
         {
           "head": "Phase 11 — Optical parameter surface {#phase-11}",
@@ -9796,7 +9648,7 @@
         {
           "head": "Phase 14 — Independent eval and close {#phase-14}",
           "hash": "bd28dd92",
-          "state": "0/4"
+          "state": "0/2"
         },
         {
           "head": "Phase 15 — The trace becomes the stone (owner re-anchor: \"realism, and we are not close\") {#phase-15}",
@@ -9863,7 +9715,7 @@
         {
           "head": "Phase 10 — Material accuracy (round 10) {#phase-10}",
           "hash": "c8bfe574",
-          "state": "0/9"
+          "state": "0/7"
         },
         {
           "head": "Phase 11 — Optical parameter surface {#phase-11}",
@@ -9883,7 +9735,7 @@
         {
           "head": "Phase 14 — Independent eval and close {#phase-14}",
           "hash": "bd28dd92",
-          "state": "0/4"
+          "state": "0/2"
         },
         {
           "head": "Phase 15 — The trace becomes the stone (owner re-anchor: \"realism, and we are not close\") {#phase-15}",
@@ -9950,7 +9802,7 @@
         {
           "head": "Phase 10 — Material accuracy (round 10) {#phase-10}",
           "hash": "c8bfe574",
-          "state": "0/9"
+          "state": "0/7"
         },
         {
           "head": "Phase 11 — Optical parameter surface {#phase-11}",
@@ -9970,7 +9822,7 @@
         {
           "head": "Phase 14 — Independent eval and close {#phase-14}",
           "hash": "bd28dd92",
-          "state": "0/4"
+          "state": "0/2"
         },
         {
           "head": "Phase 15 — The trace becomes the stone (owner re-anchor: \"realism, and we are not close\") {#phase-15}",
@@ -10037,7 +9889,7 @@
         {
           "head": "Phase 10 — Material accuracy (round 10) {#phase-10}",
           "hash": "aa45c1a6",
-          "state": "0/9"
+          "state": "0/7"
         },
         {
           "head": "Phase 11 — Optical parameter surface {#phase-11}",
@@ -10057,7 +9909,7 @@
         {
           "head": "Phase 14 — Independent eval and close {#phase-14}",
           "hash": "6fa2c744",
-          "state": "0/4"
+          "state": "0/2"
         },
         {
           "head": "Phase 15 — The trace becomes the stone (owner re-anchor: \"realism, and we are not close\") {#phase-15}",
@@ -10124,7 +9976,7 @@
         {
           "head": "Phase 10 — Material accuracy (round 10) {#phase-10}",
           "hash": "aa45c1a6",
-          "state": "0/9"
+          "state": "0/7"
         },
         {
           "head": "Phase 11 — Optical parameter surface {#phase-11}",
@@ -10144,7 +9996,7 @@
         {
           "head": "Phase 14 — Independent eval and close {#phase-14}",
           "hash": "6fa2c744",
-          "state": "0/4"
+          "state": "0/2"
         },
         {
           "head": "Phase 15 — The trace becomes the stone (owner re-anchor: \"realism, and we are not close\") {#phase-15}",
@@ -10211,7 +10063,7 @@
         {
           "head": "Phase 10 — Material accuracy (round 10) {#phase-10}",
           "hash": "aa45c1a6",
-          "state": "0/9"
+          "state": "0/7"
         },
         {
           "head": "Phase 11 — Optical parameter surface {#phase-11}",
@@ -10231,7 +10083,7 @@
         {
           "head": "Phase 14 — Independent eval and close {#phase-14}",
           "hash": "6fa2c744",
-          "state": "0/4"
+          "state": "0/2"
         },
         {
           "head": "Phase 15 — The trace becomes the stone (owner re-anchor: \"realism, and we are not close\") {#phase-15}",
@@ -10298,7 +10150,7 @@
         {
           "head": "Phase 10 — Material accuracy (round 10) {#phase-10}",
           "hash": "aa45c1a6",
-          "state": "0/9"
+          "state": "0/7"
         },
         {
           "head": "Phase 11 — Optical parameter surface {#phase-11}",
@@ -10318,7 +10170,7 @@
         {
           "head": "Phase 14 — Independent eval and close {#phase-14}",
           "hash": "6fa2c744",
-          "state": "0/4"
+          "state": "0/2"
         },
         {
           "head": "Phase 15 — The trace becomes the stone (owner re-anchor: \"realism, and we are not close\") {#phase-15}",
@@ -10385,7 +10237,7 @@
         {
           "head": "Phase 10 — Material accuracy (round 10) {#phase-10}",
           "hash": "aa45c1a6",
-          "state": "0/9"
+          "state": "0/7"
         },
         {
           "head": "Phase 11 — Optical parameter surface {#phase-11}",
@@ -10405,7 +10257,7 @@
         {
           "head": "Phase 14 — Independent eval and close {#phase-14}",
           "hash": "6fa2c744",
-          "state": "0/4"
+          "state": "0/2"
         },
         {
           "head": "Phase 15 — The trace becomes the stone (owner re-anchor: \"realism, and we are not close\") {#phase-15}",
@@ -10472,7 +10324,7 @@
         {
           "head": "Phase 10 — Material accuracy (round 10) {#phase-10}",
           "hash": "aa45c1a6",
-          "state": "0/9"
+          "state": "0/7"
         },
         {
           "head": "Phase 11 — Optical parameter surface {#phase-11}",
@@ -10492,7 +10344,7 @@
         {
           "head": "Phase 14 — Independent eval and close {#phase-14}",
           "hash": "6fa2c744",
-          "state": "0/4"
+          "state": "0/2"
         },
         {
           "head": "Phase 15 — The trace becomes the stone (owner re-anchor: \"realism, and we are not close\") {#phase-15}",
@@ -10559,7 +10411,7 @@
         {
           "head": "Phase 10 — Material accuracy (round 10) {#phase-10}",
           "hash": "aa45c1a6",
-          "state": "0/9"
+          "state": "0/7"
         },
         {
           "head": "Phase 11 — Optical parameter surface {#phase-11}",
@@ -10579,7 +10431,7 @@
         {
           "head": "Phase 14 — Independent eval and close {#phase-14}",
           "hash": "6fa2c744",
-          "state": "0/4"
+          "state": "0/2"
         },
         {
           "head": "Phase 15 — The trace becomes the stone (owner re-anchor: \"realism, and we are not close\") {#phase-15}",
@@ -10646,7 +10498,7 @@
         {
           "head": "Phase 10 — Material accuracy (round 10) {#phase-10}",
           "hash": "aa45c1a6",
-          "state": "0/9"
+          "state": "0/7"
         },
         {
           "head": "Phase 11 — Optical parameter surface {#phase-11}",
@@ -10666,7 +10518,7 @@
         {
           "head": "Phase 14 — Independent eval and close {#phase-14}",
           "hash": "6fa2c744",
-          "state": "0/4"
+          "state": "0/2"
         },
         {
           "head": "Phase 15 — The trace becomes the stone (owner re-anchor: \"realism, and we are not close\") {#phase-15}",
@@ -10733,7 +10585,7 @@
         {
           "head": "Phase 10 — Material accuracy (round 10) {#phase-10}",
           "hash": "aa45c1a6",
-          "state": "0/9"
+          "state": "0/7"
         },
         {
           "head": "Phase 11 — Optical parameter surface {#phase-11}",
@@ -10753,7 +10605,7 @@
         {
           "head": "Phase 14 — Independent eval and close {#phase-14}",
           "hash": "6fa2c744",
-          "state": "0/4"
+          "state": "0/2"
         },
         {
           "head": "Phase 15 — The trace becomes the stone (owner re-anchor: \"realism, and we are not close\") {#phase-15}",
@@ -10820,7 +10672,7 @@
         {
           "head": "Phase 10 — Material accuracy (round 10) {#phase-10}",
           "hash": "aa45c1a6",
-          "state": "0/9"
+          "state": "0/7"
         },
         {
           "head": "Phase 11 — Optical parameter surface {#phase-11}",
@@ -10840,7 +10692,7 @@
         {
           "head": "Phase 14 — Independent eval and close {#phase-14}",
           "hash": "6fa2c744",
-          "state": "0/4"
+          "state": "0/2"
         },
         {
           "head": "Phase 15 — The trace becomes the stone (owner re-anchor: \"realism, and we are not close\") {#phase-15}",
@@ -10907,7 +10759,7 @@
         {
           "head": "Phase 10 — Material accuracy (round 10) {#phase-10}",
           "hash": "aa45c1a6",
-          "state": "0/9"
+          "state": "0/7"
         },
         {
           "head": "Phase 11 — Optical parameter surface {#phase-11}",
@@ -10927,7 +10779,7 @@
         {
           "head": "Phase 14 — Independent eval and close {#phase-14}",
           "hash": "6fa2c744",
-          "state": "0/4"
+          "state": "0/2"
         },
         {
           "head": "Phase 15 — The trace becomes the stone (owner re-anchor: \"realism, and we are not close\") {#phase-15}",
@@ -10994,7 +10846,7 @@
         {
           "head": "Phase 10 — Material accuracy (round 10) {#phase-10}",
           "hash": "aa45c1a6",
-          "state": "0/9"
+          "state": "0/7"
         },
         {
           "head": "Phase 11 — Optical parameter surface {#phase-11}",
@@ -11014,7 +10866,7 @@
         {
           "head": "Phase 14 — Independent eval and close {#phase-14}",
           "hash": "6fa2c744",
-          "state": "0/4"
+          "state": "0/2"
         },
         {
           "head": "Phase 15 — The trace becomes the stone (owner re-anchor: \"realism, and we are not close\") {#phase-15}",
@@ -11081,7 +10933,7 @@
         {
           "head": "Phase 10 — Material accuracy (round 10) {#phase-10}",
           "hash": "aa45c1a6",
-          "state": "0/9"
+          "state": "0/7"
         },
         {
           "head": "Phase 11 — Optical parameter surface {#phase-11}",
@@ -11101,7 +10953,7 @@
         {
           "head": "Phase 14 — Independent eval and close {#phase-14}",
           "hash": "6fa2c744",
-          "state": "0/4"
+          "state": "0/2"
         },
         {
           "head": "Phase 15 — The trace becomes the stone (owner re-anchor: \"realism, and we are not close\") {#phase-15}",
@@ -11168,7 +11020,7 @@
         {
           "head": "Phase 10 — Material accuracy (round 10) {#phase-10}",
           "hash": "aa45c1a6",
-          "state": "0/9"
+          "state": "0/7"
         },
         {
           "head": "Phase 11 — Optical parameter surface {#phase-11}",
@@ -11188,7 +11040,7 @@
         {
           "head": "Phase 14 — Independent eval and close {#phase-14}",
           "hash": "6fa2c744",
-          "state": "0/4"
+          "state": "0/2"
         },
         {
           "head": "Phase 15 — The trace becomes the stone (owner re-anchor: \"realism, and we are not close\") {#phase-15}",
@@ -11488,514 +11340,6 @@
       ]
     },
     {
-      "sha": null,
-      "date": "2026-10-31",
-      "hash": "9b5c9b86",
-      "sections": [
-        {
-          "head": "Phase 1 — Baseline re-score before touching anything {#phase-1}",
-          "hash": "4ed1834c",
-          "state": "0/1"
-        },
-        {
-          "head": "Phase 2 — True dispersion (matches real-world gem physics) {#phase-2}",
-          "hash": "728862fd",
-          "state": "0/2"
-        },
-        {
-          "head": "Phase 3 — Caustics + shadow read as emitted BY the gem {#phase-3}",
-          "hash": "5426c2c8",
-          "state": "0/2"
-        },
-        {
-          "head": "Phase 4 — Transmission depth + interior see-through (the big ceiling) {#phase-4}",
-          "hash": "1fb3818e",
-          "state": "0/2"
-        },
-        {
-          "head": "Phase 5 — Light fixture becomes visible (the \"no light source read\") {#phase-5}",
-          "hash": "22fd7bcf",
-          "state": "0/2"
-        },
-        {
-          "head": "Phase 6 — Loop harness {#phase-6}",
-          "hash": "ec414639",
-          "state": "0/1"
-        },
-        {
-          "head": "Phase 7 — Real optics rework (round 3, user-authorized escalation) {#phase-7}",
-          "hash": "6c42a661",
-          "state": "0/4"
-        }
-      ]
-    },
-    {
-      "sha": null,
-      "date": "2026-11-05",
-      "hash": "e5d04e47",
-      "sections": [
-        {
-          "head": "Phase 1 — Baseline re-score before touching anything {#phase-1}",
-          "hash": "9984b4d0",
-          "state": "0/1"
-        },
-        {
-          "head": "Phase 2 — True dispersion (matches real-world gem physics) {#phase-2}",
-          "hash": "728862fd",
-          "state": "0/2"
-        },
-        {
-          "head": "Phase 3 — Caustics + shadow read as emitted BY the gem {#phase-3}",
-          "hash": "5426c2c8",
-          "state": "0/2"
-        },
-        {
-          "head": "Phase 4 — Transmission depth + interior see-through (the big ceiling) {#phase-4}",
-          "hash": "1fb3818e",
-          "state": "0/2"
-        },
-        {
-          "head": "Phase 5 — Light fixture becomes visible (the \"no light source read\") {#phase-5}",
-          "hash": "22fd7bcf",
-          "state": "0/2"
-        },
-        {
-          "head": "Phase 6 — Loop harness {#phase-6}",
-          "hash": "ec414639",
-          "state": "0/1"
-        },
-        {
-          "head": "Phase 7 — Real optics rework (round 3, user-authorized escalation) {#phase-7}",
-          "hash": "6c42a661",
-          "state": "0/4"
-        },
-        {
-          "head": "Phase 8 — Photo-anchored realism (round 6, user re-anchored) {#phase-8}",
-          "hash": "c8059889",
-          "state": "0/3"
-        },
-        {
-          "head": "Phase 9 — Internal-pattern aberration (round 7, owner re-opened) {#phase-9}",
-          "hash": "c8b87a86",
-          "state": "1/3"
-        }
-      ]
-    },
-    {
-      "sha": null,
-      "date": "2026-11-05",
-      "hash": "3df2bd66",
-      "sections": [
-        {
-          "head": "Phase 1 — Baseline re-score before touching anything {#phase-1}",
-          "hash": "9984b4d0",
-          "state": "0/1"
-        },
-        {
-          "head": "Phase 2 — True dispersion (matches real-world gem physics) {#phase-2}",
-          "hash": "728862fd",
-          "state": "0/2"
-        },
-        {
-          "head": "Phase 3 — Caustics + shadow read as emitted BY the gem {#phase-3}",
-          "hash": "5426c2c8",
-          "state": "0/2"
-        },
-        {
-          "head": "Phase 4 — Transmission depth + interior see-through (the big ceiling) {#phase-4}",
-          "hash": "1fb3818e",
-          "state": "0/2"
-        },
-        {
-          "head": "Phase 5 — Light fixture becomes visible (the \"no light source read\") {#phase-5}",
-          "hash": "22fd7bcf",
-          "state": "0/2"
-        },
-        {
-          "head": "Phase 6 — Loop harness {#phase-6}",
-          "hash": "ec414639",
-          "state": "0/1"
-        },
-        {
-          "head": "Phase 7 — Real optics rework (round 3, user-authorized escalation) {#phase-7}",
-          "hash": "6c42a661",
-          "state": "0/4"
-        },
-        {
-          "head": "Phase 8 — Photo-anchored realism (round 6, user re-anchored) {#phase-8}",
-          "hash": "c8059889",
-          "state": "0/3"
-        },
-        {
-          "head": "Phase 9 — Internal-pattern aberration (round 7, owner re-opened) {#phase-9}",
-          "hash": "0956f787",
-          "state": "1/3"
-        }
-      ]
-    },
-    {
-      "sha": null,
-      "date": "2026-11-05",
-      "hash": "9239fe34",
-      "sections": [
-        {
-          "head": "Phase 1 — Baseline re-score before touching anything {#phase-1}",
-          "hash": "9984b4d0",
-          "state": "0/1"
-        },
-        {
-          "head": "Phase 2 — True dispersion (matches real-world gem physics) {#phase-2}",
-          "hash": "728862fd",
-          "state": "0/2"
-        },
-        {
-          "head": "Phase 3 — Caustics + shadow read as emitted BY the gem {#phase-3}",
-          "hash": "5426c2c8",
-          "state": "0/2"
-        },
-        {
-          "head": "Phase 4 — Transmission depth + interior see-through (the big ceiling) {#phase-4}",
-          "hash": "1fb3818e",
-          "state": "0/2"
-        },
-        {
-          "head": "Phase 5 — Light fixture becomes visible (the \"no light source read\") {#phase-5}",
-          "hash": "22fd7bcf",
-          "state": "0/2"
-        },
-        {
-          "head": "Phase 6 — Loop harness {#phase-6}",
-          "hash": "ec414639",
-          "state": "0/1"
-        },
-        {
-          "head": "Phase 7 — Real optics rework (round 3, user-authorized escalation) {#phase-7}",
-          "hash": "6c42a661",
-          "state": "0/4"
-        },
-        {
-          "head": "Phase 8 — Photo-anchored realism (round 6, user re-anchored) {#phase-8}",
-          "hash": "c8059889",
-          "state": "0/3"
-        },
-        {
-          "head": "Phase 9 — Internal-pattern aberration (round 7, owner re-opened) {#phase-9}",
-          "hash": "8d235b3b",
-          "state": "1/3"
-        }
-      ]
-    },
-    {
-      "sha": null,
-      "date": "2026-11-05",
-      "hash": "f117e3a7",
-      "sections": [
-        {
-          "head": "Phase 1 — Baseline re-score before touching anything {#phase-1}",
-          "hash": "9984b4d0",
-          "state": "0/1"
-        },
-        {
-          "head": "Phase 2 — True dispersion (matches real-world gem physics) {#phase-2}",
-          "hash": "728862fd",
-          "state": "0/2"
-        },
-        {
-          "head": "Phase 3 — Caustics + shadow read as emitted BY the gem {#phase-3}",
-          "hash": "5426c2c8",
-          "state": "0/2"
-        },
-        {
-          "head": "Phase 4 — Transmission depth + interior see-through (the big ceiling) {#phase-4}",
-          "hash": "1fb3818e",
-          "state": "0/2"
-        },
-        {
-          "head": "Phase 5 — Light fixture becomes visible (the \"no light source read\") {#phase-5}",
-          "hash": "22fd7bcf",
-          "state": "0/2"
-        },
-        {
-          "head": "Phase 6 — Loop harness {#phase-6}",
-          "hash": "ec414639",
-          "state": "0/1"
-        },
-        {
-          "head": "Phase 7 — Real optics rework (round 3, user-authorized escalation) {#phase-7}",
-          "hash": "6c42a661",
-          "state": "0/4"
-        },
-        {
-          "head": "Phase 8 — Photo-anchored realism (round 6, user re-anchored) {#phase-8}",
-          "hash": "c8059889",
-          "state": "0/3"
-        },
-        {
-          "head": "Phase 9 — Internal-pattern aberration (round 7, owner re-opened) {#phase-9}",
-          "hash": "be33a336",
-          "state": "1/3"
-        }
-      ]
-    },
-    {
-      "sha": null,
-      "date": "2026-11-05",
-      "hash": "3bd503cd",
-      "sections": [
-        {
-          "head": "Phase 1 — Baseline re-score before touching anything {#phase-1}",
-          "hash": "9984b4d0",
-          "state": "0/1"
-        },
-        {
-          "head": "Phase 2 — True dispersion (matches real-world gem physics) {#phase-2}",
-          "hash": "728862fd",
-          "state": "0/2"
-        },
-        {
-          "head": "Phase 3 — Caustics + shadow read as emitted BY the gem {#phase-3}",
-          "hash": "5426c2c8",
-          "state": "0/2"
-        },
-        {
-          "head": "Phase 4 — Transmission depth + interior see-through (the big ceiling) {#phase-4}",
-          "hash": "1fb3818e",
-          "state": "0/2"
-        },
-        {
-          "head": "Phase 5 — Light fixture becomes visible (the \"no light source read\") {#phase-5}",
-          "hash": "22fd7bcf",
-          "state": "0/2"
-        },
-        {
-          "head": "Phase 6 — Loop harness {#phase-6}",
-          "hash": "ec414639",
-          "state": "0/1"
-        },
-        {
-          "head": "Phase 7 — Real optics rework (round 3, user-authorized escalation) {#phase-7}",
-          "hash": "6c42a661",
-          "state": "0/4"
-        },
-        {
-          "head": "Phase 8 — Photo-anchored realism (round 6, user re-anchored) {#phase-8}",
-          "hash": "c8059889",
-          "state": "0/3"
-        },
-        {
-          "head": "Phase 9 — Internal-pattern aberration (round 7, owner re-opened) {#phase-9}",
-          "hash": "31804a86",
-          "state": "1/3"
-        }
-      ]
-    },
-    {
-      "sha": null,
-      "date": "2026-11-10",
-      "hash": "86402ff7",
-      "sections": [
-        {
-          "head": "Phase 1 — Baseline re-score before touching anything {#phase-1}",
-          "hash": "16450ae5",
-          "state": "1/1"
-        },
-        {
-          "head": "Phase 2 — True dispersion (matches real-world gem physics) {#phase-2} ✗ CANCELLED",
-          "hash": "d55c2185",
-          "state": "0/2"
-        },
-        {
-          "head": "Phase 3 — Caustics + shadow read as emitted BY the gem {#phase-3} ✗ CANCELLED",
-          "hash": "d27c83e8",
-          "state": "0/2"
-        },
-        {
-          "head": "Phase 4 — Transmission depth + interior see-through (the big ceiling) {#phase-4} ✗ CANCELLED",
-          "hash": "eb020e9c",
-          "state": "0/2"
-        },
-        {
-          "head": "Phase 5 — Light fixture becomes visible (the \"no light source read\") {#phase-5} ✗ CANCELLED",
-          "hash": "91725be9",
-          "state": "0/2"
-        },
-        {
-          "head": "Phase 6 — Loop harness {#phase-6} ✗ CANCELLED",
-          "hash": "a9b64546",
-          "state": "0/1"
-        },
-        {
-          "head": "Phase 7 — Real optics rework (round 3, user-authorized escalation) {#phase-7}",
-          "hash": "95d87400",
-          "state": "3/4"
-        },
-        {
-          "head": "Phase 8 — Photo-anchored realism (round 6, user re-anchored) {#phase-8}",
-          "hash": "c182c52d",
-          "state": "1/3"
-        },
-        {
-          "head": "Phase 9 — Internal-pattern aberration (round 7, owner re-opened) {#phase-9}",
-          "hash": "95c6f454",
-          "state": "2/3"
-        },
-        {
-          "head": "Phase 10 — Material accuracy (round 10) {#phase-10}",
-          "hash": "4117d402",
-          "state": "2/7"
-        },
-        {
-          "head": "Phase 11 — Optical parameter surface {#phase-11}",
-          "hash": "09e793d8",
-          "state": "3/3"
-        },
-        {
-          "head": "Phase 12 — Ray-traced interior: spectral trace, bounce budget, glint {#phase-12}",
-          "hash": "eb7edf9f",
-          "state": "0/2"
-        },
-        {
-          "head": "Phase 13 — Traced caustics on the same optics {#phase-13}",
-          "hash": "fa206e11",
-          "state": "0/1"
-        },
-        {
-          "head": "Phase 14 — Independent eval and close {#phase-14}",
-          "hash": "289a3fa1",
-          "state": "0/2"
-        },
-        {
-          "head": "Phase 15 — The trace becomes the stone (owner re-anchor: \"realism, and we are not close\") {#phase-15}",
-          "hash": "4cc2b5f8",
-          "state": "2/3"
-        },
-        {
-          "head": "Phase 16 — Material and realism (round 16, owner re-anchor: black internal reflection) {#phase-16}",
-          "hash": "6738cbfa",
-          "state": "1/7"
-        },
-        {
-          "head": "Phase 17 — Round 19: frozen gates, dynamic range, tonal continuity {#phase-17} {#round-19}",
-          "hash": "951c916b",
-          "state": "3/11"
-        }
-      ]
-    },
-    {
-      "sha": null,
-      "date": "2026-11-10",
-      "hash": "07102543",
-      "sections": [
-        {
-          "head": "Phase 1 — Baseline re-score before touching anything {#phase-1}",
-          "hash": "16450ae5",
-          "state": "1/1"
-        },
-        {
-          "head": "Phase 2 — Superseded early directions (Phases 2–6, all cancelled) {#phase-2} {#phase-3} {#phase-4} {#phase-5} {#phase-6} ✗ CANCELLED",
-          "hash": "75037e7c",
-          "state": "0/9"
-        },
-        {
-          "head": "Phase 7 — Real optics rework (round 3, user-authorized escalation) {#phase-7}",
-          "hash": "95d87400",
-          "state": "3/4"
-        },
-        {
-          "head": "Phase 9 — Internal-pattern aberration (round 7, owner re-opened) {#phase-9}",
-          "hash": "95c6f454",
-          "state": "2/3"
-        },
-        {
-          "head": "Phase 10 — Material accuracy (round 10) {#phase-10}",
-          "hash": "e93b211b",
-          "state": "3/10"
-        },
-        {
-          "head": "Phase 11 — Optical parameter surface {#phase-11}",
-          "hash": "09e793d8",
-          "state": "3/3"
-        },
-        {
-          "head": "Phase 12 — Parked trace-optics + verification (Phases 12–14) {#phase-12} {#phase-13} {#phase-14} ⌛ PARKED",
-          "hash": "e9f7ed97",
-          "state": "0/5"
-        },
-        {
-          "head": "Phase 15 — The trace becomes the stone (owner re-anchor: \"realism, and we are not close\") {#phase-15}",
-          "hash": "4cc2b5f8",
-          "state": "2/3"
-        },
-        {
-          "head": "Phase 16 — Material and realism (round 16, owner re-anchor: black internal reflection) {#phase-16}",
-          "hash": "6738cbfa",
-          "state": "1/7"
-        },
-        {
-          "head": "Phase 17 — Round 19: frozen gates, dynamic range, tonal continuity {#phase-17} {#round-19}",
-          "hash": "951c916b",
-          "state": "3/11"
-        }
-      ]
-    },
-    {
-      "sha": null,
-      "date": "2026-11-15",
-      "hash": "d077e09d",
-      "sections": [
-        {
-          "head": "Phase 1 — Baseline re-score before touching anything {#phase-1}",
-          "hash": "16450ae5",
-          "state": "1/1"
-        },
-        {
-          "head": "Phase 2 — Superseded early directions (Phases 2–6, all cancelled) {#phase-2} {#phase-3} {#phase-4} {#phase-5} {#phase-6} ✗ CANCELLED",
-          "hash": "0430e1f5",
-          "state": "0/9"
-        },
-        {
-          "head": "Phase 3 — Real optics rework (round 3, user-authorized escalation) {#phase-7}",
-          "hash": "332f3757",
-          "state": "3/4"
-        },
-        {
-          "head": "Phase 4 — Internal-pattern aberration (round 7, owner re-opened) {#phase-9}",
-          "hash": "74f7c989",
-          "state": "2/3"
-        },
-        {
-          "head": "Phase 5 — Material accuracy (round 10) {#phase-10}",
-          "hash": "5f0c4b72",
-          "state": "3/10"
-        },
-        {
-          "head": "Phase 6 — Optical parameter surface {#phase-11}",
-          "hash": "218e36bc",
-          "state": "3/3"
-        },
-        {
-          "head": "Phase 7 — Parked trace-optics + verification (former Phases 12–14) {#phase-12} {#phase-13} {#phase-14} ⌛ PARKED",
-          "hash": "9fd862d1",
-          "state": "0/5"
-        },
-        {
-          "head": "Phase 8 — The trace becomes the stone (owner re-anchor: \"realism, and we are not close\") {#phase-15}",
-          "hash": "487978ed",
-          "state": "2/3"
-        },
-        {
-          "head": "Phase 9 — Material and realism (round 16, owner re-anchor: black internal reflection) {#phase-16}",
-          "hash": "9cb2d7a2",
-          "state": "1/7"
-        },
-        {
-          "head": "Phase 10 — Round 19: frozen gates, dynamic range, tonal continuity {#phase-17} {#round-19}",
-          "hash": "3e60b1ad",
-          "state": "3/12"
-        }
-      ]
-    },
-    {
       "sha": "78fc6b28c2455e27c921039297f8834d63cb5544",
       "date": "2026-11-16",
       "hash": "094c00bd",
@@ -12053,932 +11397,7 @@
       ]
     },
     {
-      "sha": null,
-      "date": "2026-11-16",
-      "hash": "0fa52ea0",
-      "sections": [
-        {
-          "head": "Phase 1 — Baseline re-score before touching anything {#phase-1}",
-          "hash": "44593d69",
-          "state": "1/1"
-        },
-        {
-          "head": "Phase 2 — Superseded early directions (Phases 2–6, all cancelled) {#phase-2} {#phase-3} {#phase-4} {#phase-5} {#phase-6} ✗ CANCELLED",
-          "hash": "0430e1f5",
-          "state": "0/9"
-        },
-        {
-          "head": "Phase 3 — Real optics rework (round 3, user-authorized escalation) {#phase-7}",
-          "hash": "ff68be48",
-          "state": "3/4"
-        },
-        {
-          "head": "Phase 4 — Internal-pattern aberration (round 7, owner re-opened) {#phase-9}",
-          "hash": "32256ecf",
-          "state": "2/3"
-        },
-        {
-          "head": "Phase 5 — Material accuracy (round 10) {#phase-10}",
-          "hash": "80b0d23f",
-          "state": "3/10"
-        },
-        {
-          "head": "Phase 6 — Optical parameter surface {#phase-11}",
-          "hash": "b87cb355",
-          "state": "3/3"
-        },
-        {
-          "head": "Phase 7 — Parked trace-optics + verification (former Phases 12–14) {#phase-12} {#phase-13} {#phase-14} ⌛ PARKED",
-          "hash": "9fd862d1",
-          "state": "0/5"
-        },
-        {
-          "head": "Phase 8 — The trace becomes the stone (owner re-anchor: \"realism, and we are not close\") {#phase-15}",
-          "hash": "fd65c5fa",
-          "state": "2/3"
-        },
-        {
-          "head": "Phase 9 — Material and realism (round 16, owner re-anchor: black internal reflection) {#phase-16}",
-          "hash": "2dd0b9f2",
-          "state": "1/7"
-        },
-        {
-          "head": "Phase 10 — Round 19: frozen gates, dynamic range, tonal continuity {#phase-17} {#round-19}",
-          "hash": "91e5f73d",
-          "state": "3/12"
-        }
-      ]
-    },
-    {
-      "sha": null,
-      "date": "2026-11-17",
-      "hash": "d05c0767",
-      "sections": [
-        {
-          "head": "Phase 1 — Baseline re-score before touching anything {#phase-1}",
-          "hash": "44593d69",
-          "state": "1/1"
-        },
-        {
-          "head": "Phase 2 — Superseded early directions (Phases 2–6, all cancelled) {#phase-2} {#phase-3} {#phase-4} {#phase-5} {#phase-6} ✗ CANCELLED",
-          "hash": "0430e1f5",
-          "state": "0/9"
-        },
-        {
-          "head": "Phase 3 — Real optics rework (round 3, user-authorized escalation) {#phase-7}",
-          "hash": "ff68be48",
-          "state": "3/4"
-        },
-        {
-          "head": "Phase 4 — Internal-pattern aberration (round 7, owner re-opened) {#phase-9}",
-          "hash": "32256ecf",
-          "state": "2/3"
-        },
-        {
-          "head": "Phase 5 — Material accuracy (round 10) {#phase-10}",
-          "hash": "80b0d23f",
-          "state": "3/10"
-        },
-        {
-          "head": "Phase 6 — Optical parameter surface {#phase-11}",
-          "hash": "b87cb355",
-          "state": "3/3"
-        },
-        {
-          "head": "Phase 7 — Parked trace-optics + verification (former Phases 12–14) {#phase-12} {#phase-13} {#phase-14} ⌛ PARKED",
-          "hash": "9fd862d1",
-          "state": "0/5"
-        },
-        {
-          "head": "Phase 8 — The trace becomes the stone (owner re-anchor: \"realism, and we are not close\") {#phase-15}",
-          "hash": "fd65c5fa",
-          "state": "2/3"
-        },
-        {
-          "head": "Phase 9 — Material and realism (round 16, owner re-anchor: black internal reflection) {#phase-16}",
-          "hash": "2dd0b9f2",
-          "state": "1/7"
-        },
-        {
-          "head": "Phase 10 — Round 19: frozen gates, dynamic range, tonal continuity {#phase-17} {#round-19}",
-          "hash": "e88b5710",
-          "state": "3/12"
-        },
-        {
-          "head": "Phase 11 — Mobile Chrome parity: same stone, phone frame budget {#phase-18}",
-          "hash": "1e3bd582",
-          "state": "2/5"
-        }
-      ]
-    },
-    {
-      "sha": null,
-      "date": "2026-11-17",
-      "hash": "b7bf3cc7",
-      "sections": [
-        {
-          "head": "Phase 1 — Baseline re-score before touching anything {#phase-1}",
-          "hash": "44593d69",
-          "state": "1/1"
-        },
-        {
-          "head": "Phase 2 — Superseded early directions (Phases 2–6, all cancelled) {#phase-2} {#phase-3} {#phase-4} {#phase-5} {#phase-6} ✗ CANCELLED",
-          "hash": "0430e1f5",
-          "state": "0/9"
-        },
-        {
-          "head": "Phase 3 — Real optics rework (round 3, user-authorized escalation) {#phase-7}",
-          "hash": "ff68be48",
-          "state": "3/4"
-        },
-        {
-          "head": "Phase 4 — Internal-pattern aberration (round 7, owner re-opened) {#phase-9}",
-          "hash": "32256ecf",
-          "state": "2/3"
-        },
-        {
-          "head": "Phase 5 — Material accuracy (round 10) {#phase-10}",
-          "hash": "80b0d23f",
-          "state": "3/10"
-        },
-        {
-          "head": "Phase 6 — Optical parameter surface {#phase-11}",
-          "hash": "b87cb355",
-          "state": "3/3"
-        },
-        {
-          "head": "Phase 7 — Parked trace-optics + verification (former Phases 12–14) {#phase-12} {#phase-13} {#phase-14} ⌛ PARKED",
-          "hash": "9fd862d1",
-          "state": "0/5"
-        },
-        {
-          "head": "Phase 8 — The trace becomes the stone (owner re-anchor: \"realism, and we are not close\") {#phase-15}",
-          "hash": "fd65c5fa",
-          "state": "2/3"
-        },
-        {
-          "head": "Phase 9 — Material and realism (round 16, owner re-anchor: black internal reflection) {#phase-16}",
-          "hash": "2dd0b9f2",
-          "state": "1/7"
-        },
-        {
-          "head": "Phase 10 — Round 19: frozen gates, dynamic range, tonal continuity {#phase-17} {#round-19}",
-          "hash": "89f75cc5",
-          "state": "3/12"
-        },
-        {
-          "head": "Phase 11 — Mobile Chrome parity: same stone, phone frame budget {#phase-18}",
-          "hash": "06c04cd5",
-          "state": "3/5"
-        }
-      ]
-    },
-    {
-      "sha": null,
-      "date": "2026-11-17",
-      "hash": "512da63d",
-      "sections": [
-        {
-          "head": "Phase 1 — Baseline re-score before touching anything {#phase-1}",
-          "hash": "44593d69",
-          "state": "1/1"
-        },
-        {
-          "head": "Phase 2 — Superseded early directions (Phases 2–6, all cancelled) {#phase-2} {#phase-3} {#phase-4} {#phase-5} {#phase-6} ✗ CANCELLED",
-          "hash": "0430e1f5",
-          "state": "0/9"
-        },
-        {
-          "head": "Phase 3 — Real optics rework (round 3, user-authorized escalation) {#phase-7}",
-          "hash": "ff68be48",
-          "state": "3/4"
-        },
-        {
-          "head": "Phase 4 — Internal-pattern aberration (round 7, owner re-opened) {#phase-9}",
-          "hash": "32256ecf",
-          "state": "2/3"
-        },
-        {
-          "head": "Phase 5 — Material accuracy (round 10) {#phase-10}",
-          "hash": "80b0d23f",
-          "state": "3/10"
-        },
-        {
-          "head": "Phase 6 — Optical parameter surface {#phase-11}",
-          "hash": "b87cb355",
-          "state": "3/3"
-        },
-        {
-          "head": "Phase 7 — Parked trace-optics + verification (former Phases 12–14) {#phase-12} {#phase-13} {#phase-14} ⌛ PARKED",
-          "hash": "9fd862d1",
-          "state": "0/5"
-        },
-        {
-          "head": "Phase 8 — The trace becomes the stone (owner re-anchor: \"realism, and we are not close\") {#phase-15}",
-          "hash": "fd65c5fa",
-          "state": "2/3"
-        },
-        {
-          "head": "Phase 9 — Material and realism (round 16, owner re-anchor: black internal reflection) {#phase-16}",
-          "hash": "2dd0b9f2",
-          "state": "1/7"
-        },
-        {
-          "head": "Phase 10 — Round 19: frozen gates, dynamic range, tonal continuity {#phase-17} {#round-19}",
-          "hash": "f2de35d9",
-          "state": "3/12"
-        },
-        {
-          "head": "Phase 11 — Mobile Chrome parity: same stone, phone frame budget {#phase-18}",
-          "hash": "338844ff",
-          "state": "4/5"
-        }
-      ]
-    },
-    {
-      "sha": null,
-      "date": "2026-11-17",
-      "hash": "6bf0c835",
-      "sections": [
-        {
-          "head": "Phase 1 — Baseline re-score before touching anything {#phase-1}",
-          "hash": "44593d69",
-          "state": "1/1"
-        },
-        {
-          "head": "Phase 2 — Superseded early directions (Phases 2–6, all cancelled) {#phase-2} {#phase-3} {#phase-4} {#phase-5} {#phase-6} ✗ CANCELLED",
-          "hash": "0430e1f5",
-          "state": "0/9"
-        },
-        {
-          "head": "Phase 3 — Real optics rework (round 3, user-authorized escalation) {#phase-7}",
-          "hash": "ff68be48",
-          "state": "3/4"
-        },
-        {
-          "head": "Phase 4 — Internal-pattern aberration (round 7, owner re-opened) {#phase-9}",
-          "hash": "32256ecf",
-          "state": "2/3"
-        },
-        {
-          "head": "Phase 5 — Material accuracy (round 10) {#phase-10}",
-          "hash": "80b0d23f",
-          "state": "3/10"
-        },
-        {
-          "head": "Phase 6 — Optical parameter surface {#phase-11}",
-          "hash": "b87cb355",
-          "state": "3/3"
-        },
-        {
-          "head": "Phase 7 — Parked trace-optics + verification (former Phases 12–14) {#phase-12} {#phase-13} {#phase-14} ⌛ PARKED",
-          "hash": "9fd862d1",
-          "state": "0/5"
-        },
-        {
-          "head": "Phase 8 — The trace becomes the stone (owner re-anchor: \"realism, and we are not close\") {#phase-15}",
-          "hash": "fd65c5fa",
-          "state": "2/3"
-        },
-        {
-          "head": "Phase 9 — Material and realism (round 16, owner re-anchor: black internal reflection) {#phase-16}",
-          "hash": "2dd0b9f2",
-          "state": "1/7"
-        },
-        {
-          "head": "Phase 10 — Round 19: frozen gates, dynamic range, tonal continuity {#phase-17} {#round-19}",
-          "hash": "d54fdf42",
-          "state": "3/12"
-        },
-        {
-          "head": "Phase 11 — Mobile Chrome parity: same stone, phone frame budget {#phase-18}",
-          "hash": "f90af77c",
-          "state": "3/5"
-        }
-      ]
-    },
-    {
-      "sha": null,
-      "date": "2026-11-17",
-      "hash": "9d01b83d",
-      "sections": [
-        {
-          "head": "Phase 1 — Baseline re-score before touching anything {#phase-1}",
-          "hash": "44593d69",
-          "state": "1/1"
-        },
-        {
-          "head": "Phase 2 — Superseded early directions (Phases 2–6, all cancelled) {#phase-2} {#phase-3} {#phase-4} {#phase-5} {#phase-6} ✗ CANCELLED",
-          "hash": "0430e1f5",
-          "state": "0/9"
-        },
-        {
-          "head": "Phase 3 — Real optics rework (round 3, user-authorized escalation) {#phase-7}",
-          "hash": "ff68be48",
-          "state": "3/4"
-        },
-        {
-          "head": "Phase 4 — Internal-pattern aberration (round 7, owner re-opened) {#phase-9}",
-          "hash": "32256ecf",
-          "state": "2/3"
-        },
-        {
-          "head": "Phase 5 — Material accuracy (round 10) {#phase-10}",
-          "hash": "80b0d23f",
-          "state": "3/10"
-        },
-        {
-          "head": "Phase 6 — Optical parameter surface {#phase-11}",
-          "hash": "b87cb355",
-          "state": "3/3"
-        },
-        {
-          "head": "Phase 7 — Parked trace-optics + verification (former Phases 12–14) {#phase-12} {#phase-13} {#phase-14} ⌛ PARKED",
-          "hash": "9fd862d1",
-          "state": "0/5"
-        },
-        {
-          "head": "Phase 8 — The trace becomes the stone (owner re-anchor: \"realism, and we are not close\") {#phase-15}",
-          "hash": "fd65c5fa",
-          "state": "2/3"
-        },
-        {
-          "head": "Phase 9 — Material and realism (round 16, owner re-anchor: black internal reflection) {#phase-16}",
-          "hash": "2dd0b9f2",
-          "state": "1/7"
-        },
-        {
-          "head": "Phase 10 — Round 19: frozen gates, dynamic range, tonal continuity {#phase-17} {#round-19}",
-          "hash": "1cb3fa32",
-          "state": "3/12"
-        },
-        {
-          "head": "Phase 11 — Mobile Chrome parity: same stone, phone frame budget {#phase-18}",
-          "hash": "e4ea594c",
-          "state": "3/5"
-        }
-      ]
-    },
-    {
-      "sha": null,
-      "date": "2026-11-18",
-      "hash": "a14db4f6",
-      "sections": [
-        {
-          "head": "Phase 1 — Baseline re-score before touching anything {#phase-1}",
-          "hash": "44593d69",
-          "state": "1/1"
-        },
-        {
-          "head": "Phase 2 — Superseded early directions (Phases 2–6, all cancelled) {#phase-2} {#phase-3} {#phase-4} {#phase-5} {#phase-6} ✗ CANCELLED",
-          "hash": "0430e1f5",
-          "state": "0/9"
-        },
-        {
-          "head": "Phase 3 — Real optics rework (round 3, user-authorized escalation) {#phase-7}",
-          "hash": "ff68be48",
-          "state": "3/4"
-        },
-        {
-          "head": "Phase 4 — Internal-pattern aberration (round 7, owner re-opened) {#phase-9}",
-          "hash": "32256ecf",
-          "state": "2/3"
-        },
-        {
-          "head": "Phase 5 — Material accuracy (round 10) {#phase-10}",
-          "hash": "80b0d23f",
-          "state": "3/10"
-        },
-        {
-          "head": "Phase 6 — Optical parameter surface {#phase-11}",
-          "hash": "b87cb355",
-          "state": "3/3"
-        },
-        {
-          "head": "Phase 7 — Parked trace-optics + verification (former Phases 12–14) {#phase-12} {#phase-13} {#phase-14} ⌛ PARKED",
-          "hash": "9fd862d1",
-          "state": "0/5"
-        },
-        {
-          "head": "Phase 8 — The trace becomes the stone (owner re-anchor: \"realism, and we are not close\") {#phase-15}",
-          "hash": "fd65c5fa",
-          "state": "2/3"
-        },
-        {
-          "head": "Phase 9 — Material and realism (round 16, owner re-anchor: black internal reflection) {#phase-16}",
-          "hash": "2dd0b9f2",
-          "state": "1/7"
-        },
-        {
-          "head": "Phase 10 — Round 19: frozen gates, dynamic range, tonal continuity {#phase-17} {#round-19}",
-          "hash": "1cb3fa32",
-          "state": "3/12"
-        },
-        {
-          "head": "Phase 11 — Mobile Chrome parity: same stone, phone frame budget {#phase-18}",
-          "hash": "cc1536b3",
-          "state": "3/5"
-        }
-      ]
-    },
-    {
-      "sha": null,
-      "date": "2026-11-18",
-      "hash": "50e95643",
-      "sections": [
-        {
-          "head": "Phase 1 — Baseline re-score before touching anything {#phase-1}",
-          "hash": "44593d69",
-          "state": "1/1"
-        },
-        {
-          "head": "Phase 2 — Superseded early directions (Phases 2–6, all cancelled) {#phase-2} {#phase-3} {#phase-4} {#phase-5} {#phase-6} ✗ CANCELLED",
-          "hash": "0430e1f5",
-          "state": "0/9"
-        },
-        {
-          "head": "Phase 3 — Real optics rework (round 3, user-authorized escalation) {#phase-7}",
-          "hash": "ff68be48",
-          "state": "3/4"
-        },
-        {
-          "head": "Phase 4 — Internal-pattern aberration (round 7, owner re-opened) {#phase-9}",
-          "hash": "32256ecf",
-          "state": "2/3"
-        },
-        {
-          "head": "Phase 5 — Material accuracy (round 10) {#phase-10}",
-          "hash": "80b0d23f",
-          "state": "3/10"
-        },
-        {
-          "head": "Phase 6 — Optical parameter surface {#phase-11}",
-          "hash": "b87cb355",
-          "state": "3/3"
-        },
-        {
-          "head": "Phase 7 — Parked trace-optics + verification (former Phases 12–14) {#phase-12} {#phase-13} {#phase-14} ⌛ PARKED",
-          "hash": "9fd862d1",
-          "state": "0/5"
-        },
-        {
-          "head": "Phase 8 — The trace becomes the stone (owner re-anchor: \"realism, and we are not close\") {#phase-15}",
-          "hash": "fd65c5fa",
-          "state": "2/3"
-        },
-        {
-          "head": "Phase 9 — Material and realism (round 16, owner re-anchor: black internal reflection) {#phase-16}",
-          "hash": "2dd0b9f2",
-          "state": "1/7"
-        },
-        {
-          "head": "Phase 10 — Round 19: frozen gates, dynamic range, tonal continuity {#phase-17} {#round-19}",
-          "hash": "1cb3fa32",
-          "state": "3/12"
-        },
-        {
-          "head": "Phase 11 — Mobile Chrome parity: same stone, phone frame budget {#phase-18}",
-          "hash": "83fd8304",
-          "state": "3/5"
-        }
-      ]
-    },
-    {
-      "sha": null,
-      "date": "2026-11-18",
-      "hash": "232d9594",
-      "sections": [
-        {
-          "head": "Phase 1 — Baseline re-score before touching anything {#phase-1}",
-          "hash": "44593d69",
-          "state": "1/1"
-        },
-        {
-          "head": "Phase 2 — Superseded early directions (Phases 2–6, all cancelled) {#phase-2} {#phase-3} {#phase-4} {#phase-5} {#phase-6} ✗ CANCELLED",
-          "hash": "0430e1f5",
-          "state": "0/9"
-        },
-        {
-          "head": "Phase 3 — Real optics rework (round 3, user-authorized escalation) {#phase-7}",
-          "hash": "ff68be48",
-          "state": "3/4"
-        },
-        {
-          "head": "Phase 4 — Internal-pattern aberration (round 7, owner re-opened) {#phase-9}",
-          "hash": "32256ecf",
-          "state": "2/3"
-        },
-        {
-          "head": "Phase 5 — Material accuracy (round 10) {#phase-10}",
-          "hash": "80b0d23f",
-          "state": "3/10"
-        },
-        {
-          "head": "Phase 6 — Optical parameter surface {#phase-11}",
-          "hash": "b87cb355",
-          "state": "3/3"
-        },
-        {
-          "head": "Phase 7 — Parked trace-optics + verification (former Phases 12–14) {#phase-12} {#phase-13} {#phase-14} ⌛ PARKED",
-          "hash": "9fd862d1",
-          "state": "0/5"
-        },
-        {
-          "head": "Phase 8 — The trace becomes the stone (owner re-anchor: \"realism, and we are not close\") {#phase-15}",
-          "hash": "fd65c5fa",
-          "state": "2/3"
-        },
-        {
-          "head": "Phase 9 — Material and realism (round 16, owner re-anchor: black internal reflection) {#phase-16}",
-          "hash": "2dd0b9f2",
-          "state": "1/7"
-        },
-        {
-          "head": "Phase 10 — Round 19: frozen gates, dynamic range, tonal continuity {#phase-17} {#round-19}",
-          "hash": "1cb3fa32",
-          "state": "3/12"
-        },
-        {
-          "head": "Phase 11 — Mobile Chrome parity: same stone, phone frame budget {#phase-18}",
-          "hash": "110dad15",
-          "state": "3/6"
-        }
-      ]
-    },
-    {
-      "sha": null,
-      "date": "2026-11-19",
-      "hash": "8a8ab7fe",
-      "sections": [
-        {
-          "head": "Phase 1 — Baseline re-score before touching anything {#phase-1}",
-          "hash": "44593d69",
-          "state": "1/1"
-        },
-        {
-          "head": "Phase 2 — Superseded early directions (Phases 2–6, all cancelled) {#phase-2} {#phase-3} {#phase-4} {#phase-5} {#phase-6} ✗ CANCELLED",
-          "hash": "0430e1f5",
-          "state": "0/9"
-        },
-        {
-          "head": "Phase 3 — Real optics rework (round 3, user-authorized escalation) {#phase-7}",
-          "hash": "ff68be48",
-          "state": "3/4"
-        },
-        {
-          "head": "Phase 4 — Internal-pattern aberration (round 7, owner re-opened) {#phase-9}",
-          "hash": "32256ecf",
-          "state": "2/3"
-        },
-        {
-          "head": "Phase 5 — Material accuracy (round 10) {#phase-10}",
-          "hash": "80b0d23f",
-          "state": "3/10"
-        },
-        {
-          "head": "Phase 6 — Optical parameter surface {#phase-11}",
-          "hash": "b87cb355",
-          "state": "3/3"
-        },
-        {
-          "head": "Phase 7 — Parked trace-optics + verification (former Phases 12–14) {#phase-12} {#phase-13} {#phase-14} ⌛ PARKED",
-          "hash": "9fd862d1",
-          "state": "0/5"
-        },
-        {
-          "head": "Phase 8 — The trace becomes the stone (owner re-anchor: \"realism, and we are not close\") {#phase-15}",
-          "hash": "fd65c5fa",
-          "state": "2/3"
-        },
-        {
-          "head": "Phase 9 — Material and realism (round 16, owner re-anchor: black internal reflection) {#phase-16}",
-          "hash": "2dd0b9f2",
-          "state": "1/7"
-        },
-        {
-          "head": "Phase 10 — Round 19: frozen gates, dynamic range, tonal continuity {#phase-17} {#round-19}",
-          "hash": "1cb3fa32",
-          "state": "3/12"
-        },
-        {
-          "head": "Phase 11 — Mobile Chrome parity: same stone, phone frame budget {#phase-18}",
-          "hash": "c6c00cd6",
-          "state": "3/7"
-        }
-      ]
-    },
-    {
-      "sha": null,
-      "date": "2026-11-19",
-      "hash": "183b7baa",
-      "sections": [
-        {
-          "head": "Phase 1 — Baseline re-score before touching anything {#phase-1}",
-          "hash": "44593d69",
-          "state": "1/1"
-        },
-        {
-          "head": "Phase 2 — Superseded early directions (Phases 2–6, all cancelled) {#phase-2} {#phase-3} {#phase-4} {#phase-5} {#phase-6} ✗ CANCELLED",
-          "hash": "0430e1f5",
-          "state": "0/9"
-        },
-        {
-          "head": "Phase 3 — Real optics rework (round 3, user-authorized escalation) {#phase-7}",
-          "hash": "ff68be48",
-          "state": "3/4"
-        },
-        {
-          "head": "Phase 4 — Internal-pattern aberration (round 7, owner re-opened) {#phase-9}",
-          "hash": "32256ecf",
-          "state": "2/3"
-        },
-        {
-          "head": "Phase 5 — Material accuracy (round 10) {#phase-10}",
-          "hash": "80b0d23f",
-          "state": "3/10"
-        },
-        {
-          "head": "Phase 6 — Optical parameter surface {#phase-11}",
-          "hash": "b87cb355",
-          "state": "3/3"
-        },
-        {
-          "head": "Phase 7 — Parked trace-optics + verification (former Phases 12–14) {#phase-12} {#phase-13} {#phase-14} ⌛ PARKED",
-          "hash": "9fd862d1",
-          "state": "0/5"
-        },
-        {
-          "head": "Phase 8 — The trace becomes the stone (owner re-anchor: \"realism, and we are not close\") {#phase-15}",
-          "hash": "fd65c5fa",
-          "state": "2/3"
-        },
-        {
-          "head": "Phase 9 — Material and realism (round 16, owner re-anchor: black internal reflection) {#phase-16}",
-          "hash": "2dd0b9f2",
-          "state": "1/7"
-        },
-        {
-          "head": "Phase 10 — Round 19: frozen gates, dynamic range, tonal continuity {#phase-17} {#round-19}",
-          "hash": "1cb3fa32",
-          "state": "3/12"
-        },
-        {
-          "head": "Phase 11 — Mobile Chrome parity: same stone, phone frame budget {#phase-18}",
-          "hash": "a4b94a2d",
-          "state": "3/8"
-        }
-      ]
-    },
-    {
-      "sha": null,
-      "date": "2026-11-19",
-      "hash": "bf7002cf",
-      "sections": [
-        {
-          "head": "Phase 1 — Baseline re-score before touching anything {#phase-1}",
-          "hash": "44593d69",
-          "state": "1/1"
-        },
-        {
-          "head": "Phase 2 — Superseded early directions (Phases 2–6, all cancelled) {#phase-2} {#phase-3} {#phase-4} {#phase-5} {#phase-6} ✗ CANCELLED",
-          "hash": "0430e1f5",
-          "state": "0/9"
-        },
-        {
-          "head": "Phase 3 — Real optics rework (round 3, user-authorized escalation) {#phase-7}",
-          "hash": "ff68be48",
-          "state": "3/4"
-        },
-        {
-          "head": "Phase 4 — Internal-pattern aberration (round 7, owner re-opened) {#phase-9}",
-          "hash": "32256ecf",
-          "state": "2/3"
-        },
-        {
-          "head": "Phase 5 — Material accuracy (round 10) {#phase-10}",
-          "hash": "80b0d23f",
-          "state": "3/10"
-        },
-        {
-          "head": "Phase 6 — Optical parameter surface {#phase-11}",
-          "hash": "b87cb355",
-          "state": "3/3"
-        },
-        {
-          "head": "Phase 7 — Parked trace-optics + verification (former Phases 12–14) {#phase-12} {#phase-13} {#phase-14} ⌛ PARKED",
-          "hash": "9fd862d1",
-          "state": "0/5"
-        },
-        {
-          "head": "Phase 8 — The trace becomes the stone (owner re-anchor: \"realism, and we are not close\") {#phase-15}",
-          "hash": "fd65c5fa",
-          "state": "2/3"
-        },
-        {
-          "head": "Phase 9 — Material and realism (round 16, owner re-anchor: black internal reflection) {#phase-16}",
-          "hash": "2dd0b9f2",
-          "state": "1/7"
-        },
-        {
-          "head": "Phase 10 — Round 19: frozen gates, dynamic range, tonal continuity {#phase-17} {#round-19}",
-          "hash": "1cb3fa32",
-          "state": "3/12"
-        },
-        {
-          "head": "Phase 11 — Mobile Chrome parity: same stone, phone frame budget {#phase-18}",
-          "hash": "7d01c044",
-          "state": "5/8"
-        }
-      ]
-    },
-    {
-      "sha": null,
-      "date": "2026-11-19",
-      "hash": "af95632d",
-      "sections": [
-        {
-          "head": "Phase 1 — Baseline re-score before touching anything {#phase-1}",
-          "hash": "44593d69",
-          "state": "1/1"
-        },
-        {
-          "head": "Phase 2 — Superseded early directions (Phases 2–6, all cancelled) {#phase-2} {#phase-3} {#phase-4} {#phase-5} {#phase-6} ✗ CANCELLED",
-          "hash": "0430e1f5",
-          "state": "0/9"
-        },
-        {
-          "head": "Phase 3 — Real optics rework (round 3, user-authorized escalation) {#phase-7}",
-          "hash": "ff68be48",
-          "state": "3/4"
-        },
-        {
-          "head": "Phase 4 — Internal-pattern aberration (round 7, owner re-opened) {#phase-9}",
-          "hash": "32256ecf",
-          "state": "2/3"
-        },
-        {
-          "head": "Phase 5 — Material accuracy (round 10) {#phase-10}",
-          "hash": "80b0d23f",
-          "state": "3/10"
-        },
-        {
-          "head": "Phase 6 — Optical parameter surface {#phase-11}",
-          "hash": "b87cb355",
-          "state": "3/3"
-        },
-        {
-          "head": "Phase 7 — Parked trace-optics + verification (former Phases 12–14) {#phase-12} {#phase-13} {#phase-14} ⌛ PARKED",
-          "hash": "9fd862d1",
-          "state": "0/5"
-        },
-        {
-          "head": "Phase 8 — The trace becomes the stone (owner re-anchor: \"realism, and we are not close\") {#phase-15}",
-          "hash": "fd65c5fa",
-          "state": "2/3"
-        },
-        {
-          "head": "Phase 9 — Material and realism (round 16, owner re-anchor: black internal reflection) {#phase-16}",
-          "hash": "2dd0b9f2",
-          "state": "1/7"
-        },
-        {
-          "head": "Phase 10 — Round 19: frozen gates, dynamic range, tonal continuity {#phase-17} {#round-19}",
-          "hash": "49c0af8d",
-          "state": "3/17"
-        },
-        {
-          "head": "Phase 11 — Mobile Chrome parity: same stone, phone frame budget {#phase-18}",
-          "hash": "7d01c044",
-          "state": "5/8"
-        }
-      ]
-    },
-    {
-      "sha": null,
-      "date": "2026-11-19",
-      "hash": "1132eb97",
-      "sections": [
-        {
-          "head": "Phase 1 — Baseline re-score before touching anything {#phase-1}",
-          "hash": "44593d69",
-          "state": "1/1"
-        },
-        {
-          "head": "Phase 2 — Superseded early directions (Phases 2–6, all cancelled) {#phase-2} {#phase-3} {#phase-4} {#phase-5} {#phase-6} ✗ CANCELLED",
-          "hash": "0430e1f5",
-          "state": "0/9"
-        },
-        {
-          "head": "Phase 3 — Real optics rework (round 3, user-authorized escalation) {#phase-7}",
-          "hash": "ff68be48",
-          "state": "3/4"
-        },
-        {
-          "head": "Phase 4 — Internal-pattern aberration (round 7, owner re-opened) {#phase-9}",
-          "hash": "32256ecf",
-          "state": "2/3"
-        },
-        {
-          "head": "Phase 5 — Material accuracy (round 10) {#phase-10}",
-          "hash": "80b0d23f",
-          "state": "3/10"
-        },
-        {
-          "head": "Phase 6 — Optical parameter surface {#phase-11}",
-          "hash": "b87cb355",
-          "state": "3/3"
-        },
-        {
-          "head": "Phase 7 — Parked trace-optics + verification (former Phases 12–14) {#phase-12} {#phase-13} {#phase-14} ⌛ PARKED",
-          "hash": "9fd862d1",
-          "state": "0/5"
-        },
-        {
-          "head": "Phase 8 — The trace becomes the stone (owner re-anchor: \"realism, and we are not close\") {#phase-15}",
-          "hash": "fd65c5fa",
-          "state": "2/3"
-        },
-        {
-          "head": "Phase 9 — Material and realism (round 16, owner re-anchor: black internal reflection) {#phase-16}",
-          "hash": "2dd0b9f2",
-          "state": "1/7"
-        },
-        {
-          "head": "Phase 10 — Round 19: frozen gates, dynamic range, tonal continuity {#phase-17} {#round-19}",
-          "hash": "2abd15c1",
-          "state": "5/17"
-        },
-        {
-          "head": "Phase 11 — Mobile Chrome parity: same stone, phone frame budget {#phase-18}",
-          "hash": "7d01c044",
-          "state": "5/8"
-        }
-      ]
-    },
-    {
-      "sha": null,
-      "date": "2026-11-19",
-      "hash": "a3b3be0d",
-      "sections": [
-        {
-          "head": "Phase 1 — Baseline re-score before touching anything {#phase-1}",
-          "hash": "44593d69",
-          "state": "1/1"
-        },
-        {
-          "head": "Phase 2 — Superseded early directions (Phases 2–6, all cancelled) {#phase-2} {#phase-3} {#phase-4} {#phase-5} {#phase-6} ✗ CANCELLED",
-          "hash": "0430e1f5",
-          "state": "0/9"
-        },
-        {
-          "head": "Phase 3 — Real optics rework (round 3, user-authorized escalation) {#phase-7}",
-          "hash": "ff68be48",
-          "state": "3/4"
-        },
-        {
-          "head": "Phase 4 — Internal-pattern aberration (round 7, owner re-opened) {#phase-9}",
-          "hash": "d911e6e5",
-          "state": "2/3"
-        },
-        {
-          "head": "Phase 5 — Material accuracy (round 10) {#phase-10}",
-          "hash": "df8b97df",
-          "state": "3/10"
-        },
-        {
-          "head": "Phase 6 — Optical parameter surface {#phase-11}",
-          "hash": "b87cb355",
-          "state": "3/3"
-        },
-        {
-          "head": "Phase 7 — Parked trace-optics + verification (former Phases 12–14) {#phase-12} {#phase-13} {#phase-14} ✗ CANCELLED",
-          "hash": "f2d249db",
-          "state": "0/5"
-        },
-        {
-          "head": "Phase 8 — The trace becomes the stone (owner re-anchor: \"realism, and we are not close\") {#phase-15}",
-          "hash": "01b1b7fa",
-          "state": "3/3"
-        },
-        {
-          "head": "Phase 9 — Material and realism (round 16, owner re-anchor: black internal reflection) {#phase-16}",
-          "hash": "6567608a",
-          "state": "1/7"
-        },
-        {
-          "head": "Phase 10 — Round 19: frozen gates, dynamic range, tonal continuity {#phase-17} {#round-19}",
-          "hash": "e6d1e175",
-          "state": "12/17"
-        },
-        {
-          "head": "Phase 11 — Mobile Chrome parity: same stone, phone frame budget {#phase-18}",
-          "hash": "a46aae63",
-          "state": "5/8"
-        }
-      ]
-    },
-    {
-      "sha": null,
+      "sha": "2e41423110c6dca38ce95b25020a9d2cb6fa60c5",
       "date": "2026-11-19",
       "hash": "d4cd374e",
       "sections": [
@@ -13030,7 +11449,7 @@
         {
           "head": "Phase 10 — Round 19: frozen gates, dynamic range, tonal continuity {#phase-17} {#round-19}",
           "hash": "e6d1e175",
-          "state": "12/17"
+          "state": "7/12"
         },
         {
           "head": "Phase 11 — Mobile Chrome parity: same stone, phone frame budget {#phase-18}",
@@ -13660,81 +12079,7 @@
       ]
     },
     {
-      "sha": null,
-      "date": "2026-11-30",
-      "hash": "ebc88183",
-      "sections": [
-        {
-          "head": "Phase 1 — Status model + filter drawer {#phase-1}",
-          "hash": "1aa4a118",
-          "state": "6/6"
-        },
-        {
-          "head": "Phase 2 — Gate verdicts + evals feed {#phase-2}",
-          "hash": "25765139",
-          "state": "4/4"
-        },
-        {
-          "head": "Phase 3 — Orphans + triage parity {#phase-3}",
-          "hash": "5062c70b",
-          "state": "2/2"
-        },
-        {
-          "head": "Phase 4 — Timeline tracks drawer {#phase-4}",
-          "hash": "22c0b671",
-          "state": "4/4"
-        },
-        {
-          "head": "Phase 5 — Due scheduling lane {#phase-5}",
-          "hash": "e861b356",
-          "state": "4/4"
-        },
-        {
-          "head": "Phase 6 — Verify + close {#phase-6}",
-          "hash": "066bfa7f",
-          "state": "2/2"
-        }
-      ]
-    },
-    {
-      "sha": null,
-      "date": "2026-11-30",
-      "hash": "b475e33a",
-      "sections": [
-        {
-          "head": "Phase 1 — Status model + filter drawer {#phase-1}",
-          "hash": "1aa4a118",
-          "state": "6/6"
-        },
-        {
-          "head": "Phase 2 — Gate verdicts + evals feed {#phase-2}",
-          "hash": "25765139",
-          "state": "4/4"
-        },
-        {
-          "head": "Phase 3 — Orphans + triage parity {#phase-3}",
-          "hash": "5062c70b",
-          "state": "2/2"
-        },
-        {
-          "head": "Phase 4 — Timeline tracks drawer {#phase-4}",
-          "hash": "22c0b671",
-          "state": "4/4"
-        },
-        {
-          "head": "Phase 5 — Due scheduling lane {#phase-5}",
-          "hash": "41f6e411",
-          "state": "4/4"
-        },
-        {
-          "head": "Phase 6 — Verify + close {#phase-6}",
-          "hash": "e663ab1b",
-          "state": "2/2"
-        }
-      ]
-    },
-    {
-      "sha": null,
+      "sha": "686f25df1b1da48f86afc941e1c8ca4228fdf576",
       "date": "2026-11-30",
       "hash": "9d12b563",
       "sections": [
@@ -14595,72 +12940,6 @@
       ]
     },
     {
-      "sha": null,
-      "date": "2026-10-31",
-      "hash": "9ab98041",
-      "sections": [
-        {
-          "head": "Phase 1 — Filter dropdown {#phase-1}",
-          "hash": "fbcdba40",
-          "state": ""
-        },
-        {
-          "head": "Phase 2 — Timeline fixed panel {#phase-2}",
-          "hash": "a20dc41e",
-          "state": ""
-        }
-      ]
-    },
-    {
-      "sha": null,
-      "date": "2026-10-31",
-      "hash": "83f4f439",
-      "sections": [
-        {
-          "head": "Phase 1 — Filter dropdown {#phase-1}",
-          "hash": "7c896e9c",
-          "state": ""
-        },
-        {
-          "head": "Phase 2 — Timeline fixed panel {#phase-2}",
-          "hash": "8b377a3a",
-          "state": ""
-        },
-        {
-          "head": "Phase 3 — Timeline inner track UX (safepipe-adapted) {#phase-3}",
-          "hash": "3e6b9789",
-          "state": ""
-        }
-      ]
-    },
-    {
-      "sha": null,
-      "date": "2026-10-31",
-      "hash": "49691692",
-      "sections": [
-        {
-          "head": "Phase 1 — Filter dropdown {#phase-1}",
-          "hash": "7c896e9c",
-          "state": ""
-        },
-        {
-          "head": "Phase 2 — Timeline fixed panel {#phase-2}",
-          "hash": "8b377a3a",
-          "state": ""
-        },
-        {
-          "head": "Phase 3 — Timeline inner track UX (safepipe-adapted) {#phase-3}",
-          "hash": "d46e8a4a",
-          "state": ""
-        },
-        {
-          "head": "Phase 4 — Chrome consistency + overlay layering {#phase-4}",
-          "hash": "990084ad",
-          "state": ""
-        }
-      ]
-    },
-    {
       "sha": "a02cabeab35b76ce73c1856204508d9eb6d12cb9",
       "date": "2026-10-31",
       "hash": "666dcf4f",
@@ -14688,7 +12967,7 @@
       ]
     },
     {
-      "sha": null,
+      "sha": "f4b836e7c2dcee96a947049e8db39f99c7864bde",
       "date": "2026-11-30",
       "hash": "5604a4f7",
       "sections": [
@@ -14935,784 +13214,7 @@
   ],
   "2026-11-16_225300-mobile-perf-parity.md": [
     {
-      "sha": null,
-      "date": "2026-11-16",
-      "hash": "93a8a70f",
-      "sections": [
-        {
-          "head": "Phase 1 — Load path: stop blocking the parser {#phase-1}",
-          "hash": "0673cf89",
-          "state": ""
-        },
-        {
-          "head": "Phase 2 — Glass compositing: fewer, cheaper backdrop layers {#phase-2}",
-          "hash": "51310232",
-          "state": ""
-        },
-        {
-          "head": "Phase 3 — Runtime: WebGL and motion loops {#phase-3}",
-          "hash": "ad5bab72",
-          "state": ""
-        },
-        {
-          "head": "Phase 4 — Interaction: scroll and pointer handlers {#phase-4}",
-          "hash": "5fadd640",
-          "state": ""
-        },
-        {
-          "head": "Phase 5 — CSS paint budget {#phase-5}",
-          "hash": "8ef922c4",
-          "state": ""
-        },
-        {
-          "head": "Phase 6 — Gate: measure and prove no visual change {#phase-6}",
-          "hash": "7ab8ba51",
-          "state": ""
-        }
-      ]
-    },
-    {
-      "sha": null,
-      "date": "2026-11-16",
-      "hash": "150a362f",
-      "sections": [
-        {
-          "head": "Phase 1 — Load path: stop blocking the parser {#phase-1}",
-          "hash": "04808e55",
-          "state": ""
-        },
-        {
-          "head": "Phase 2 — Glass compositing: fewer, cheaper backdrop layers {#phase-2}",
-          "hash": "601010ee",
-          "state": ""
-        },
-        {
-          "head": "Phase 3 — Runtime: WebGL and motion loops {#phase-3}",
-          "hash": "d1528ca6",
-          "state": ""
-        },
-        {
-          "head": "Phase 4 — Interaction: scroll and pointer handlers {#phase-4}",
-          "hash": "df667978",
-          "state": ""
-        },
-        {
-          "head": "Phase 5 — CSS paint budget {#phase-5}",
-          "hash": "1cb786e4",
-          "state": ""
-        },
-        {
-          "head": "Phase 6 — Gate: measure and prove no visual change {#phase-6}",
-          "hash": "7012b289",
-          "state": ""
-        }
-      ]
-    },
-    {
-      "sha": null,
-      "date": "2026-11-16",
-      "hash": "183f54a9",
-      "sections": [
-        {
-          "head": "Phase 1 — Load path: stop blocking the parser {#phase-1}",
-          "hash": "04808e55",
-          "state": ""
-        },
-        {
-          "head": "Phase 2 — Glass compositing: fewer, cheaper backdrop layers {#phase-2}",
-          "hash": "601010ee",
-          "state": ""
-        },
-        {
-          "head": "Phase 3 — Runtime: WebGL and motion loops {#phase-3}",
-          "hash": "d1528ca6",
-          "state": ""
-        },
-        {
-          "head": "Phase 4 — Interaction: scroll and pointer handlers {#phase-4}",
-          "hash": "df667978",
-          "state": ""
-        },
-        {
-          "head": "Phase 5 — CSS paint budget {#phase-5}",
-          "hash": "1922d9a6",
-          "state": ""
-        },
-        {
-          "head": "Phase 6 — Gate: measure and prove no visual change {#phase-6}",
-          "hash": "99995784",
-          "state": ""
-        }
-      ]
-    },
-    {
-      "sha": null,
-      "date": "2026-11-17",
-      "hash": "79cd75b4",
-      "sections": [
-        {
-          "head": "Phase 1 — Load path: stop blocking the parser {#phase-1}",
-          "hash": "04808e55",
-          "state": ""
-        },
-        {
-          "head": "Phase 2 — Glass compositing: fewer, cheaper backdrop layers {#phase-2}",
-          "hash": "601010ee",
-          "state": ""
-        },
-        {
-          "head": "Phase 3 — Runtime: WebGL and motion loops {#phase-3}",
-          "hash": "b51498bc",
-          "state": ""
-        },
-        {
-          "head": "Phase 4 — Interaction: scroll and pointer handlers {#phase-4}",
-          "hash": "bbe09343",
-          "state": ""
-        },
-        {
-          "head": "Phase 5 — CSS paint budget {#phase-5}",
-          "hash": "6e8982f1",
-          "state": ""
-        },
-        {
-          "head": "Phase 6 — Gate: measure and prove no visual change {#phase-6}",
-          "hash": "99995784",
-          "state": ""
-        }
-      ]
-    },
-    {
-      "sha": null,
-      "date": "2026-11-17",
-      "hash": "bdecd29d",
-      "sections": [
-        {
-          "head": "Phase 1 — Load path: stop blocking the parser {#phase-1}",
-          "hash": "04808e55",
-          "state": ""
-        },
-        {
-          "head": "Phase 2 — Glass compositing: fewer, cheaper backdrop layers {#phase-2}",
-          "hash": "601010ee",
-          "state": ""
-        },
-        {
-          "head": "Phase 3 — Runtime: WebGL and motion loops {#phase-3}",
-          "hash": "b51498bc",
-          "state": ""
-        },
-        {
-          "head": "Phase 4 — Interaction: scroll and pointer handlers {#phase-4}",
-          "hash": "c7fdfdeb",
-          "state": ""
-        },
-        {
-          "head": "Phase 5 — CSS paint budget {#phase-5}",
-          "hash": "6e8982f1",
-          "state": ""
-        },
-        {
-          "head": "Phase 6 — Gate: measure and prove no visual change {#phase-6}",
-          "hash": "99995784",
-          "state": ""
-        }
-      ]
-    },
-    {
-      "sha": null,
-      "date": "2026-11-17",
-      "hash": "1f59e578",
-      "sections": [
-        {
-          "head": "Phase 1 — Load path: stop blocking the parser {#phase-1}",
-          "hash": "04808e55",
-          "state": ""
-        },
-        {
-          "head": "Phase 2 — Glass compositing: fewer, cheaper backdrop layers {#phase-2}",
-          "hash": "601010ee",
-          "state": ""
-        },
-        {
-          "head": "Phase 3 — Runtime: WebGL and motion loops {#phase-3}",
-          "hash": "b51498bc",
-          "state": ""
-        },
-        {
-          "head": "Phase 4 — Interaction: scroll and pointer handlers {#phase-4}",
-          "hash": "c7fdfdeb",
-          "state": ""
-        },
-        {
-          "head": "Phase 5 — CSS paint budget {#phase-5}",
-          "hash": "4ec62120",
-          "state": ""
-        },
-        {
-          "head": "Phase 6 — Gate: measure and prove no visual change {#phase-6}",
-          "hash": "99995784",
-          "state": ""
-        }
-      ]
-    },
-    {
-      "sha": null,
-      "date": "2026-11-17",
-      "hash": "1db1b75f",
-      "sections": [
-        {
-          "head": "Phase 1 — Load path: stop blocking the parser {#phase-1}",
-          "hash": "04808e55",
-          "state": ""
-        },
-        {
-          "head": "Phase 2 — Glass compositing: fewer, cheaper backdrop layers {#phase-2}",
-          "hash": "601010ee",
-          "state": ""
-        },
-        {
-          "head": "Phase 3 — Runtime: WebGL and motion loops {#phase-3}",
-          "hash": "b51498bc",
-          "state": ""
-        },
-        {
-          "head": "Phase 4 — Interaction: scroll and pointer handlers {#phase-4}",
-          "hash": "c7fdfdeb",
-          "state": ""
-        },
-        {
-          "head": "Phase 5 — CSS paint budget {#phase-5}",
-          "hash": "4ec62120",
-          "state": ""
-        },
-        {
-          "head": "Phase 6 — Gate: measure and prove no visual change {#phase-6}",
-          "hash": "99995784",
-          "state": ""
-        }
-      ]
-    },
-    {
-      "sha": null,
-      "date": "2026-11-17",
-      "hash": "d13b30f9",
-      "sections": [
-        {
-          "head": "Phase 1 — Load path: stop blocking the parser {#phase-1}",
-          "hash": "04808e55",
-          "state": ""
-        },
-        {
-          "head": "Phase 2 — Glass compositing: fewer, cheaper backdrop layers {#phase-2}",
-          "hash": "601010ee",
-          "state": ""
-        },
-        {
-          "head": "Phase 3 — Runtime: WebGL and motion loops {#phase-3}",
-          "hash": "b51498bc",
-          "state": ""
-        },
-        {
-          "head": "Phase 4 — Interaction: scroll and pointer handlers {#phase-4}",
-          "hash": "c7fdfdeb",
-          "state": ""
-        },
-        {
-          "head": "Phase 5 — CSS paint budget {#phase-5}",
-          "hash": "4ec62120",
-          "state": ""
-        },
-        {
-          "head": "Phase 6 — Gate: measure and prove no visual change {#phase-6}",
-          "hash": "99995784",
-          "state": ""
-        }
-      ]
-    },
-    {
-      "sha": null,
-      "date": "2026-11-17",
-      "hash": "8314e18c",
-      "sections": [
-        {
-          "head": "Phase 1 — Load path: stop blocking the parser {#phase-1}",
-          "hash": "04808e55",
-          "state": ""
-        },
-        {
-          "head": "Phase 2 — Glass compositing: fewer, cheaper backdrop layers {#phase-2}",
-          "hash": "601010ee",
-          "state": ""
-        },
-        {
-          "head": "Phase 3 — Runtime: WebGL and motion loops {#phase-3}",
-          "hash": "b51498bc",
-          "state": ""
-        },
-        {
-          "head": "Phase 4 — Interaction: scroll and pointer handlers {#phase-4}",
-          "hash": "c7fdfdeb",
-          "state": ""
-        },
-        {
-          "head": "Phase 5 — CSS paint budget {#phase-5}",
-          "hash": "4ec62120",
-          "state": ""
-        },
-        {
-          "head": "Phase 6 — Gate: measure and prove no visual change {#phase-6}",
-          "hash": "99995784",
-          "state": ""
-        }
-      ]
-    },
-    {
-      "sha": null,
-      "date": "2026-11-20",
-      "hash": "96a1fbd3",
-      "sections": [
-        {
-          "head": "Phase 1 — Load path: stop blocking the parser {#phase-1}",
-          "hash": "04808e55",
-          "state": ""
-        },
-        {
-          "head": "Phase 2 — Glass compositing: fewer, cheaper backdrop layers {#phase-2}",
-          "hash": "ec8be679",
-          "state": ""
-        },
-        {
-          "head": "Phase 3 — Runtime: WebGL and motion loops {#phase-3}",
-          "hash": "58c87084",
-          "state": ""
-        },
-        {
-          "head": "Phase 4 — Interaction: scroll and pointer handlers {#phase-4}",
-          "hash": "68d1b773",
-          "state": ""
-        },
-        {
-          "head": "Phase 5 — CSS paint budget {#phase-5}",
-          "hash": "a6e39832",
-          "state": ""
-        },
-        {
-          "head": "Phase 6 — Gate: measure and prove no visual change {#phase-6}",
-          "hash": "99995784",
-          "state": ""
-        }
-      ]
-    },
-    {
-      "sha": null,
-      "date": "2026-11-20",
-      "hash": "141e7b51",
-      "sections": [
-        {
-          "head": "Phase 1 — Load path: stop blocking the parser {#phase-1}",
-          "hash": "04808e55",
-          "state": ""
-        },
-        {
-          "head": "Phase 2 — Glass compositing: fewer, cheaper backdrop layers {#phase-2}",
-          "hash": "ec8be679",
-          "state": ""
-        },
-        {
-          "head": "Phase 3 — Runtime: WebGL and motion loops {#phase-3}",
-          "hash": "58c87084",
-          "state": ""
-        },
-        {
-          "head": "Phase 4 — Interaction: scroll and pointer handlers {#phase-4}",
-          "hash": "68d1b773",
-          "state": ""
-        },
-        {
-          "head": "Phase 5 — CSS paint budget {#phase-5}",
-          "hash": "a6e39832",
-          "state": ""
-        },
-        {
-          "head": "Phase 6 — Gate: measure and prove no visual change {#phase-6}",
-          "hash": "99995784",
-          "state": ""
-        }
-      ]
-    },
-    {
-      "sha": null,
-      "date": "2026-11-20",
-      "hash": "c8ef1768",
-      "sections": [
-        {
-          "head": "Phase 1 — Load path: stop blocking the parser {#phase-1}",
-          "hash": "04808e55",
-          "state": ""
-        },
-        {
-          "head": "Phase 2 — Glass compositing: fewer, cheaper backdrop layers {#phase-2}",
-          "hash": "ec8be679",
-          "state": ""
-        },
-        {
-          "head": "Phase 3 — Runtime: WebGL and motion loops {#phase-3}",
-          "hash": "7f11356e",
-          "state": ""
-        },
-        {
-          "head": "Phase 4 — Interaction: scroll and pointer handlers {#phase-4}",
-          "hash": "68d1b773",
-          "state": ""
-        },
-        {
-          "head": "Phase 5 — CSS paint budget {#phase-5}",
-          "hash": "a6e39832",
-          "state": ""
-        },
-        {
-          "head": "Phase 6 — Gate: measure and prove no visual change {#phase-6}",
-          "hash": "99995784",
-          "state": ""
-        }
-      ]
-    },
-    {
-      "sha": null,
-      "date": "2026-11-20",
-      "hash": "9a1349ce",
-      "sections": [
-        {
-          "head": "Phase 1 — Load path: stop blocking the parser {#phase-1}",
-          "hash": "04808e55",
-          "state": ""
-        },
-        {
-          "head": "Phase 2 — Glass compositing: fewer, cheaper backdrop layers {#phase-2}",
-          "hash": "ec8be679",
-          "state": ""
-        },
-        {
-          "head": "Phase 3 — Runtime: WebGL and motion loops {#phase-3}",
-          "hash": "7f11356e",
-          "state": ""
-        },
-        {
-          "head": "Phase 4 — Interaction: scroll and pointer handlers {#phase-4}",
-          "hash": "68d1b773",
-          "state": ""
-        },
-        {
-          "head": "Phase 5 — CSS paint budget {#phase-5}",
-          "hash": "a6e39832",
-          "state": ""
-        },
-        {
-          "head": "Phase 6 — Gate: measure and prove no visual change {#phase-6}",
-          "hash": "99995784",
-          "state": ""
-        }
-      ]
-    },
-    {
-      "sha": null,
-      "date": "2026-11-20",
-      "hash": "6c795127",
-      "sections": [
-        {
-          "head": "Phase 1 — Load path: stop blocking the parser {#phase-1}",
-          "hash": "04808e55",
-          "state": ""
-        },
-        {
-          "head": "Phase 2 — Glass compositing: fewer, cheaper backdrop layers {#phase-2}",
-          "hash": "ec8be679",
-          "state": ""
-        },
-        {
-          "head": "Phase 3 — Runtime: WebGL and motion loops {#phase-3}",
-          "hash": "7f11356e",
-          "state": ""
-        },
-        {
-          "head": "Phase 4 — Interaction: scroll and pointer handlers {#phase-4}",
-          "hash": "68d1b773",
-          "state": ""
-        },
-        {
-          "head": "Phase 5 — CSS paint budget {#phase-5}",
-          "hash": "a6e39832",
-          "state": ""
-        },
-        {
-          "head": "Phase 6 — Gate: measure and prove no visual change {#phase-6}",
-          "hash": "99995784",
-          "state": ""
-        }
-      ]
-    },
-    {
-      "sha": null,
-      "date": "2026-11-21",
-      "hash": "65a45f50",
-      "sections": [
-        {
-          "head": "Phase 1 — Load path: stop blocking the parser {#phase-1}",
-          "hash": "04808e55",
-          "state": ""
-        },
-        {
-          "head": "Phase 2 — Glass compositing: fewer, cheaper backdrop layers {#phase-2}",
-          "hash": "b2d24020",
-          "state": ""
-        },
-        {
-          "head": "Phase 3 — Runtime: WebGL and motion loops {#phase-3}",
-          "hash": "947c4d1b",
-          "state": ""
-        },
-        {
-          "head": "Phase 4 — Interaction: scroll and pointer handlers {#phase-4}",
-          "hash": "68d1b773",
-          "state": ""
-        },
-        {
-          "head": "Phase 5 — CSS paint budget {#phase-5}",
-          "hash": "5b33443e",
-          "state": ""
-        },
-        {
-          "head": "Phase 6 — Gate: measure and prove no visual change {#phase-6}",
-          "hash": "99995784",
-          "state": ""
-        }
-      ]
-    },
-    {
-      "sha": null,
-      "date": "2026-11-21",
-      "hash": "7fefe7ae",
-      "sections": [
-        {
-          "head": "Phase 1 — Load path: stop blocking the parser {#phase-1}",
-          "hash": "04808e55",
-          "state": ""
-        },
-        {
-          "head": "Phase 2 — Glass compositing: fewer, cheaper backdrop layers {#phase-2}",
-          "hash": "b2d24020",
-          "state": ""
-        },
-        {
-          "head": "Phase 3 — Runtime: WebGL and motion loops {#phase-3}",
-          "hash": "576c3001",
-          "state": ""
-        },
-        {
-          "head": "Phase 4 — Interaction: scroll and pointer handlers {#phase-4}",
-          "hash": "68d1b773",
-          "state": ""
-        },
-        {
-          "head": "Phase 5 — CSS paint budget {#phase-5}",
-          "hash": "a834b542",
-          "state": ""
-        },
-        {
-          "head": "Phase 6 — Gate: measure and prove no visual change {#phase-6}",
-          "hash": "99995784",
-          "state": ""
-        }
-      ]
-    },
-    {
-      "sha": null,
-      "date": "2026-11-22",
-      "hash": "e8e9d4e8",
-      "sections": [
-        {
-          "head": "Phase 1 — Load path: stop blocking the parser {#phase-1}",
-          "hash": "04808e55",
-          "state": ""
-        },
-        {
-          "head": "Phase 2 — Glass compositing: fewer, cheaper backdrop layers {#phase-2}",
-          "hash": "fd513eb3",
-          "state": ""
-        },
-        {
-          "head": "Phase 3 — Runtime: WebGL and motion loops {#phase-3}",
-          "hash": "576c3001",
-          "state": ""
-        },
-        {
-          "head": "Phase 4 — Interaction: scroll and pointer handlers {#phase-4}",
-          "hash": "68d1b773",
-          "state": ""
-        },
-        {
-          "head": "Phase 5 — CSS paint budget {#phase-5}",
-          "hash": "a834b542",
-          "state": ""
-        },
-        {
-          "head": "Phase 6 — Gate: measure and prove no visual change {#phase-6}",
-          "hash": "99995784",
-          "state": ""
-        }
-      ]
-    },
-    {
-      "sha": null,
-      "date": "2026-11-23",
-      "hash": "f410425f",
-      "sections": [
-        {
-          "head": "Phase 1 — Load path: stop blocking the parser {#phase-1}",
-          "hash": "04808e55",
-          "state": ""
-        },
-        {
-          "head": "Phase 2 — Glass compositing: fewer, cheaper backdrop layers {#phase-2}",
-          "hash": "d43ea7ca",
-          "state": ""
-        },
-        {
-          "head": "Phase 3 — Runtime: WebGL and motion loops {#phase-3}",
-          "hash": "576c3001",
-          "state": ""
-        },
-        {
-          "head": "Phase 4 — Interaction: scroll and pointer handlers {#phase-4}",
-          "hash": "68d1b773",
-          "state": ""
-        },
-        {
-          "head": "Phase 5 — CSS paint budget {#phase-5}",
-          "hash": "a834b542",
-          "state": ""
-        },
-        {
-          "head": "Phase 6 — Gate: measure and prove no visual change {#phase-6}",
-          "hash": "99995784",
-          "state": ""
-        }
-      ]
-    },
-    {
-      "sha": null,
-      "date": "2026-11-23",
-      "hash": "89372df4",
-      "sections": [
-        {
-          "head": "Phase 1 — Load path: stop blocking the parser {#phase-1}",
-          "hash": "04808e55",
-          "state": ""
-        },
-        {
-          "head": "Phase 2 — Glass compositing: fewer, cheaper backdrop layers {#phase-2}",
-          "hash": "d43ea7ca",
-          "state": ""
-        },
-        {
-          "head": "Phase 3 — Runtime: WebGL and motion loops {#phase-3}",
-          "hash": "576c3001",
-          "state": ""
-        },
-        {
-          "head": "Phase 4 — Interaction: scroll and pointer handlers {#phase-4}",
-          "hash": "68d1b773",
-          "state": ""
-        },
-        {
-          "head": "Phase 5 — CSS paint budget {#phase-5}",
-          "hash": "a834b542",
-          "state": ""
-        },
-        {
-          "head": "Phase 6 — Gate: measure and prove no visual change {#phase-6}",
-          "hash": "99995784",
-          "state": ""
-        }
-      ]
-    },
-    {
-      "sha": null,
-      "date": "2026-11-23",
-      "hash": "80d60794",
-      "sections": [
-        {
-          "head": "Phase 1 — Load path: stop blocking the parser {#phase-1}",
-          "hash": "f93d8d03",
-          "state": "3/3"
-        },
-        {
-          "head": "Phase 2 — Glass compositing: fewer, cheaper backdrop layers {#phase-2}",
-          "hash": "21ef8efa",
-          "state": "2/3"
-        },
-        {
-          "head": "Phase 3 — Runtime: WebGL and motion loops {#phase-3}",
-          "hash": "046f9235",
-          "state": "2/3"
-        },
-        {
-          "head": "Phase 4 — Interaction: scroll and pointer handlers {#phase-4}",
-          "hash": "ca9e950f",
-          "state": "2/2"
-        },
-        {
-          "head": "Phase 5 — CSS paint budget {#phase-5}",
-          "hash": "ee8bf016",
-          "state": "1/2"
-        },
-        {
-          "head": "Phase 6 — Gate: measure and prove no visual change {#phase-6}",
-          "hash": "2f9b0691",
-          "state": "2/2"
-        }
-      ]
-    },
-    {
-      "sha": null,
-      "date": "2026-11-23",
-      "hash": "af2b23e5",
-      "sections": [
-        {
-          "head": "Phase 1 — Load path: stop blocking the parser {#phase-1}",
-          "hash": "f93d8d03",
-          "state": "3/3"
-        },
-        {
-          "head": "Phase 2 — Glass compositing: fewer, cheaper backdrop layers {#phase-2}",
-          "hash": "21ef8efa",
-          "state": "2/3"
-        },
-        {
-          "head": "Phase 3 — Runtime: WebGL and motion loops {#phase-3}",
-          "hash": "046f9235",
-          "state": "2/3"
-        },
-        {
-          "head": "Phase 4 — Interaction: scroll and pointer handlers {#phase-4}",
-          "hash": "ca9e950f",
-          "state": "2/2"
-        },
-        {
-          "head": "Phase 5 — CSS paint budget {#phase-5}",
-          "hash": "ee8bf016",
-          "state": "1/2"
-        },
-        {
-          "head": "Phase 6 — Gate: measure and prove no visual change {#phase-6}",
-          "hash": "2f9b0691",
-          "state": "2/2"
-        }
-      ]
-    },
-    {
-      "sha": null,
+      "sha": "31320c6c3627c18d15191d468ec6bbda53e9714a",
       "date": "2026-11-30",
       "hash": "1f5158f0",
       "sections": [
@@ -15751,43 +13253,7 @@
   ],
   "2026-11-16_000000-lump-sum-builds.md": [
     {
-      "sha": null,
-      "date": "2026-11-16",
-      "hash": "dd1ce6a4",
-      "sections": [
-        {
-          "head": "Phase 1 — Gem cut fidelity {#phase-1}",
-          "hash": "a7fdc888",
-          "state": "0/1"
-        }
-      ]
-    },
-    {
-      "sha": null,
-      "date": "2026-11-16",
-      "hash": "86889286",
-      "sections": [
-        {
-          "head": "Phase 1 — Gem cut fidelity {#phase-1}",
-          "hash": "c44d09aa",
-          "state": "0/1"
-        }
-      ]
-    },
-    {
-      "sha": null,
-      "date": "2026-11-20",
-      "hash": "361037e2",
-      "sections": [
-        {
-          "head": "Phase 1 — Gem cut fidelity {#phase-1}",
-          "hash": "d6e49282",
-          "state": "0/1"
-        }
-      ]
-    },
-    {
-      "sha": null,
+      "sha": "e2a0b9f13dd730fdbe31fda105851769321a782d",
       "date": "2026-11-20",
       "hash": "d07e8339",
       "sections": [
@@ -15801,81 +13267,7 @@
   ],
   "2026-11-28_210000-gem-mobile-fidelity.md": [
     {
-      "sha": null,
-      "date": "2026-11-29",
-      "hash": "33ffcc4b",
-      "sections": [
-        {
-          "head": "Phase 1 — Measure the real target {#phase-1}",
-          "hash": "79dd2b83",
-          "state": "3/3"
-        },
-        {
-          "head": "Phase 2 — Tier policy that ships on its own {#phase-2}",
-          "hash": "6ff0d069",
-          "state": "4/4"
-        },
-        {
-          "head": "Phase 3 — Interior radiance bake {#phase-3}",
-          "hash": "e159cafe",
-          "state": "0/7"
-        },
-        {
-          "head": "Phase 4 — Fidelity composite (machine-judged) {#phase-4}",
-          "hash": "0113d563",
-          "state": "2/2"
-        },
-        {
-          "head": "Phase 5 — Entry-class fallback: baked turntable {#phase-5}",
-          "hash": "eb7b3d3f",
-          "state": "3/3"
-        },
-        {
-          "head": "Phase 6 — Ship {#phase-6}",
-          "hash": "0dbdd53b",
-          "state": "3/3"
-        }
-      ]
-    },
-    {
-      "sha": null,
-      "date": "2026-11-29",
-      "hash": "d3b44319",
-      "sections": [
-        {
-          "head": "Phase 1 — Measure the real target {#phase-1}",
-          "hash": "ec50f405",
-          "state": "3/3"
-        },
-        {
-          "head": "Phase 2 — Tier policy that ships on its own {#phase-2}",
-          "hash": "e68eed19",
-          "state": "4/4"
-        },
-        {
-          "head": "Phase 3 — Interior radiance bake {#phase-3}",
-          "hash": "e159cafe",
-          "state": "0/7"
-        },
-        {
-          "head": "Phase 4 — Fidelity composite (machine-judged) {#phase-4}",
-          "hash": "be835e6b",
-          "state": "2/2"
-        },
-        {
-          "head": "Phase 5 — Entry-class fallback: baked turntable {#phase-5}",
-          "hash": "91f303e9",
-          "state": "3/3"
-        },
-        {
-          "head": "Phase 6 — Ship {#phase-6}",
-          "hash": "7d4e1fad",
-          "state": "3/3"
-        }
-      ]
-    },
-    {
-      "sha": null,
+      "sha": "35ec3ce7e80d33220dbb86a6213e006299870741",
       "date": "2026-11-29",
       "hash": "26d7ae3f",
       "sections": [

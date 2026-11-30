@@ -1,5 +1,5 @@
 import fs from 'fs'; import {execSync} from 'child_process'; import {fileURLToPath} from 'url'; import {dirname,join} from 'path';
-import { split, state, hash } from '../src/pitch/changelog-parse.js';
+import { chunks, split, hash } from '../src/pitch/changelog-parse.js';
 const root=join(dirname(fileURLToPath(import.meta.url)),'..');
 const DS=['DESIGN.md','design-system','tokens','src','prototype','preview.html','scripts','tests','gallery.css','public/foundations','public/language-panel.html','index.html','gallery.html','pitch.html','pitch-changelog.html','changelog.html','vite.config.js','public/pitch','public/pitch-v2'];
 let log=''; try{log=execSync(`git log --format='%H|%h|%ad|%s' --date=format:'%Y-%m-%d|%H:%M' -- ${DS.join(' ')}`,{encoding:'utf8'})}catch{log=''}
@@ -42,41 +42,43 @@ let prevHist={}; try{prevHist=JSON.parse(fs.readFileSync(HIST_PATH,'utf8'))}catc
 const hist={...prevHist};
 let histChanged=false;
 const today=new Date().toISOString().slice(0,10);
+// A task is only a `### Task N` heading (N may carry a letter, e.g. 12A), title and ✓ optional.
+// Other `###` subsections, `## Phase` heads, `####` headings and fenced lines never count.
+const TASK_HEAD=/^###\s+Task\s+[0-9]+[A-Za-z]?(?=\s|:|$)/;
+const taskState=(raw)=>{let fence=false,total=0,done=0,boxes=0,checked=0;
+  for(const ln of raw.split('\n')){
+    if(/^\s*```/.test(ln)){fence=!fence;continue} if(fence)continue;
+    if(TASK_HEAD.test(ln)){total++;if(/✓/.test(ln)&&!/✗/.test(ln))done++;continue}
+    const cb=ln.match(/^\s*- \[([ xX])\]/); if(cb){boxes++;if(cb[1]!==' ')checked++}
+  }
+  return total?`${done}/${total}`:(boxes?`${checked}/${boxes}`:'');
+};
+const sectionsOf=(md)=>{const states=new Map();
+  for(const raw of chunks(md).slice(1)){const nl=raw.indexOf('\n'),head=raw.slice(0,nl).trim(); if(/^Phase \d/.test(head))states.set(head,taskState(raw))}
+  return split(md).map(s=>({head:s.head,hash:hash(s.body),state:states.get(s.head)||''}));
+};
+// Clean at HEAD = tracked file byte-identical to HEAD (no staged or worktree diff).
+const cleanAtHead=(rel)=>{try{execSync(`git ls-files --error-unmatch -- "${rel}"`,{cwd:root,stdio:'ignore'}); execSync(`git diff --quiet HEAD -- "${rel}"`,{cwd:root,stdio:'ignore'}); return true}catch{return false}};
 for(const file of plans){
-  let md=''; try{md=fs.readFileSync(join(root,'.hermes/plans',file),'utf8')}catch{continue}
-  const curHash=hash(md);
-  const sprints=split(md);
-  const sections=sprints.map(s=>({head:s.head, hash:hash(s.body), state:state(s.body)}));
-  let sha=null, date=today;
-  try{
-    const st=execSync(`git status --porcelain -- ".hermes/plans/${file}"`,{encoding:'utf8'}).trim();
-    const isDirty=!!st;
-    if(!isDirty){
-      const line=execSync(`git log -1 --format='%H|%ad' --date=short -- ".hermes/plans/${file}"`,{encoding:'utf8'}).trim();
-      if(line){ const [h,d]=line.split('|'); if(h){ sha=h; date=d; } }
-    }
-  }catch{}
-  const arr=hist[file]||[];
+  const rel=`.hermes/plans/${file}`;
+  let md=''; try{md=fs.readFileSync(join(root,rel),'utf8')}catch{continue}
+  const curHash=hash(md), sections=sectionsOf(md);
+  // Keep committed, unique-hash snapshots only — drops null-sha dirty-run rows and dupes, in order.
+  const prev=hist[file]||[], seen=new Set(), arr=[];
+  for(const e of prev){ if(e&&e.sha&&e.hash&&!seen.has(e.hash)){ seen.add(e.hash); arr.push(e) } }
+  if(arr.length!==prev.length) histChanged=true;
   const idx=arr.findIndex(e=>e.hash===curHash);
-  if(idx!==-1){
-    if(idx!==arr.length-1){
-      const entry=arr.splice(idx,1)[0];
-      arr.push(entry);
-      histChanged=true;
-    }
-  } else {
-    arr.push({sha, date, hash:curHash, sections});
-    histChanged=true;
+  if(idx!==-1){ // same content = same revision: refresh states in place, never reorder or append
+    if(JSON.stringify(arr[idx].sections)!==JSON.stringify(sections)){ arr[idx].sections=sections; histChanged=true; }
+  } else if(cleanAtHead(rel)){
+    let sha=null,date=today;
+    try{ const [h,d]=execSync(`git log -1 --format='%H|%ad' --date=short -- "${rel}"`,{encoding:'utf8',cwd:root}).trim().split('|'); if(h){sha=h;date=d} }catch{}
+    if(sha){ arr.push({sha,date,hash:curHash,sections}); histChanged=true; }
   }
   hist[file]=arr;
 }
 let prevHistStr=''; try{prevHistStr=JSON.stringify(prevHist)}catch{}
-const curHistStr=JSON.stringify(hist);
-if(curHistStr!==prevHistStr) histChanged=true;
-if(histChanged){
-  fs.writeFileSync(HIST_PATH, JSON.stringify(hist,null,2));
-} else {
-  if(!fs.existsSync(HIST_PATH)) fs.writeFileSync(HIST_PATH, JSON.stringify(hist,null,2));
-}
+if(JSON.stringify(hist)!==prevHistStr) histChanged=true;
+if(histChanged || !fs.existsSync(HIST_PATH)) fs.writeFileSync(HIST_PATH, JSON.stringify(hist,null,2));
 const revs=Object.values(hist).reduce((a,v)=>a+v.length,0);
 console.log(`✓ ds-track — ${plans.length} plans · ${commits.length} DS commits (${linked} linked) · ${wip.length} wip · ${revs} revs · cont ${cont} ${tagged}/${plans.length} tagged`);

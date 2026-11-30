@@ -1,5 +1,5 @@
 {
-  "generated": "2026-11-30T10:06:46.621Z",
+  "generated": "2026-11-30T10:36:10.905Z",
   "continuation": "20260909_145218_9888b1",
   "plans": [
     "2026-09-16_180000-crm-design-system.md",
@@ -27,6 +27,42 @@
     "2026-11-28_210000-gem-mobile-fidelity.md"
   ],
   "commits": [
+    {
+      "sha": "0a335d6",
+      "full": "0a335d60146b90b7bff4da027d1e72d9cf09fe93",
+      "date": "2026-11-30",
+      "time": "16:06",
+      "subject": "docs(ds): give the DS README its front door and true coverage",
+      "plan": null,
+      "anchor": null
+    },
+    {
+      "sha": "ba6ad2a",
+      "full": "ba6ad2a3b01ae13d3018629ce80f3a2e0b4560ce",
+      "date": "2026-11-30",
+      "time": "16:05",
+      "subject": "docs(ds): trim DESIGN.md to shipping truth and document the ceremony quarantine",
+      "plan": null,
+      "anchor": null
+    },
+    {
+      "sha": "9697860",
+      "full": "96978602bfd04cae60d1375118386d81529413c8",
+      "date": "2026-11-30",
+      "time": "16:05",
+      "subject": "docs(ds): make navigation.md an index of the six specs",
+      "plan": null,
+      "anchor": null
+    },
+    {
+      "sha": "3975489",
+      "full": "39754897fb7a5d63459424e9a7490ef5a418da31",
+      "date": "2026-11-30",
+      "time": "16:05",
+      "subject": "chore(ds): delete the unused icon sprite",
+      "plan": null,
+      "anchor": null
+    },
     {
       "sha": "c305353",
       "full": "c305353fc929bc5253ff24f41133e096041d0ea0",
@@ -5365,5 +5401,7 @@
       "anchor": "phase-1"
     }
   ],
-  "wip": []
+  "wip": [
+    "M scripts/ds-track.mjs"
+  ]
 }
