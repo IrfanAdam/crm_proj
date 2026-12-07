@@ -1,5 +1,5 @@
 {
-  "generated": "2026-11-30T12:57:42.004Z",
+  "generated": "2026-12-07T16:42:06.228Z",
   "continuation": "20260909_145218_9888b1",
   "plans": [
     "2026-09-16_180000-crm-design-system.md",
@@ -27,6 +27,15 @@
     "2026-11-28_210000-gem-mobile-fidelity.md"
   ],
   "commits": [
+    {
+      "sha": "731f961",
+      "full": "731f9610e930dc7c2fc73c8df442c52a5abf8c37",
+      "date": "2026-11-30",
+      "time": "18:27",
+      "subject": "fix(ds): refuse to overwrite fuller changelog manifest from shallow clone",
+      "plan": "2026-09-23_002500-design-system-consolidation.md",
+      "anchor": "phase-7"
+    },
     {
       "sha": "c10926e",
       "full": "c10926ee3abe05e1bdf14f656cc40df0a2285f60",
@@ -5348,10 +5357,10 @@
     }
   ],
   "wip": [
-    "M  scripts/ds-track.mjs",
     "M src/js/mechanics/graphData.decisions.js",
     "M src/js/mechanics/graphData.js",
     "M src/js/mechanics/graphData.logic.js",
-    "M src/js/mechanics/graphData.schema.js"
+    "M src/js/mechanics/graphData.schema.js",
+    "A  src/patterns/OppsHome/crew-road-graph.js"
   ]
 }
