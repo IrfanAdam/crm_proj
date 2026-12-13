@@ -1,0 +1,82 @@
+<!-- ADAM/PAGE — public/pitch/mvp-phases.html · MVP + 8-week plan fragment (DRAFT) -->
+<section class="section mvp">
+<div class="section-label">MVP · <span class="mvp-draft">Draft — pending research</span></div>
+<div class="section-title">The MVP, phased by gates</div>
+<p class="mvp-lede">One ingest adapter into one rep timeline into one share artifact — <span class="hl">each phase starts only when the prior gate passes</span>. Weeks are sequence, not dates; <span class="hl">gates are the exit criteria, not the calendar</span>.</p>
+<div class="mvp-block" id="mvp-research"><h3 class="mvp-block-title"><span class="mvp-block-n">01</span> Research</h3>
+<p class="mvp-block-sub">Sources to confirm before build. Implications marked Draft stay open until interviews land.</p>
+<div class="table-wrap"><table><thead><tr><th>Source</th><th>Finding</th><th>Implication</th></tr></thead><tbody>
+<tr><td>Rep interviews (n=5)</td><td>Recognition arrives late or never after a close.</td><td>Recognition must land in real time. <span class="alpha-pill">Draft</span></td></tr>
+<tr><td>Manager interviews (n=5)</td><td>Pipeline reviews run on CRM data nobody trusts.</td><td>Manager view ships in Phase 1, gated on trust checks. <span class="alpha-pill">Draft</span></td></tr>
+<tr><td>CRM audit (n=50 sampled closes)</td><td>Rep-entered fields lag closes by days.</td><td>Single-adapter ingest first; manual entry out. <span class="alpha-pill">Draft</span></td></tr>
+<tr><td>Comp-plan review (3 orgs)</td><td>KPI definitions vary per org, change quarterly.</td><td>Rules org-configured, never hard-coded. <span class="alpha-pill">Draft</span></td></tr>
+<tr><td>Integration spike (HubSpot sandbox)</td><td>One CRM API covers the close event we need.</td><td>Phase 0 proves one adapter before a second. <span class="alpha-pill">Draft</span></td></tr>
+<tr><td>Retention data (early-tenure cohort)</td><td>Early-tenure reps churn fastest without feedback.</td><td>Rep timeline is core MVP, not a later layer. <span class="alpha-pill">Draft</span></td></tr>
+<tr><td>Security review (scoped-OAuth checklist)</td><td>CRM tokens and PII cross the integration boundary.</td><td>Least-privilege scopes + audit log from day one. <span class="alpha-pill">Draft</span></td></tr>
+<tr><td>Accessibility pass (320px + 5-rep pass)</td><td>Reps check progress on phones between calls.</td><td>Mobile-readable timeline is an NFR gate. <span class="alpha-pill">Draft</span></td></tr>
+</tbody></table></div></div>
+<div class="mvp-block" id="mvp-scope"><h3 class="mvp-block-title"><span class="mvp-block-n">02</span> Scope</h3>
+<div class="mvp-scope-grid"><div class="pos-card"><div class="pos-num">In scope</div><h3>One loop, end to end</h3><p>Single-adapter ingest, org-configured rules, real-time recognition, rep timeline, one manager share artifact, audit log.</p></div>
+<div class="pos-card"><div class="pos-num">Out of scope</div><h3>Explicitly deferred</h3><ul class="mvp-out-list">
+<li>Second CRM adapter — <span class="hl">re-enters when</span> the Phase 0 gate passes on adapter one.</li>
+<li>Custom reward catalogue — <span class="hl">re-enters when</span> reps redeem the default set ≥20 times.</li>
+<li>Forecasting / predictions — <span class="hl">re-enters when</span> the Phase 1 pipeline-trust gate passes.</li>
+<li>Manager-authored contests — <span class="hl">re-enters when</span> the Phase 2 retention gate passes.</li>
+</ul></div></div></div>
+<div class="mvp-block" id="mvp-requirements"><h3 class="mvp-block-title"><span class="mvp-block-n">03</span> Requirements</h3>
+<div class="mvp-fr-grid">
+<div class="mvp-fr"><div class="mvp-fr-id">FR-01 · Ingest</div><h4>Single-adapter CRM ingest</h4><p>Close events flow from one adapter (HubSpot first — native deal-stage webhooks, scoped OAuth; Salesforce deferred: heavier review).</p><div class="mvp-gate"><span>Done when</span>Close-to-ingest p95 under 60s, zero manual entry in the path.</div></div>
+<div class="mvp-fr"><div class="mvp-fr-id">FR-02 · Rules</div><h4>Org-configured KPI rules</h4><p>The org defines KPIs, thresholds, milestones; Alphas evaluates events against them.</p><div class="mvp-gate"><span>Done when</span>A non-engineer configures a rule end to end in 15 minutes or less.</div></div>
+<div class="mvp-fr"><div class="mvp-fr-id">FR-03 · Recognition</div><h4>Real-time recognition moment</h4><p>Qualifying events trigger an instant, visible reward — gem, ring, notification.</p><div class="mvp-gate"><span>Done when</span>Ingest-to-recognition p95 under 3s on 4G-class connections.</div></div>
+<div class="mvp-fr"><div class="mvp-fr-id">FR-04 · Timeline</div><h4>Rep progress timeline</h4><p>Every rep sees progress, milestones, history in one readable view.</p><div class="mvp-gate"><span>Done when</span>Usability pass with 5 reps closes with zero blocking issues.</div></div>
+<div class="mvp-fr"><div class="mvp-fr-id">FR-05 · Share</div><h4>Manager share artifact</h4><p>One exportable view a manager can trust in a pipeline review.</p><div class="mvp-gate"><span>Done when</span>Artifact matches CRM source data on 98% of sampled rows.</div></div>
+<div class="mvp-fr"><div class="mvp-fr-id">FR-06 · Audit</div><h4>Audit / export log</h4><p>Every reward links back to its triggering event and rule version.</p><div class="mvp-gate"><span>Done when</span>Full event-to-reward trace exports for any sampled day.</div></div>
+</div></div>
+<div class="mvp-block" id="mvp-nfr"><h3 class="mvp-block-title"><span class="mvp-block-n">04</span> Non-functionals</h3>
+<div class="table-wrap"><table><thead><tr><th>Area</th><th>Gate</th></tr></thead><tbody>
+<tr><td>Latency</td><td>Ingest-to-recognition p95 under 3s; close-to-ingest p95 under 60s on 4G-class connections. <span class="alpha-pill">Draft</span></td></tr>
+<tr><td>Privacy</td><td>Least-privilege CRM scopes; PII never crosses the boundary unlogged. <span class="alpha-pill">Draft</span></td></tr>
+<tr><td>Accessibility</td><td>Timeline readable at 320px; contrast passes project gates. <span class="alpha-pill">Draft</span></td></tr>
+<tr><td>Reliability</td><td>No silently dropped closes; adapter failures page before reps notice. <span class="alpha-pill">Draft</span></td></tr>
+</tbody></table></div></div>
+<div class="mvp-block" id="mvp-principles"><h3 class="mvp-block-title"><span class="mvp-block-n">05</span> Architecture principles</h3>
+<div class="theme-block"><div class="theme-title">How we build it</div><ul class="mvp-principles">
+<li><span class="hl">Phase-gated</span> — no phase starts until the prior gate passes; gates are exit criteria, not dates.</li>
+<li><span class="hl">Single-adapter first</span> — one ingest source proves the loop before a second is considered.</li>
+<li><span class="hl">Scenario, not forecast</span> — every number below is a planning scenario, never a commitment.</li>
+</ul></div></div>
+<div class="mvp-block" id="mvp-backlog"><h3 class="mvp-block-title"><span class="mvp-block-n">06</span> Backlog</h3>
+<div class="insight-trio mvp-phases">
+<div class="insight-card"><div class="num">0</div><h4>Prove the loop</h4><p>One adapter, one rule, one recognition moment. <span class="hl">Gate:</span> FR-01 + FR-03 gates pass.</p></div>
+<div class="insight-card"><div class="num">1</div><h4>Earn trust</h4><p>Rep timeline + manager share artifact. <span class="hl">Gate:</span> FR-04 + FR-05 gates pass.</p></div>
+<div class="insight-card"><div class="num">2</div><h4>Make it stick</h4><p>Org-configured rules UI + audit log. <span class="hl">Gate:</span> FR-02 + FR-06 gates pass.</p></div>
+<div class="insight-card"><div class="num">∞</div><h4>Scale</h4><p>Second adapter, catalogue, contests — each re-enters only on its trigger. <span class="hl">Gate:</span> out-of-scope triggers firing.</p></div>
+</div>
+<p class="mvp-scenario-note">Scenario model — planning figures, not commitments. Modelled on the $400K raise; funding left = $400K minus 8-week gross burn (burn/mo × ~2 mo).</p>
+<div class="table-wrap"><table><thead><tr><th>Scenario</th><th>Burn / mo</th><th>MRR target</th><th>Funding left</th></tr></thead><tbody>
+<tr><td>Minimal</td><td>$15K</td><td>$0</td><td>$370K</td></tr>
+<tr><td>Conservative</td><td>$25K</td><td>$1K</td><td>$350K</td></tr>
+<tr><td>Base</td><td>$35K</td><td>$3K</td><td>$330K</td></tr>
+<tr><td>Ideal</td><td>$50K</td><td>$8K</td><td>$300K</td></tr>
+</tbody></table></div></div>
+<div class="mvp-block" id="mvp-plan"><h3 class="mvp-block-title"><span class="mvp-block-n">07</span> 8-week plan</h3>
+<p class="mvp-block-sub">Weeks are sequence, not calendar dates. W6 and W8 are decision gates: proceed only if the gate passes.</p>
+<div class="mvp-weeks">
+<details class="mvp-week"><summary><span class="mvp-week-n">W1</span> Adapter spike <span class="mvp-week-gate">done: event flows in staging</span></summary><p><span class="hl">Build:</span> one-adapter spike against HubSpot sandbox. <span class="hl">Done:</span> a real close event lands in staging, no manual entry.</p></details>
+<details class="mvp-week"><summary><span class="mvp-week-n">W2</span> Rule evaluation <span class="mvp-week-gate">done: event → rule → decision</span></summary><p><span class="hl">Build:</span> rule engine over staged events. <span class="hl">Done:</span> qualifying events produce correct decisions on sample data.</p></details>
+<details class="mvp-week"><summary><span class="mvp-week-n">W3</span> Recognition moment <span class="mvp-week-gate">done: instant + visible</span></summary><p><span class="hl">Build:</span> gem / ring / notification delivery. <span class="hl">Done:</span> FR-03 latency gate passes on supported devices.</p></details>
+<details class="mvp-week"><summary><span class="mvp-week-n">W4</span> Rep timeline <span class="mvp-week-gate">done: readable at 320px</span></summary><p><span class="hl">Build:</span> progress, milestones, history in one view. <span class="hl">Done:</span> accessibility + usability gates pass with 5 reps.</p></details>
+<details class="mvp-week"><summary><span class="mvp-week-n">W5</span> Org rules UI <span class="mvp-week-gate">done: configured w/o engineering</span></summary><p><span class="hl">Build:</span> non-engineer rule configuration. <span class="hl">Done:</span> FR-02 done-when gate passes.</p></details>
+<details class="mvp-week is-gate"><summary><span class="mvp-week-n">W6 · Gate</span> Trust checkpoint <span class="mvp-week-gate">proceed only if: FR-01–04 gates pass</span></summary><p><span class="hl">Decision:</span> all Phase 0 + timeline gates green → proceed to share artifact; else hold one week or cut scope.</p></details>
+<details class="mvp-week"><summary><span class="mvp-week-n">W7</span> Share artifact + audit <span class="mvp-week-gate">done: trace exports clean</span></summary><p><span class="hl">Build:</span> manager view + event-to-reward trace. <span class="hl">Done:</span> FR-05 + FR-06 done-when gates pass.</p></details>
+<details class="mvp-week is-gate"><summary><span class="mvp-week-n">W8 · Gate</span> Ship checkpoint <span class="mvp-week-gate">proceed only if: all gates pass</span></summary><p><span class="hl">Decision:</span> every gate green → limited pilot; any gate red → fix-forward week, no scope added.</p></details>
+</div>
+<details class="mvp-gantt"><summary class="mvp-gantt-toggle">View timeline (Gantt) — scenario, not forecast</summary>
+<div class="mvp-gantt-grid" role="img" aria-label="Scenario timeline: phases 0 to 2 across eight weeks, decision gates at weeks 6 and 8.">
+<span class="mvp-gantt-h"></span><span class="mvp-gantt-h">W1</span><span class="mvp-gantt-h">W2</span><span class="mvp-gantt-h">W3</span><span class="mvp-gantt-h">W4</span><span class="mvp-gantt-h">W5</span><span class="mvp-gantt-h">W6</span><span class="mvp-gantt-h">W7</span><span class="mvp-gantt-h">W8</span>
+<span class="mvp-gantt-label">Phase 0</span><span class="mvp-bar" style="grid-row:2;grid-column:2/5"></span>
+<span class="mvp-gantt-label">Phase 1</span><span class="mvp-bar" style="grid-row:3;grid-column:4/7"></span>
+<span class="mvp-gantt-label">Phase 2</span><span class="mvp-bar" style="grid-row:4;grid-column:6/9"></span>
+<span class="mvp-gantt-label">Gates ◆</span><span class="mvp-dot" style="grid-row:5;grid-column:7"></span><span class="mvp-dot" style="grid-row:5;grid-column:9"></span>
+</div></details></div>
+</section>

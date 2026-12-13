@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-13T18:30:41.058Z",
+  "generated": "2026-12-13T18:38:25.590Z",
   "continuation": "20260909_145218_9888b1",
   "plans": [
     "2026-09-16_180000-crm-design-system.md",
@@ -27,6 +27,24 @@
     "2026-11-28_210000-gem-mobile-fidelity.md"
   ],
   "commits": [
+    {
+      "sha": "f849810",
+      "full": "f8498102162ff4e8c4d4311c25a762c076839de7",
+      "date": "2026-12-14",
+      "time": "00:08",
+      "subject": "fix(pitch): v2 mirrors for funding/MVP fragments + loader skips failed fetches",
+      "plan": "2026-09-21_000000-lump-sum-builds.md",
+      "anchor": "phase-7"
+    },
+    {
+      "sha": "add7bb7",
+      "full": "add7bb7e643396530814dbaa2ae1664b8e83fa0a",
+      "date": "2026-12-14",
+      "time": "00:00",
+      "subject": "feat(pitch): funding scenarios + MVP phases with market figures",
+      "plan": "2026-09-21_000000-lump-sum-builds.md",
+      "anchor": "phase-7"
+    },
     {
       "sha": "f7bb668",
       "full": "f7bb6684c2a9029f78b782828fc55b8d10ae9d58",
@@ -5366,10 +5384,9 @@
     }
   ],
   "wip": [
-    "M  pitch.html",
-    "A  public/pitch/funding.html",
-    "A  public/pitch/mvp-phases.html",
-    "A  src/pitch/pitch-funding.css",
-    "A  src/pitch/pitch-mvp.css"
+    "M src/js/mechanics/graphData.decisions.js",
+    "M src/js/mechanics/graphData.js",
+    "M src/js/mechanics/graphData.logic.js",
+    "M src/js/mechanics/graphData.schema.js"
   ]
 }

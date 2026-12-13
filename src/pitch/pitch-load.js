@@ -39,8 +39,8 @@ document.querySelectorAll("[data-pitch-docs]").forEach(function(el){
 // — Section: fetch + inject —
 function pitchLoad(el){
   var docs=el.dataset.pitchDocs.split(" ");
-  var jobs=docs.map(function(d){return fetch(d).then(function(r){return r.text();});});
-  return Promise.all(jobs).then(function(parts){el.innerHTML=parts.join("\n");});
+  var jobs=docs.map(function(d){return fetch(d).then(function(r){if(!r.ok){console.warn("[pitch] skip "+r.status+" "+d);return ""; }return r.text();}).catch(function(){console.warn("[pitch] skip failed fetch "+d);return ""; });});
+  return Promise.all(jobs).then(function(parts){parts=parts.filter(function(p){return p; });if(!parts.length) return;el.innerHTML=parts.join("\n");});
 }
 var pitchMounts=document.querySelectorAll("[data-pitch-docs]");
 var pitchJobs=Array.prototype.map.call(pitchMounts,pitchLoad);
