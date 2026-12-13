@@ -46,11 +46,14 @@
 .mvp-bar { height: 10px; border-radius: var(--radius-full); background: var(--primitive-sapphire-400); }
 .mvp-dot { width: 11px; height: 11px; transform: rotate(45deg); background: var(--primitive-citrine-400); border-radius: 2px; justify-self: center; }
 @media (max-width: 640px) { body .mvp-fr { padding: 1.1rem; } body .mvp-gantt-grid { grid-template-columns: 72px repeat(8, minmax(34px, 1fr)); padding: 1rem 0.8rem; } }
-/* plan drawer: CTA card + right-side panel (slide .32s, scrim fade .25s) */
-.mvp-plan-cta { display: flex; align-items: baseline; gap: 0.9rem; flex-wrap: wrap; border: 1px solid var(--primitive-sapphire-200); background: var(--violet-xs); border-radius: var(--radius-lg); padding: 1.1rem 1.4rem; text-decoration: none; }
-.mvp-plan-cta:hover { border-color: var(--violet); }
-.mvp-plan-cta-t { font-family: var(--font-display); font-weight: 700; font-size: 0.92rem; color: var(--ink); }
-.mvp-plan-cta-s { font-size: 0.78rem; color: var(--violet-mid); }
+/* plan teaser: slim 4-phase strip feeding one prominent drawer CTA (mirrors funding pattern) */
+.mvp-strip { margin-bottom: 1.4rem; }
+.mvp-plan-cta { display: inline-flex; align-items: baseline; gap: 0.7rem; flex-wrap: wrap; background: var(--violet); border: 1px solid var(--violet); border-radius: var(--radius-full); padding: 0.65rem 1.4rem; text-decoration: none; cursor: pointer; }
+.mvp-plan-cta:hover { background: var(--white); border-color: var(--violet); }
+.mvp-plan-cta-t { font-family: var(--font-display); font-weight: 700; font-size: 0.85rem; color: var(--white); }
+.mvp-plan-cta:hover .mvp-plan-cta-t { color: var(--violet); }
+.mvp-plan-cta-s { font-size: 0.78rem; color: var(--white); opacity: 0.85; }
+.mvp-plan-cta:hover .mvp-plan-cta-s { color: var(--violet-mid); opacity: 1; }
 .mvp-plan-backdrop { position: fixed; inset: 0; background: var(--ink); opacity: 0; visibility: hidden; transition: opacity 0.25s ease, visibility 0s linear 0.25s; z-index: 60; }
 .mvp-plan-panel { position: fixed; top: 0; right: 0; height: 100dvh; width: min(720px, 100vw); background: var(--white); border-left: 1px solid var(--rule); display: flex; flex-direction: column; transform: translateX(103%); visibility: hidden; transition: transform 0.32s cubic-bezier(0.32, 0.72, 0.24, 1), visibility 0s linear 0.32s; z-index: 61; }
 .mvp-plan-root.is-open .mvp-plan-backdrop, .mvp-plan-root:target .mvp-plan-backdrop { opacity: 0.45; visibility: visible; transition: opacity 0.25s ease; }
