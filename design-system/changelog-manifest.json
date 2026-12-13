@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-07T16:42:06.228Z",
+  "generated": "2026-12-13T18:30:41.058Z",
   "continuation": "20260909_145218_9888b1",
   "plans": [
     "2026-09-16_180000-crm-design-system.md",
@@ -27,6 +27,15 @@
     "2026-11-28_210000-gem-mobile-fidelity.md"
   ],
   "commits": [
+    {
+      "sha": "f7bb668",
+      "full": "f7bb6684c2a9029f78b782828fc55b8d10ae9d58",
+      "date": "2026-12-07",
+      "time": "22:11",
+      "subject": "fix(ops): route idle crew-crew wander on OSM footpath/service network, bounded by asset supply",
+      "plan": "2026-09-23_002500-design-system-consolidation.md",
+      "anchor": "phase-7"
+    },
     {
       "sha": "731f961",
       "full": "731f9610e930dc7c2fc73c8df442c52a5abf8c37",
@@ -5357,10 +5366,10 @@
     }
   ],
   "wip": [
-    "M src/js/mechanics/graphData.decisions.js",
-    "M src/js/mechanics/graphData.js",
-    "M src/js/mechanics/graphData.logic.js",
-    "M src/js/mechanics/graphData.schema.js",
-    "A  src/patterns/OppsHome/crew-road-graph.js"
+    "M  pitch.html",
+    "A  public/pitch/funding.html",
+    "A  public/pitch/mvp-phases.html",
+    "A  src/pitch/pitch-funding.css",
+    "A  src/pitch/pitch-mvp.css"
   ]
 }
