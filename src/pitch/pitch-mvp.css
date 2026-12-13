@@ -46,3 +46,35 @@
 .mvp-bar { height: 10px; border-radius: var(--radius-full); background: var(--primitive-sapphire-400); }
 .mvp-dot { width: 11px; height: 11px; transform: rotate(45deg); background: var(--primitive-citrine-400); border-radius: 2px; justify-self: center; }
 @media (max-width: 640px) { body .mvp-fr { padding: 1.1rem; } body .mvp-gantt-grid { grid-template-columns: 72px repeat(8, minmax(34px, 1fr)); padding: 1rem 0.8rem; } }
+/* plan drawer: CTA card + right-side panel (slide .32s, scrim fade .25s) */
+.mvp-plan-cta { display: flex; align-items: baseline; gap: 0.9rem; flex-wrap: wrap; border: 1px solid var(--primitive-sapphire-200); background: var(--violet-xs); border-radius: var(--radius-lg); padding: 1.1rem 1.4rem; text-decoration: none; }
+.mvp-plan-cta:hover { border-color: var(--violet); }
+.mvp-plan-cta-t { font-family: var(--font-display); font-weight: 700; font-size: 0.92rem; color: var(--ink); }
+.mvp-plan-cta-s { font-size: 0.78rem; color: var(--violet-mid); }
+.mvp-plan-backdrop { position: fixed; inset: 0; background: var(--ink); opacity: 0; visibility: hidden; transition: opacity 0.25s ease, visibility 0s linear 0.25s; z-index: 60; }
+.mvp-plan-panel { position: fixed; top: 0; right: 0; height: 100dvh; width: min(720px, 100vw); background: var(--white); border-left: 1px solid var(--rule); display: flex; flex-direction: column; transform: translateX(103%); visibility: hidden; transition: transform 0.32s cubic-bezier(0.32, 0.72, 0.24, 1), visibility 0s linear 0.32s; z-index: 61; }
+.mvp-plan-root.is-open .mvp-plan-backdrop, .mvp-plan-root:target .mvp-plan-backdrop { opacity: 0.45; visibility: visible; transition: opacity 0.25s ease; }
+.mvp-plan-root.is-open .mvp-plan-panel, .mvp-plan-root:target .mvp-plan-panel { transform: none; visibility: visible; transition: transform 0.32s cubic-bezier(0.32, 0.72, 0.24, 1); }
+.mvp-plan-head { background: var(--white); border-bottom: 1px solid var(--rule); padding: 1.4rem 1.6rem 1.1rem; }
+.mvp-plan-eyebrow { font-family: var(--font-display); font-size: var(--pitch-label-size); font-weight: var(--pitch-label-weight); letter-spacing: var(--pitch-label-tracking); text-transform: uppercase; color: var(--violet-mid); }
+.mvp-plan-head h2 { font-family: var(--font-display); font-size: 1.15rem; font-weight: 700; color: var(--ink); margin: 0.3rem 0 0.25rem; }
+.mvp-plan-desc { font-size: 0.84rem; color: var(--ink-3); line-height: 1.6; max-width: 56ch; }
+.mvp-plan-actions { display: flex; gap: 0.6rem; align-items: center; margin-top: 0.8rem; }
+.mvp-plan-export { font-family: var(--font-display); font-size: 0.75rem; font-weight: 600; color: var(--ink-2); background: var(--white); border: 1px solid var(--rule); border-radius: var(--radius-full); padding: 0.4rem 0.9rem; cursor: pointer; }
+.mvp-plan-export:hover { border-color: var(--violet); color: var(--ink); }
+.mvp-plan-close { display: inline-flex; align-items: center; justify-content: center; width: 1.9rem; height: 1.9rem; border: 1px solid var(--rule); border-radius: var(--radius-full); color: var(--ink-2); text-decoration: none; font-size: 0.85rem; line-height: 1; }
+.mvp-plan-close:hover { border-color: var(--violet); color: var(--ink); }
+.mvp-plan-controls { display: flex; gap: 0.8rem; align-items: center; flex-wrap: wrap; background: var(--white); border-bottom: 1px solid var(--rule); padding: 0.8rem 1.6rem; }
+.mvp-plan-pills { display: flex; gap: 0.4rem; flex-wrap: wrap; }
+.mvp-plan-pills button { font-family: var(--font-display); font-size: 0.72rem; font-weight: 600; color: var(--ink-2); background: var(--white); border: 1px solid var(--rule); border-radius: var(--radius-full); padding: 0.35rem 0.7rem; cursor: pointer; }
+.mvp-plan-pills button.is-active { background: var(--ink); border-color: var(--ink); color: var(--white); }
+.mvp-plan-body { overflow-y: auto; background: var(--violet-xs); padding: 1.4rem 1.6rem 2rem; display: grid; gap: 0.7rem; align-content: start; }
+.mvp-plan-phases { display: grid; gap: 0.7rem; }
+.mvp-plan-body .mvp-week h4 { font-family: var(--font-display); font-size: 0.88rem; font-weight: 700; color: var(--ink); display: flex; gap: 0.6rem; align-items: baseline; margin-bottom: 0.4rem; }
+.mvp-plan-rules { margin-top: 0.3rem; }
+.mvp-plan-scen table { background: var(--white); }
+.mvp-plan-foot { font-size: 0.78rem; color: var(--ink-3); line-height: 1.6; }
+.mvp-plan-foot { font-style: italic; }
+@media (max-width: 640px) { body .mvp-plan-head, body .mvp-plan-controls, body .mvp-plan-body { padding-left: 1rem; padding-right: 1rem; } }
+@media (prefers-reduced-motion: reduce) { .mvp-plan-backdrop, .mvp-plan-panel { transition: none; } }
+@media print { .mvp-plan-root { display: none; } }
