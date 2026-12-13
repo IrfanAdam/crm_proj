@@ -5,16 +5,16 @@
 <p class="mvp-lede">One ingest adapter into one rep timeline into one share artifact — <span class="hl">each phase starts only when the prior gate passes</span>. Phases are sequence, not dates; <span class="hl">gates are the exit criteria, not the calendar</span>.</p>
 <div class="mvp-block" id="mvp-research"><h3 class="mvp-block-title"><span class="mvp-block-n">01</span> Research</h3>
 <p class="mvp-block-sub">Sources to confirm before build. Implications marked Draft stay open until interviews land.</p>
-<div class="table-wrap"><table><thead><tr><th>Source</th><th>Finding</th><th>Implication</th></tr></thead><tbody>
-<tr><td>Rep interviews (n=5)</td><td>Recognition arrives late or never after a close.</td><td>Recognition must land in real time. <span class="alpha-pill">Draft</span></td></tr>
-<tr><td>Manager interviews (n=5)</td><td>Pipeline reviews run on CRM data nobody trusts.</td><td>Manager view ships in Phase 1, gated on trust checks. <span class="alpha-pill">Draft</span></td></tr>
-<tr><td>CRM audit (n=50 sampled closes)</td><td>Rep-entered fields lag closes by days.</td><td>Single-adapter ingest first; manual entry out. <span class="alpha-pill">Draft</span></td></tr>
-<tr><td>Comp-plan review (3 orgs)</td><td>KPI definitions vary per org, change quarterly.</td><td>Rules org-configured, never hard-coded. <span class="alpha-pill">Draft</span></td></tr>
-<tr><td>Integration spike (HubSpot sandbox)</td><td>One CRM API covers the close event we need.</td><td>Phase 0 proves one adapter before a second. <span class="alpha-pill">Draft</span></td></tr>
-<tr><td>Retention data (early-tenure cohort)</td><td>Early-tenure reps churn fastest without feedback.</td><td>Rep timeline is core MVP, not a later layer. <span class="alpha-pill">Draft</span></td></tr>
-<tr><td>Security review (scoped-OAuth checklist)</td><td>CRM tokens and PII cross the integration boundary.</td><td>Least-privilege scopes + audit log from day one. <span class="alpha-pill">Draft</span></td></tr>
-<tr><td>Accessibility pass (320px + 5-rep pass)</td><td>Reps check progress on phones between calls.</td><td>Mobile-readable timeline is an NFR gate. <span class="alpha-pill">Draft</span></td></tr>
-</tbody></table></div></div>
+<div class="mvp-src-grid">
+<div class="mvp-src"><div class="mvp-src-id">Rep interviews (n=5)</div><h4>Recognition arrives late or never after a close.</h4><p>Recognition must land in real time. <span class="alpha-pill">Draft</span></p></div>
+<div class="mvp-src"><div class="mvp-src-id">Manager interviews (n=5)</div><h4>Pipeline reviews run on CRM data nobody trusts.</h4><p>Manager view ships in Phase 1, gated on trust checks. <span class="alpha-pill">Draft</span></p></div>
+<div class="mvp-src"><div class="mvp-src-id">CRM audit (n=50 sampled closes)</div><h4>Rep-entered fields lag closes by days.</h4><p>Single-adapter ingest first; manual entry out. <span class="alpha-pill">Draft</span></p></div>
+<div class="mvp-src"><div class="mvp-src-id">Comp-plan review (3 orgs)</div><h4>KPI definitions vary per org, change quarterly.</h4><p>Rules org-configured, never hard-coded. <span class="alpha-pill">Draft</span></p></div>
+<div class="mvp-src"><div class="mvp-src-id">Integration spike (HubSpot sandbox)</div><h4>One CRM API covers the close event we need.</h4><p>Phase 0 proves one adapter before a second. <span class="alpha-pill">Draft</span></p></div>
+<div class="mvp-src"><div class="mvp-src-id">Retention data (early-tenure cohort)</div><h4>Early-tenure reps churn fastest without feedback.</h4><p>Rep timeline is core MVP, not a later layer. <span class="alpha-pill">Draft</span></p></div>
+<div class="mvp-src"><div class="mvp-src-id">Security review (scoped-OAuth checklist)</div><h4>CRM tokens and PII cross the integration boundary.</h4><p>Least-privilege scopes + audit log from day one. <span class="alpha-pill">Draft</span></p></div>
+<div class="mvp-src"><div class="mvp-src-id">Accessibility pass (320px + 5-rep pass)</div><h4>Reps check progress on phones between calls.</h4><p>Mobile-readable timeline is an NFR gate. <span class="alpha-pill">Draft</span></p></div>
+</div></div>
 <div class="mvp-block" id="mvp-scope"><h3 class="mvp-block-title"><span class="mvp-block-n">02</span> Scope</h3>
 <div class="mvp-scope-grid"><div class="pos-card"><div class="pos-num">In scope</div><h3>One loop, end to end</h3><p>Single-adapter ingest, org-configured rules, real-time recognition, rep timeline, one manager share artifact, audit log.</p></div>
 <div class="pos-card"><div class="pos-num">Out of scope</div><h3>Explicitly deferred</h3><ul class="mvp-out-list">
@@ -33,12 +33,12 @@
 <div class="mvp-fr"><div class="mvp-fr-id">FR-06 · Audit</div><h4>Audit / export log</h4><p>Every reward links back to its triggering event and rule version.</p><div class="mvp-gate"><span>Done when</span>Full event-to-reward trace exports for any sampled day.</div></div>
 </div></div>
 <div class="mvp-block" id="mvp-nfr"><h3 class="mvp-block-title"><span class="mvp-block-n">04</span> Non-functionals</h3>
-<div class="table-wrap"><table><thead><tr><th>Area</th><th>Gate</th></tr></thead><tbody>
-<tr><td>Latency</td><td>Ingest-to-recognition p95 under 3s; close-to-ingest p95 under 60s on 4G-class connections. <span class="alpha-pill">Draft</span></td></tr>
-<tr><td>Privacy</td><td>Least-privilege CRM scopes; PII never crosses the boundary unlogged. <span class="alpha-pill">Draft</span></td></tr>
-<tr><td>Accessibility</td><td>Timeline readable at 320px; contrast passes project gates. <span class="alpha-pill">Draft</span></td></tr>
-<tr><td>Reliability</td><td>No silently dropped closes; adapter failures page before reps notice. <span class="alpha-pill">Draft</span></td></tr>
-</tbody></table></div></div>
+<div class="mvp-src-grid">
+<div class="mvp-src"><div class="mvp-src-id">Latency</div><div class="mvp-gate"><span>Gate</span>Ingest-to-recognition p95 under 3s; close-to-ingest p95 under 60s on 4G-class connections. <span class="alpha-pill">Draft</span></div></div>
+<div class="mvp-src"><div class="mvp-src-id">Privacy</div><div class="mvp-gate"><span>Gate</span>Least-privilege CRM scopes; PII never crosses the boundary unlogged. <span class="alpha-pill">Draft</span></div></div>
+<div class="mvp-src"><div class="mvp-src-id">Accessibility</div><div class="mvp-gate"><span>Gate</span>Timeline readable at 320px; contrast passes project gates. <span class="alpha-pill">Draft</span></div></div>
+<div class="mvp-src"><div class="mvp-src-id">Reliability</div><div class="mvp-gate"><span>Gate</span>No silently dropped closes; adapter failures page before reps notice. <span class="alpha-pill">Draft</span></div></div>
+</div></div>
 <div class="mvp-block" id="mvp-principles"><h3 class="mvp-block-title"><span class="mvp-block-n">05</span> Architecture principles</h3>
 <div class="theme-block"><div class="theme-title">How we build it</div><ul class="mvp-principles">
 <li><span class="hl">Phase-gated</span> — no phase starts until the prior gate passes; gates are exit criteria, not dates.</li>
@@ -53,7 +53,7 @@
 <div class="insight-card"><div class="num">P2</div><h4>Make it stick</h4><p><span class="hl">Gate:</span> FR-02 + FR-06 pass.</p></div>
 <div class="insight-card"><div class="num">Scale</div><h4>Re-enter on trigger</h4><p><span class="hl">Gate:</span> out-of-scope triggers fire.</p></div>
 </div>
-<a class="mvp-plan-cta" href="#mvp-plan-drawer" data-open-plan><span class="mvp-plan-cta-t">Open phased backlog</span><span class="mvp-plan-cta-s">P0–P2 · Scale · done-when gates · scenarios · Export .md</span></a></div>
+<a class="mvp-plan-cta" href="#mvp-plan-drawer" data-open-plan><span class="mvp-plan-cta-t">Explore MVP phases</span><span class="mvp-plan-cta-s">P0–P2 · Scale · done-when gates · scenarios · Export .md</span></a></div>
 <div class="mvp-plan-root" id="mvp-plan-drawer">
 <a class="mvp-plan-backdrop" href="#mvp-plan" data-close-plan aria-hidden="true" tabindex="-1"></a>
 <aside class="mvp-plan-panel" role="dialog" aria-modal="true" aria-labelledby="mvp-plan-title">

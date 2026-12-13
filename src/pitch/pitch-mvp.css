@@ -81,3 +81,12 @@
 @media (max-width: 640px) { body .mvp-plan-head, body .mvp-plan-controls, body .mvp-plan-body { padding-left: 1rem; padding-right: 1rem; } }
 @media (prefers-reduced-motion: reduce) { .mvp-plan-backdrop, .mvp-plan-panel { transition: none; } }
 @media print { .mvp-plan-root { display: none; } }
+/* research + NFR card grids — insight/pos card language, token-only */
+.mvp-src-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.2rem; }
+@media (max-width: 900px) { .mvp-src-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 560px) { .mvp-src-grid { grid-template-columns: 1fr; } }
+.mvp-src { border-radius: var(--radius-lg); background: var(--white); border: 1px solid var(--rule); padding: 1.2rem 1.3rem; display: flex; flex-direction: column; gap: 0.45rem; }
+.mvp-src-id { font-family: var(--font-display); font-size: var(--pitch-label-size); font-weight: var(--pitch-label-weight); letter-spacing: var(--pitch-label-tracking); text-transform: uppercase; color: var(--violet-mid); }
+.mvp-src h4 { font-family: var(--font-display); font-size: 0.88rem; font-weight: 700; color: var(--ink); line-height: 1.5; }
+.mvp-src > p { font-size: 0.83rem; color: var(--ink-3); line-height: 1.6; }
+.mvp-src .mvp-gate { margin-top: 0.1rem; }

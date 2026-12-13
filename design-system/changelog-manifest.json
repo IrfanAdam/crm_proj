@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-13T19:18:07.562Z",
+  "generated": "2026-12-13T19:22:46.303Z",
   "continuation": "20260909_145218_9888b1",
   "plans": [
     "2026-09-16_180000-crm-design-system.md",
@@ -27,6 +27,15 @@
     "2026-11-28_210000-gem-mobile-fidelity.md"
   ],
   "commits": [
+    {
+      "sha": "9b70c47",
+      "full": "9b70c47324ac819b5c2c9f8e230dadfa52d9d335",
+      "date": "2026-12-14",
+      "time": "00:47",
+      "subject": "fix(pitch): concise phased-backlog teaser with drawer CTA",
+      "plan": "2026-09-21_000000-lump-sum-builds.md",
+      "anchor": "phase-7"
+    },
     {
       "sha": "c225db5",
       "full": "c225db5bb89862045d45cacca9487a963df67720",
