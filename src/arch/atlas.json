@@ -1,6 +1,6 @@
 {
   "meta": {
-    "generatedAt": "2026-11-30T10:39:06.452Z",
+    "generatedAt": "2026-12-14T12:19:35.145Z",
     "resolution": "L1",
     "lenses": [
       "logic",
@@ -50,7 +50,7 @@
       "src/patterns/EmptyState": "1b931bca1c115983",
       "src/patterns/MonitorScreen": "52f574fd368a2b01",
       "src/patterns/OperateScreen": "609f3d04a3a9207b",
-      "src/patterns/OppsHome": "a80f5325a66e33ae",
+      "src/patterns/OppsHome": "afa51d6d650cf5bd",
       "src/patterns/ReportsMatrix": "a0cc257aedab1420"
     }
   },

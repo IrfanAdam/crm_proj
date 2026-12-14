@@ -1,10 +1,29 @@
-<!-- ADAM/PAGE — public/pitch/mvp-phases.html · MVP + phased-backlog drawer fragment (DRAFT) -->
+<!-- ADAM/PAGE — public/pitch/mvp-phases.html · MVP teaser + phased-backlog drawer -->
 <section class="section mvp">
 <div class="section-label">MVP · <span class="mvp-draft">Draft — pending research</span></div>
 <div class="section-title">The MVP, phased by gates</div>
 <p class="mvp-lede">One ingest adapter into one rep timeline into one share artifact — <span class="hl">each phase starts only when the prior gate passes</span>. Phases are sequence, not dates; <span class="hl">gates are the exit criteria, not the calendar</span>.</p>
-<div class="mvp-block" id="mvp-research"><h3 class="mvp-block-title"><span class="mvp-block-n">01</span> Research</h3>
-<p class="mvp-block-sub">Sources to confirm before build. Implications marked Draft stay open until interviews land.</p>
+<div class="mvp-block" id="mvp-plan"><h3 class="mvp-block-title">Phased backlog, gated</h3>
+<p class="mvp-block-sub">Four phases, each starting only when the prior gate passes. Scale re-enters only on its triggers — <span class="hl">full done-when gates, research, scope, requirements and scenarios live in the drawer</span>.</p>
+<div class="insight-trio mvp-phases mvp-strip">
+<div class="insight-card"><div class="num">P0</div><h4>Prove the loop</h4><p><span class="hl">Gate:</span> FR-01 + FR-03 pass.</p></div>
+<div class="insight-card"><div class="num">P1</div><h4>Earn trust</h4><p><span class="hl">Gate:</span> FR-04 + FR-05 pass.</p></div>
+<div class="insight-card"><div class="num">P2</div><h4>Make it stick</h4><p><span class="hl">Gate:</span> FR-02 + FR-06 pass.</p></div>
+<div class="insight-card"><div class="num">Scale</div><h4>Re-enter on trigger</h4><p><span class="hl">Gate:</span> out-of-scope triggers fire.</p></div>
+</div>
+<a class="mvp-plan-cta" href="#mvp-drawer" data-open-plan><span class="mvp-plan-cta-t">Explore MVP phases</span><span class="mvp-plan-cta-s">P0–P2 · Scale · done-when gates · scenarios · Export .md</span></a></div>
+</section>
+<div class="mvp-backdrop" id="mvp-backdrop" hidden aria-hidden="true"></div>
+<aside class="mvp-drawer" id="mvp-drawer" hidden role="dialog" aria-modal="true" aria-labelledby="mvp-drawer-title">
+<div class="mvp-drawer-head"><div class="mvp-drawer-titlerow"><div>
+<div class="mvp-drawer-eyebrow">MVP · Phased backlog</div>
+<h2 id="mvp-drawer-title">Four phases, gated</h2>
+<p>Research, scope, requirements, non-functionals, phases and scenarios — the whole backlog behind the four phases.</p></div>
+<div class="mvp-drawer-actions"><button type="button" class="mvp-export" data-export-plan>Export .md</button><button type="button" class="mvp-close" id="mvp-drawer-close" aria-label="Close phased backlog" data-close-plan>✕</button></div></div>
+<div class="mvp-pills" role="group" aria-label="Jump to section"><button type="button" data-pill="mvp-sec-research">Research</button><button type="button" data-pill="mvp-sec-scope">Scope</button><button type="button" data-pill="mvp-sec-reqs">Requirements</button><button type="button" data-pill="mvp-sec-nfr">Non-functionals</button><button type="button" data-pill="mvp-sec-phases">Phases</button><button type="button" data-pill="mvp-sec-scenarios">Scenarios</button></div></div>
+<div class="mvp-drawer-body" id="mvp-drawer-body">
+<div class="mvp-sec" id="mvp-sec-research"><h3 class="mvp-sec-title"><span class="mvp-block-n">01</span> Research</h3>
+<p class="mvp-sec-sub">Sources to confirm before build. Implications marked Draft stay open until interviews land.</p>
 <div class="mvp-src-grid">
 <div class="mvp-src"><div class="mvp-src-id">Rep interviews (n=5)</div><h4>Recognition arrives late or never after a close.</h4><p>Recognition must land in real time. <span class="alpha-pill">Draft</span></p></div>
 <div class="mvp-src"><div class="mvp-src-id">Manager interviews (n=5)</div><h4>Pipeline reviews run on CRM data nobody trusts.</h4><p>Manager view ships in Phase 1, gated on trust checks. <span class="alpha-pill">Draft</span></p></div>
@@ -15,7 +34,7 @@
 <div class="mvp-src"><div class="mvp-src-id">Security review (scoped-OAuth checklist)</div><h4>CRM tokens and PII cross the integration boundary.</h4><p>Least-privilege scopes + audit log from day one. <span class="alpha-pill">Draft</span></p></div>
 <div class="mvp-src"><div class="mvp-src-id">Accessibility pass (320px + 5-rep pass)</div><h4>Reps check progress on phones between calls.</h4><p>Mobile-readable timeline is an NFR gate. <span class="alpha-pill">Draft</span></p></div>
 </div></div>
-<div class="mvp-block" id="mvp-scope"><h3 class="mvp-block-title"><span class="mvp-block-n">02</span> Scope</h3>
+<div class="mvp-sec" id="mvp-sec-scope"><h3 class="mvp-sec-title"><span class="mvp-block-n">02</span> Scope</h3>
 <div class="mvp-scope-grid"><div class="pos-card"><div class="pos-num">In scope</div><h3>One loop, end to end</h3><p>Single-adapter ingest, org-configured rules, real-time recognition, rep timeline, one manager share artifact, audit log.</p></div>
 <div class="pos-card"><div class="pos-num">Out of scope</div><h3>Explicitly deferred</h3><ul class="mvp-out-list">
 <li>Second CRM adapter — <span class="hl">re-enters when</span> the Phase 0 gate passes on adapter one.</li>
@@ -23,7 +42,7 @@
 <li>Forecasting / predictions — <span class="hl">re-enters when</span> the Phase 1 pipeline-trust gate passes.</li>
 <li>Manager-authored contests — <span class="hl">re-enters when</span> the Phase 2 retention gate passes.</li>
 </ul></div></div></div>
-<div class="mvp-block" id="mvp-requirements"><h3 class="mvp-block-title"><span class="mvp-block-n">03</span> Requirements</h3>
+<div class="mvp-sec" id="mvp-sec-reqs"><h3 class="mvp-sec-title"><span class="mvp-block-n">03</span> Requirements</h3>
 <div class="mvp-fr-grid">
 <div class="mvp-fr"><div class="mvp-fr-id">FR-01 · Ingest</div><h4>Single-adapter CRM ingest</h4><p>Close events flow from one adapter (HubSpot first — native deal-stage webhooks, scoped OAuth; Salesforce deferred: heavier review).</p><div class="mvp-gate"><span>Done when</span>Close-to-ingest p95 under 60s, zero manual entry in the path.</div></div>
 <div class="mvp-fr"><div class="mvp-fr-id">FR-02 · Rules</div><h4>Org-configured KPI rules</h4><p>The org defines KPIs, thresholds, milestones; Alphas evaluates events against them.</p><div class="mvp-gate"><span>Done when</span>A non-engineer configures a rule end to end in 15 minutes or less.</div></div>
@@ -32,45 +51,44 @@
 <div class="mvp-fr"><div class="mvp-fr-id">FR-05 · Share</div><h4>Manager share artifact</h4><p>One exportable view a manager can trust in a pipeline review.</p><div class="mvp-gate"><span>Done when</span>Artifact matches CRM source data on 98% of sampled rows.</div></div>
 <div class="mvp-fr"><div class="mvp-fr-id">FR-06 · Audit</div><h4>Audit / export log</h4><p>Every reward links back to its triggering event and rule version.</p><div class="mvp-gate"><span>Done when</span>Full event-to-reward trace exports for any sampled day.</div></div>
 </div></div>
-<div class="mvp-block" id="mvp-nfr"><h3 class="mvp-block-title"><span class="mvp-block-n">04</span> Non-functionals</h3>
+<div class="mvp-sec" id="mvp-sec-nfr"><h3 class="mvp-sec-title"><span class="mvp-block-n">04</span> Non-functionals</h3>
 <div class="mvp-src-grid">
 <div class="mvp-src"><div class="mvp-src-id">Latency</div><div class="mvp-gate"><span>Gate</span>Ingest-to-recognition p95 under 3s; close-to-ingest p95 under 60s on 4G-class connections. <span class="alpha-pill">Draft</span></div></div>
 <div class="mvp-src"><div class="mvp-src-id">Privacy</div><div class="mvp-gate"><span>Gate</span>Least-privilege CRM scopes; PII never crosses the boundary unlogged. <span class="alpha-pill">Draft</span></div></div>
 <div class="mvp-src"><div class="mvp-src-id">Accessibility</div><div class="mvp-gate"><span>Gate</span>Timeline readable at 320px; contrast passes project gates. <span class="alpha-pill">Draft</span></div></div>
 <div class="mvp-src"><div class="mvp-src-id">Reliability</div><div class="mvp-gate"><span>Gate</span>No silently dropped closes; adapter failures page before reps notice. <span class="alpha-pill">Draft</span></div></div>
 </div></div>
-<div class="mvp-block" id="mvp-principles"><h3 class="mvp-block-title"><span class="mvp-block-n">05</span> Architecture principles</h3>
+<div class="mvp-sec" id="mvp-sec-principles"><h3 class="mvp-sec-title"><span class="mvp-block-n">05</span> Architecture principles</h3>
 <div class="theme-block"><div class="theme-title">How we build it</div><ul class="mvp-principles">
 <li><span class="hl">Phase-gated</span> — no phase starts until the prior gate passes; gates are exit criteria, not dates.</li>
 <li><span class="hl">Single-adapter first</span> — one ingest source proves the loop before a second is considered.</li>
 <li><span class="hl">Scenario, not forecast</span> — every number below is a planning scenario, never a commitment.</li>
 </ul></div></div>
-<div class="mvp-block" id="mvp-plan"><h3 class="mvp-block-title"><span class="mvp-block-n">06</span> Phased backlog, gated</h3>
-<p class="mvp-block-sub">Four phases, each starting only when the prior gate passes. Scale re-enters only on its triggers — <span class="hl">full done-when gates live in the drawer</span>.</p>
-<div class="insight-trio mvp-phases mvp-strip">
-<div class="insight-card"><div class="num">P0</div><h4>Prove the loop</h4><p><span class="hl">Gate:</span> FR-01 + FR-03 pass.</p></div>
-<div class="insight-card"><div class="num">P1</div><h4>Earn trust</h4><p><span class="hl">Gate:</span> FR-04 + FR-05 pass.</p></div>
-<div class="insight-card"><div class="num">P2</div><h4>Make it stick</h4><p><span class="hl">Gate:</span> FR-02 + FR-06 pass.</p></div>
-<div class="insight-card"><div class="num">Scale</div><h4>Re-enter on trigger</h4><p><span class="hl">Gate:</span> out-of-scope triggers fire.</p></div>
-</div>
-<a class="mvp-plan-cta" href="#mvp-plan-drawer" data-open-plan><span class="mvp-plan-cta-t">Explore MVP phases</span><span class="mvp-plan-cta-s">P0–P2 · Scale · done-when gates · scenarios · Export .md</span></a></div>
-<div class="mvp-plan-root" id="mvp-plan-drawer">
-<a class="mvp-plan-backdrop" href="#mvp-plan" data-close-plan aria-hidden="true" tabindex="-1"></a>
-<aside class="mvp-plan-panel" role="dialog" aria-modal="true" aria-labelledby="mvp-plan-title">
-<div class="mvp-plan-head"><p class="mvp-plan-eyebrow">MVP · Phased backlog</p><h2 id="mvp-plan-title">Four phases, gated</h2><p class="mvp-plan-desc">Each phase starts only when the prior gate passes. Scale items re-enter only when their triggers fire.</p><div class="mvp-plan-actions"><button type="button" class="mvp-plan-export" data-export-plan>Export .md</button><a class="mvp-plan-close" href="#mvp-plan" data-close-plan aria-label="Close phased backlog">✕</a></div></div>
-<div class="mvp-plan-controls"><div class="mvp-plan-pills" role="group" aria-label="Jump to phase"><button type="button" data-pill="mvp-ph0">P0</button><button type="button" data-pill="mvp-ph1">P1</button><button type="button" data-pill="mvp-ph2">P2</button><button type="button" data-pill="mvp-phscale">Scale</button></div></div>
-<div class="mvp-plan-body"><div class="mvp-plan-phases">
-<article class="mvp-week" id="mvp-ph0"><h4><span class="mvp-week-n">P0</span> Prove the loop</h4><p><span class="hl">Build:</span> single-adapter ingest, one KPI rule, one recognition moment. <span class="hl">Scope:</span> one adapter, staging to device.</p><div class="mvp-gate"><span>Done when</span>FR-01 gate passes (close-to-ingest p95 under 60s, zero manual entry) + FR-03 gate passes (ingest-to-recognition p95 under 3s).</div></article>
-<article class="mvp-week" id="mvp-ph1"><h4><span class="mvp-week-n">P1</span> Earn trust</h4><p><span class="hl">Build:</span> rep progress timeline + one manager share artifact. <span class="hl">Scope:</span> readable at 320px, exportable view.</p><div class="mvp-gate"><span>Done when</span>FR-04 gate passes (5-rep pass, zero blocking issues) + FR-05 gate passes (artifact matches CRM source on 98% of sampled rows).</div></article>
-<article class="mvp-week" id="mvp-ph2"><h4><span class="mvp-week-n">P2</span> Make it stick</h4><p><span class="hl">Build:</span> org-configured rules UI + audit / export log. <span class="hl">Scope:</span> non-engineer config, full event-to-reward trace.</p><div class="mvp-gate"><span>Done when</span>FR-02 gate passes (rule configured end to end in 15 minutes or less) + FR-06 gate passes (trace exports for any sampled day).</div></article>
-<article class="mvp-week is-gate" id="mvp-phscale"><h4><span class="mvp-week-n">Scale</span> Re-enter on trigger</h4><p><span class="hl">Hold:</span> second adapter, custom catalogue, forecasting, manager contests — each re-enters only when its out-of-scope trigger fires.</p><div class="mvp-gate"><span>Proceed only if</span>P0–P2 gates pass and the item's trigger fires (Phase 0 gate, ≥20 default redemptions, pipeline-trust gate, retention gate).</div></article>
-</div>
-<div class="table-wrap mvp-plan-scen"><table><thead><tr><th>Scenario</th><th>Burn / mo</th><th>MRR target</th><th>Funding left</th></tr></thead><tbody>
+<div class="mvp-sec" id="mvp-sec-phases"><h3 class="mvp-sec-title"><span class="mvp-block-n">06</span> Phased backlog, gated</h3>
+<p class="mvp-sec-sub">Four phases, each starting only when the prior gate passes. Scale re-enters only on its triggers.</p>
+<div class="mvp-phases">
+<article class="mvp-phase" id="mvp-ph0"><header class="mvp-phase-head"><span class="mvp-phase-n">P0</span><h4>Prove the loop</h4></header>
+<div class="mvp-phase-rows"><div class="mvp-phase-row"><span class="mvp-phase-k">Build</span><p>Single-adapter ingest, one KPI rule, one recognition moment.</p></div><div class="mvp-phase-row"><span class="mvp-phase-k">Scope</span><p>One adapter, staging to device.</p></div></div>
+<div class="mvp-phase-gate"><span class="mvp-phase-k">Done when</span><p>FR-01 gate passes (close-to-ingest p95 under 60s, zero manual entry) + FR-03 gate passes (ingest-to-recognition p95 under 3s).</p></div></article>
+<article class="mvp-phase" id="mvp-ph1"><header class="mvp-phase-head"><span class="mvp-phase-n">P1</span><h4>Earn trust</h4></header>
+<div class="mvp-phase-rows"><div class="mvp-phase-row"><span class="mvp-phase-k">Build</span><p>Rep progress timeline + one manager share artifact.</p></div><div class="mvp-phase-row"><span class="mvp-phase-k">Scope</span><p>Readable at 320px, exportable view.</p></div></div>
+<div class="mvp-phase-gate"><span class="mvp-phase-k">Done when</span><p>FR-04 gate passes (5-rep pass, zero blocking issues) + FR-05 gate passes (artifact matches CRM source on 98% of sampled rows).</p></div></article>
+<article class="mvp-phase" id="mvp-ph2"><header class="mvp-phase-head"><span class="mvp-phase-n">P2</span><h4>Make it stick</h4></header>
+<div class="mvp-phase-rows"><div class="mvp-phase-row"><span class="mvp-phase-k">Build</span><p>Org-configured rules UI + audit / export log.</p></div><div class="mvp-phase-row"><span class="mvp-phase-k">Scope</span><p>Non-engineer config, full event-to-reward trace.</p></div></div>
+<div class="mvp-phase-gate"><span class="mvp-phase-k">Done when</span><p>FR-02 gate passes (rule configured end to end in 15 minutes or less) + FR-06 gate passes (trace exports for any sampled day).</p></div></article>
+<article class="mvp-phase is-gate" id="mvp-phscale"><header class="mvp-phase-head"><span class="mvp-phase-n">Scale</span><h4>Re-enter on trigger</h4></header>
+<div class="mvp-phase-rows"><div class="mvp-phase-row"><span class="mvp-phase-k">Hold</span><p>Second adapter, custom catalogue, forecasting, manager contests — each re-enters only when its out-of-scope trigger fires.</p></div></div>
+<div class="mvp-phase-gate"><span class="mvp-phase-k">Proceed only if</span><p>P0–P2 gates pass and the item's trigger fires (Phase 0 gate, ≥20 default redemptions, pipeline-trust gate, retention gate).</p></div></article>
+</div></div>
+<div class="mvp-sec" id="mvp-sec-scenarios"><h3 class="mvp-sec-title"><span class="mvp-block-n">07</span> Scenario model</h3>
+<div class="mvp-scen-card"><div class="mvp-scen-label">Scenario model · plan, not promise</div>
+<div class="mvp-scen-scroll"><table class="mvp-scen-table"><thead><tr><th scope="col">Scenario</th><th scope="col" class="mvp-num">Burn / mo</th><th scope="col" class="mvp-num">MRR target</th><th scope="col" class="mvp-num">Funding left</th></tr></thead><tbody>
 <tr><td>Minimal</td><td>$15K</td><td>$0</td><td>$370K</td></tr>
 <tr><td>Conservative</td><td>$25K</td><td>$1K</td><td>$350K</td></tr>
 <tr><td>Base</td><td>$35K</td><td>$3K</td><td>$330K</td></tr>
 <tr><td>Ideal</td><td>$50K</td><td>$8K</td><td>$300K</td></tr>
-</tbody></table></div>
-<div class="mvp-week is-gate mvp-plan-rules"><h4><span class="mvp-week-n">Rules</span> Standing gates</h4><p>No phase starts until the prior gate passes. Any red gate holds one week or cuts scope — scope is never added mid-run.</p></div>
-<p class="mvp-plan-foot">Scenario model — planning figures, not commitments. Modelled on the $400K raise; funding left = $400K minus phased gross burn.</p></div></aside></div>
-</section>
+</tbody></table></div></div></div>
+<article class="mvp-phase is-rule" id="mvp-sec-rules"><header class="mvp-phase-head"><span class="mvp-phase-n">Rules</span><h4>Standing gates</h4></header>
+<div class="mvp-phase-rows"><div class="mvp-phase-row"><span class="mvp-phase-k">Always</span><p>No phase starts until the prior gate passes. Any red gate holds one week or cuts scope — scope is never added mid-run.</p></div></div></article>
+<p class="mvp-footnote">Scenario model — planning figures, not commitments. Modelled on the $400K raise; funding left = $400K minus phased gross burn.</p>
+</div></aside>

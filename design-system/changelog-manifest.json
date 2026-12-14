@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-14T09:57:06.956Z",
+  "generated": "2026-12-14T12:20:51.888Z",
   "continuation": "20260909_145218_9888b1",
   "plans": [
     "2026-09-16_180000-crm-design-system.md",
@@ -27,6 +27,24 @@
     "2026-11-28_210000-gem-mobile-fidelity.md"
   ],
   "commits": [
+    {
+      "sha": "cf64942",
+      "full": "cf64942056c00fad347d37a7e114148c03c92aba",
+      "date": "2026-12-14",
+      "time": "17:50",
+      "subject": "feat(pitch): MVP detail inside a fund-parity drawer, labelled phase cards",
+      "plan": "2026-09-21_000000-lump-sum-builds.md",
+      "anchor": "phase-7"
+    },
+    {
+      "sha": "92168e4",
+      "full": "92168e40316c1cd5d16631ccea6fb770b34b1bc3",
+      "date": "2026-12-14",
+      "time": "15:26",
+      "subject": "copy(pitch): drop 'Your' from H1 brand line across pitch + pitch-v2 heroes, footers",
+      "plan": "2026-09-21_000000-lump-sum-builds.md",
+      "anchor": "phase-7"
+    },
     {
       "sha": "4448548",
       "full": "44485481e4e2a296451ca05bbe6961853e700ee0",
@@ -5437,14 +5455,5 @@
       "anchor": "phase-1"
     }
   ],
-  "wip": [
-    "M  public/pitch-v2/footer.html",
-    "M  public/pitch-v2/hero.html",
-    "M  public/pitch/footer.html",
-    "M  public/pitch/hero.html",
-    "M src/js/mechanics/graphData.decisions.js",
-    "M src/js/mechanics/graphData.js",
-    "M src/js/mechanics/graphData.logic.js",
-    "M src/js/mechanics/graphData.schema.js"
-  ]
+  "wip": []
 }
