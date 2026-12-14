@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-14T14:07:18.948Z",
+  "generated": "2026-12-14T14:20:06.492Z",
   "continuation": "20260909_145218_9888b1",
   "plans": [
     "2026-09-16_180000-crm-design-system.md",
@@ -27,6 +27,15 @@
     "2026-11-28_210000-gem-mobile-fidelity.md"
   ],
   "commits": [
+    {
+      "sha": "d45127d",
+      "full": "d45127da07695576f03a51bfd7f36f49fbe47297",
+      "date": "2026-12-14",
+      "time": "19:37",
+      "subject": "feat(pitch): bigger blended gem, full-bleed phases, phase-tab drawer",
+      "plan": "2026-09-21_000000-lump-sum-builds.md",
+      "anchor": "phase-7"
+    },
     {
       "sha": "c67589e",
       "full": "c67589e7cd0d116e7961ea4e788bb985b8559dc9",
@@ -5519,7 +5528,7 @@
     }
   ],
   "wip": [
-    "M  public/pitch-v2/hero.html",
+    "M  pitch.html",
     "M  public/pitch-v2/mvp-phases.html",
     "M  public/pitch/hero.html",
     "M  public/pitch/mvp-phases.html",
@@ -5527,10 +5536,8 @@
     "M  src/js/mechanics/graphData.js",
     "M  src/js/mechanics/graphData.logic.js",
     "M  src/js/mechanics/graphData.schema.js",
-    "M  src/pitch/pitch-base.css",
     "M  src/pitch/pitch-gem-cycle.js",
-    "M  src/pitch/pitch-gem.css",
-    "M  src/pitch/pitch-mvp.css",
-    "M  src/pitch/pitch-plan-drawer.js"
+    "A  src/pitch/pitch-gem-stage.js",
+    "M  src/pitch/pitch-gem.css"
   ]
 }

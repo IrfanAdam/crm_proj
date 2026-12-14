@@ -1,5 +1,4 @@
 /* ADAM/PAGE — src/pitch/pitch-gem.css · hero gem contained in its column */
-/* [plan:2026-09-21_000000-lump-sum-builds.md#phase-7] · no card, backdrop stone. */
   /* ── PITCH GEM (DS GemReward stone, part of the hero backdrop) ── */
   .pitch-gem {
     position: relative;
@@ -11,13 +10,15 @@
   .pitch-gem__canvas {
     width: 100%;
     height: auto;
-    aspect-ratio: 2 / 1;
-    max-height: 440px;
+    aspect-ratio: 4 / 3;
+    max-height: 480px;
     display: block;
-    background: transparent;
+    background: transparent !important;
+    background-color: transparent !important;
     cursor: grab;
     touch-action: pan-y;
   }
   @media (max-width: 760px) {
     .pitch-gem { margin: 0; }
+    .pitch-gem__canvas { aspect-ratio: 1 / 1; max-height: 420px; }
   }
