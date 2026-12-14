@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-14T14:56:48.331Z",
+  "generated": "2026-12-14T16:56:18.511Z",
   "continuation": "20260909_145218_9888b1",
   "plans": [
     "2026-09-16_180000-crm-design-system.md",
@@ -27,6 +27,24 @@
     "2026-11-28_210000-gem-mobile-fidelity.md"
   ],
   "commits": [
+    {
+      "sha": "ab825a4",
+      "full": "ab825a4f9634e6c2edddaf2fb23e373c64a8abb1",
+      "date": "2026-12-14",
+      "time": "22:26",
+      "subject": "chore(pitch): single intent→behaviour page, phase dividers",
+      "plan": "2026-09-21_000000-lump-sum-builds.md",
+      "anchor": "phase-7"
+    },
+    {
+      "sha": "75fb433",
+      "full": "75fb43329ff7e008c7510398656e7890ea6db332",
+      "date": "2026-12-14",
+      "time": "20:26",
+      "subject": "refactor(pitch): gem 0.5, true tab-bar drawer, identical heroes",
+      "plan": "2026-09-21_000000-lump-sum-builds.md",
+      "anchor": "phase-7"
+    },
     {
       "sha": "8d100ba",
       "full": "8d100baba2ad0f6b945936426f82cdd28a2ebae2",
@@ -5536,13 +5554,5 @@
       "anchor": "phase-1"
     }
   ],
-  "wip": [
-    "M  public/pitch-v2/hero.html",
-    "M  public/pitch/hero.html",
-    "M  src/js/mechanics/graphData.decisions.js",
-    "M  src/js/mechanics/graphData.js",
-    "M  src/js/mechanics/graphData.logic.js",
-    "M  src/js/mechanics/graphData.schema.js",
-    "M  src/pitch/pitch-mvp.css"
-  ]
+  "wip": []
 }

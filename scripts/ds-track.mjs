@@ -1,7 +1,7 @@
 import fs from 'fs'; import {execSync} from 'child_process'; import {fileURLToPath} from 'url'; import {dirname,join} from 'path';
 import { chunks, split, hash } from '../src/pitch/changelog-parse.js';
 const root=join(dirname(fileURLToPath(import.meta.url)),'..');
-const DS=['DESIGN.md','design-system','tokens','src','prototype','preview.html','scripts','tests','gallery.css','public/foundations','public/language-panel.html','index.html','gallery.html','pitch.html','pitch-changelog.html','changelog.html','vite.config.js','public/pitch','public/pitch-v2'];
+const DS=['DESIGN.md','design-system','tokens','src','prototype','preview.html','scripts','tests','gallery.css','public/foundations','public/language-panel.html','index.html','gallery.html','pitch.html','pitch-changelog.html','changelog.html','vite.config.js','public/pitch'];
 const TAG=/\[plan:([^\]#\s]+)(?:#([^\]]+))?\]/;
 let log=''; try{log=execSync(`git log --format='%H%x1f%h%x1f%ad%x1f%B%x1e' --date=format:'%Y-%m-%d|%H:%M' -- ${DS.join(' ')}`,{encoding:'utf8'})}catch{log=''}
 // Trailer = the subject tag when present, else the first body line that is nothing but a [plan:…] tag.

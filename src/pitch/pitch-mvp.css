@@ -43,6 +43,7 @@
 .mvp-drawer-body { flex: 1; overflow-y: auto; background: var(--violet-xs); padding: 1.4rem 1.6rem 2rem; display: grid; gap: 0.9rem; align-content: start; }
 /* drawer sections — blocks in the body grid, no card chrome */
 .mvp-sec { min-width: 0; scroll-margin-top: 12px; }
+.mvp-sec + .mvp-sec { border-top: 2px solid var(--primitive-sapphire-200); padding-top: 1.2rem; margin-top: 0.4rem; }
 .mvp-sec-title { font-family: var(--font-display); font-size: 1rem; font-weight: 700; color: var(--ink); display: flex; align-items: baseline; gap: 0.6rem; margin-bottom: 0.45rem; }
 .mvp-sec-title .mvp-block-n { font-size: 1.15rem; font-weight: 800; color: var(--primitive-sapphire-400); line-height: 1; }
 .mvp-sec-sub { font-size: 0.82rem; color: var(--ink-3); line-height: 1.6; margin-bottom: 0.8rem; max-width: 62ch; }
