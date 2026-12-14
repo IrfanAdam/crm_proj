@@ -15,7 +15,22 @@ function rigOf(cv) {
   for (var i = 0; i < list.length; i++) if (list[i].canvas === cv) return list[i];
   return null;
 }
-// — Section: shadow line — 
+// — Section: shadow line + backdrop blend —
+// — blend(): the bare stage paints its backdrop plane once, at dress time, from the body's
+// —        computed colour. Re-tint it to the LIVE page bg on the same schedule as align()
+// —        (boot · resize · font swap), so the plane can never drift into a visible box.
+function blend(rig) {
+  if (!rig.scene) return;
+  var bg = null;
+  try { bg = getComputedStyle(document.body).backgroundColor; } catch (e) { return; }
+  if (!bg) return;
+  rig.scene.traverse(function (o) {
+    if (!o.isMesh || !o.material || !o.material.isMeshBasicMaterial) return;
+    var g = o.geometry;
+    if (!g || !g.parameters || g.parameters.width !== 80 || o.material.toneMapped !== false) return;
+    o.material.color.set(bg);
+  });
+}
 function align(tries) {
   var cv = canvas();
   var head = document.querySelector('.brand-headline');
@@ -27,6 +42,7 @@ function align(tries) {
   }
   rig.dropY = 0;
   window.GEM_SCENE.frame(rig);
+  blend(rig);
   if (!window.matchMedia('(min-width: 761px)').matches) return;   // stacked hero: rest framing
   var box = cv.getBoundingClientRect();
   var want = head.getBoundingClientRect().bottom - box.top;       // target line, canvas px

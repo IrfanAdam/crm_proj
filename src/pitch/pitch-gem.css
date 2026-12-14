@@ -6,6 +6,7 @@
     margin: 0;
     min-width: 0;
     overflow: hidden;
+    background: transparent;
   }
   .pitch-gem__canvas {
     width: 100%;
@@ -13,6 +14,7 @@
     aspect-ratio: 2 / 1;
     max-height: 440px;
     display: block;
+    background: transparent;
     cursor: grab;
     touch-action: pan-y;
   }
