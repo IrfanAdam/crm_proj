@@ -86,6 +86,7 @@ document.addEventListener('click', function (e) {
   var t = e.target; if (!t || !t.closest) return;
   if (t.closest('[data-open-plan]')) { e.preventDefault(); openPlanDrawer(); return; }
   if (t.closest('#mvp-backdrop') || t.closest('[data-close-plan]')) { e.preventDefault(); closePlanDrawer(); return; }
+  var cb = t.closest('[data-car]'); if (cb) { var cw = cb.closest('.mvp-car'), tr = cw ? cw.querySelector('.mvp-strip') : null; if (tr) { var dx = parseFloat(cb.getAttribute('data-car')) * tr.clientWidth * 0.85, ok = !window.matchMedia || !window.matchMedia('(prefers-reduced-motion: reduce)').matches; try { tr.scrollBy({ left: dx, behavior: ok ? 'smooth' : 'auto' }); } catch (e) { tr.scrollLeft += dx; } } return; }
   var tab = t.closest('[data-tab]') || t.closest('[data-pill]');
   if (tab) { planGo(planId(tab)); return; }
   if (t.closest('[data-export-plan]')) exportPlanDrawerMD();
