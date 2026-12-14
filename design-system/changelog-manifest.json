@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-14T08:00:14.771Z",
+  "generated": "2026-12-14T09:57:06.956Z",
   "continuation": "20260909_145218_9888b1",
   "plans": [
     "2026-09-16_180000-crm-design-system.md",
@@ -27,6 +27,15 @@
     "2026-11-28_210000-gem-mobile-fidelity.md"
   ],
   "commits": [
+    {
+      "sha": "4448548",
+      "full": "44485481e4e2a296451ca05bbe6961853e700ee0",
+      "date": "2026-12-14",
+      "time": "13:30",
+      "subject": "copy(pitch): hero verb Discover → Craft across pitch + pitch-v2 heroes, footers, masthead note",
+      "plan": "2026-09-21_000000-lump-sum-builds.md",
+      "anchor": "phase-7"
+    },
     {
       "sha": "439c969",
       "full": "439c969b5ec7616867cbe21af83600893123db79",
@@ -5436,7 +5445,6 @@
     "M src/js/mechanics/graphData.decisions.js",
     "M src/js/mechanics/graphData.js",
     "M src/js/mechanics/graphData.logic.js",
-    "M src/js/mechanics/graphData.schema.js",
-    "M  src/pitch/pitch-masthead.css"
+    "M src/js/mechanics/graphData.schema.js"
   ]
 }
