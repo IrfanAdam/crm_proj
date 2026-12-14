@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-14T16:56:18.511Z",
+  "generated": "2026-12-14T17:07:21.132Z",
   "continuation": "20260909_145218_9888b1",
   "plans": [
     "2026-09-16_180000-crm-design-system.md",
@@ -28,8 +28,8 @@
   ],
   "commits": [
     {
-      "sha": "ab825a4",
-      "full": "ab825a4f9634e6c2edddaf2fb23e373c64a8abb1",
+      "sha": "89ea070",
+      "full": "89ea07008fcff8948592829ff4f3be501f094bb7",
       "date": "2026-12-14",
       "time": "22:26",
       "subject": "chore(pitch): single intent→behaviour page, phase dividers",
@@ -5554,5 +5554,11 @@
       "anchor": "phase-1"
     }
   ],
-  "wip": []
+  "wip": [
+    "M  public/pitch/mvp-phases.html",
+    "M  src/js/mechanics/graphData.decisions.js",
+    "M  src/js/mechanics/graphData.js",
+    "M  src/js/mechanics/graphData.logic.js",
+    "M  src/js/mechanics/graphData.schema.js"
+  ]
 }

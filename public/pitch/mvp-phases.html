@@ -26,7 +26,7 @@
 <div class="mvp-drawer-body" id="mvp-drawer-body">
 <div class="mvp-sec" id="mvp-sec-p0" aria-labelledby="mvp-tab-p0"><h3 class="mvp-sec-title"><span class="mvp-block-n">P0</span> Prove the loop</h3>
 <p class="mvp-sec-sub">One adapter, one rule, one recognition moment — plus the research behind the loop and the gates that close it.</p>
-<article class="mvp-phase" id="mvp-ph0"><header class="mvp-phase-head"><span class="mvp-phase-n">P0</span><h4>Prove the loop</h4></header>
+<article class="mvp-phase" id="mvp-ph0">
 <div class="mvp-phase-rows"><div class="mvp-phase-row"><span class="mvp-phase-k">Build</span><p>Single-adapter ingest, one KPI rule, one recognition moment.</p></div><div class="mvp-phase-row"><span class="mvp-phase-k">Scope</span><p>One adapter, staging to device.</p></div></div>
 <div class="mvp-phase-gate"><span class="mvp-phase-k">Done when</span><p>FR-01 gate passes (close-to-ingest p95 under 60s, zero manual entry) + FR-03 gate passes (ingest-to-recognition p95 under 3s).</p></div></article>
 <div class="mvp-scen-label">Requirements · FR-01 + FR-03</div>
@@ -46,7 +46,7 @@
 <div class="mvp-src"><div class="mvp-src-id">Accessibility pass (320px + 5-rep pass)</div><h4>Reps check progress on phones between calls.</h4><p>Mobile-readable timeline is an NFR gate. <span class="alpha-pill">Draft</span></p></div></div></div>
 <div class="mvp-sec" id="mvp-sec-p1" aria-labelledby="mvp-tab-p1"><h3 class="mvp-sec-title"><span class="mvp-block-n">P1</span> Earn trust</h3>
 <p class="mvp-sec-sub">Rep timeline plus one manager share artifact — gated on readability and source match.</p>
-<article class="mvp-phase" id="mvp-ph1"><header class="mvp-phase-head"><span class="mvp-phase-n">P1</span><h4>Earn trust</h4></header>
+<article class="mvp-phase" id="mvp-ph1">
 <div class="mvp-phase-rows"><div class="mvp-phase-row"><span class="mvp-phase-k">Build</span><p>Rep progress timeline + one manager share artifact.</p></div><div class="mvp-phase-row"><span class="mvp-phase-k">Scope</span><p>Readable at 320px, exportable view.</p></div></div>
 <div class="mvp-phase-gate"><span class="mvp-phase-k">Done when</span><p>FR-04 gate passes (5-rep pass, zero blocking issues) + FR-05 gate passes (artifact matches CRM source on 98% of sampled rows).</p></div></article>
 <div class="mvp-scen-label">Requirements · FR-04 + FR-05</div>
@@ -57,7 +57,7 @@
 <div class="mvp-src"><div class="mvp-src-id">Accessibility</div><div class="mvp-gate"><span>Gate</span>Timeline readable at 320px; contrast passes project gates. <span class="alpha-pill">Draft</span></div></div></div></div>
 <div class="mvp-sec" id="mvp-sec-p2" aria-labelledby="mvp-tab-p2"><h3 class="mvp-sec-title"><span class="mvp-block-n">P2</span> Make it stick</h3>
 <p class="mvp-sec-sub">Org-configured rules plus a full event-to-reward trace — gated on self-serve config.</p>
-<article class="mvp-phase" id="mvp-ph2"><header class="mvp-phase-head"><span class="mvp-phase-n">P2</span><h4>Make it stick</h4></header>
+<article class="mvp-phase" id="mvp-ph2">
 <div class="mvp-phase-rows"><div class="mvp-phase-row"><span class="mvp-phase-k">Build</span><p>Org-configured rules UI + audit / export log.</p></div><div class="mvp-phase-row"><span class="mvp-phase-k">Scope</span><p>Non-engineer config, full event-to-reward trace.</p></div></div>
 <div class="mvp-phase-gate"><span class="mvp-phase-k">Done when</span><p>FR-02 gate passes (rule configured end to end in 15 minutes or less) + FR-06 gate passes (trace exports for any sampled day).</p></div></article>
 <div class="mvp-scen-label">Requirements · FR-02 + FR-06</div>
@@ -67,7 +67,7 @@
 <div class="mvp-src-grid"><div class="mvp-src"><div class="mvp-src-id">Reliability</div><div class="mvp-gate"><span>Gate</span>No silently dropped closes; adapter failures page before reps notice. <span class="alpha-pill">Draft</span></div></div></div></div>
 <div class="mvp-sec" id="mvp-sec-scale" aria-labelledby="mvp-tab-scale"><h3 class="mvp-sec-title"><span class="mvp-block-n">Scale</span> Re-enter on trigger</h3>
 <p class="mvp-sec-sub">Deferred scope, the scenario model, and the standing gates that guard every phase.</p>
-<article class="mvp-phase is-gate" id="mvp-phscale"><header class="mvp-phase-head"><span class="mvp-phase-n">Scale</span><h4>Re-enter on trigger</h4></header>
+<article class="mvp-phase is-gate" id="mvp-phscale">
 <div class="mvp-phase-rows"><div class="mvp-phase-row"><span class="mvp-phase-k">Hold</span><p>Second adapter, custom catalogue, forecasting, manager contests — each re-enters only when its out-of-scope trigger fires.</p></div></div>
 <div class="mvp-phase-gate"><span class="mvp-phase-k">Proceed only if</span><p>P0–P2 gates pass and the item's trigger fires (Phase 0 gate, ≥20 default redemptions, pipeline-trust gate, retention gate).</p></div></article>
 <div class="mvp-scen-label">Scope</div>
