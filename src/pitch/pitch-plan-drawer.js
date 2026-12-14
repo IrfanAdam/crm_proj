@@ -1,27 +1,30 @@
-/* ADAM/PAGE — src/pitch/pitch-plan-drawer.js · phased-backlog drawer: hidden mount, pills, .md export */
+/* ADAM/PAGE — src/pitch/pitch-plan-drawer.js · phased-backlog drawer: hidden mount, progress tabs, .md export */
 // Mirrors fund-drawer lifecycle: hidden attr → reflow read → .open class (slide .32s) → re-hide at 330ms, scroll lock, focus return.
-var planReturnFocus = null, planSpyBound = false;
-function planBackdrop() { return document.getElementById('mvp-backdrop'); }
-function planPanel() { return document.getElementById('mvp-drawer'); }
-function planBody() { return document.getElementById('mvp-drawer-body'); }
-function planClean(t) { return (t || '').replace(/\s+/g, ' ').trim(); }
-function planPills() { return document.querySelectorAll('[data-pill]'); }
-function planSetPill(id) {
-  Array.prototype.forEach.call(planPills(), function (p) {
-    var on = !!id && p.getAttribute('data-pill') === id;
-    if (on) { p.classList.add('is-active'); p.setAttribute('aria-current', 'true'); }
-    else { p.classList.remove('is-active'); p.removeAttribute('aria-current'); }
+var planReturnFocus = null;
+var PLAN_ORDER = ['mvp-sec-research', 'mvp-sec-scope', 'mvp-sec-reqs', 'mvp-sec-nfr', 'mvp-sec-principles', 'mvp-sec-phases', 'mvp-sec-scenarios'];
+function planBackdrop() { return document.getElementById('mvp-backdrop'); } function planPanel() { return document.getElementById('mvp-drawer'); } function planBody() { return document.getElementById('mvp-drawer-body'); } function planClean(t) { return (t || '').replace(/\s+/g, ' ').trim(); } function planTabs() { return document.querySelectorAll('#mvp-drawer [data-tab]'); }
+function planSelect(id) {
+  var body = planBody(); if (!body || !id) return;
+  var tabs = planTabs(), idx = PLAN_ORDER.indexOf(id);
+  Array.prototype.forEach.call(tabs, function (t, i) {
+    var on = t.getAttribute('data-tab') === id;
+    t.setAttribute('aria-selected', on ? 'true' : 'false');
+    t.tabIndex = on ? 0 : -1;
+    if (on) t.classList.add('is-active'); else t.classList.remove('is-active');
+    if (idx > -1 && i < idx) t.classList.add('is-done'); else t.classList.remove('is-done');
   });
+  Array.prototype.forEach.call(body.querySelectorAll('.mvp-sec'), function (s) {
+    s.hidden = s.id !== id;
+  });
+  body.scrollTop = 0;
 }
 function openPlanDrawer() {
   var d = planPanel(), b = planBackdrop(); if (!d || !b) return;
   planReturnFocus = document.activeElement;
   b.hidden = false; d.hidden = false; void d.offsetWidth;
   b.classList.add('open'); d.classList.add('open'); document.body.style.overflow = 'hidden';
-  var body = planBody(); if (body) body.scrollTop = 0;
-  var pills = planPills(); planSetPill(pills.length ? pills[0].getAttribute('data-pill') : null);
+  planSelect(PLAN_ORDER[0]);
   var c = document.getElementById('mvp-drawer-close'); if (c) c.focus();
-  planSpy();
 }
 function closePlanDrawer() {
   var d = planPanel(), b = planBackdrop(); if (!d || d.hidden) return;
@@ -31,20 +34,11 @@ function closePlanDrawer() {
   var ret = planReturnFocus; planReturnFocus = null;
   if (ret && ret.focus && document.contains(ret)) ret.focus();
 }
-function planGo(id) {
-  var body = planBody(), el = id ? document.getElementById(id) : null; if (!body || !el) return;
-  planSetPill(id);
-  body.scrollTop = body.scrollTop + el.getBoundingClientRect().top - body.getBoundingClientRect().top - 12;
-}
-function planSpy() {
-  if (planSpyBound) return; var body = planBody(); if (!body) return;
-  planSpyBound = true;
-  body.addEventListener('scroll', function () {
-    var secs = body.querySelectorAll('.mvp-sec'), cur = null, edge = body.getBoundingClientRect().top + 120;
-    Array.prototype.forEach.call(secs, function (s) { if (s.getBoundingClientRect().top <= edge) cur = s.id; });
-    if (!cur && secs.length) cur = secs[0].id;
-    if (cur) planSetPill(cur);
-  }, { passive: true });
+function planTabStep(dir) {
+  var tabs = planTabs(), cur = -1;
+  Array.prototype.forEach.call(tabs, function (t, i) { if (t.getAttribute('aria-selected') === 'true') cur = i; });
+  var next = cur + dir; if (next < 0) next = tabs.length - 1; if (next >= tabs.length) next = 0;
+  var t = tabs[next]; if (!t) return; planSelect(t.getAttribute('data-tab')); if (t.focus) t.focus();
 }
 function planLabeled(k, v) { return '**' + planClean(k) + ':** ' + planClean(v); }
 function planCardLines(card, out) {
@@ -91,9 +85,15 @@ document.addEventListener('click', function (e) {
   var t = e.target; if (!t || !t.closest) return;
   if (t.closest('[data-open-plan]')) { e.preventDefault(); openPlanDrawer(); return; }
   if (t.closest('#mvp-backdrop') || t.closest('[data-close-plan]')) { e.preventDefault(); closePlanDrawer(); return; }
-  var pill = t.closest('[data-pill]');
-  if (pill) { planGo(pill.getAttribute('data-pill')); return; }
+  var tab = t.closest('[data-tab]');
+  if (tab) { planSelect(tab.getAttribute('data-tab')); return; }
   if (t.closest('[data-export-plan]')) exportPlanDrawerMD();
 });
-document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closePlanDrawer(); });
-window.openPlanDrawer = openPlanDrawer; window.closePlanDrawer = closePlanDrawer; window.exportPlanDrawerMD = exportPlanDrawerMD;
+document.addEventListener('keydown', function (e) {
+  if (e.key === 'Escape') { closePlanDrawer(); return; }
+  if ((e.key === 'ArrowRight' || e.key === 'ArrowLeft') && e.target && e.target.closest && e.target.closest('[data-tab]')) {
+    e.preventDefault();
+    planTabStep(e.key === 'ArrowRight' ? 1 : -1);
+  }
+});
+window.openPlanDrawer = openPlanDrawer; window.closePlanDrawer = closePlanDrawer; window.exportPlanDrawerMD = exportPlanDrawerMD; window.planSelect = planSelect;

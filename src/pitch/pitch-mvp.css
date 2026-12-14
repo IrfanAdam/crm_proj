@@ -10,8 +10,7 @@
 .mvp-out-list { list-style: none; margin-top: 0.7rem; display: grid; gap: 0.6rem; }
 .mvp-out-list li { font-size: 0.85rem; color: var(--ink-3); line-height: 1.6; padding-top: 0.6rem; border-top: 1px solid var(--rule); }
 .mvp-out-list li:first-child { border-top: none; padding-top: 0; }
-.mvp-principles { list-style: none; display: grid; gap: 0.55rem; margin-top: 0.8rem; }
-.mvp-principles li { font-size: 0.9rem; color: var(--ink-3); line-height: 1.7; }
+.mvp-principles { list-style: none; display: grid; gap: 0.55rem; margin-top: 0.8rem; } .mvp-principles li { font-size: 0.9rem; color: var(--ink-3); line-height: 1.7; padding-top: 0.55rem; border-top: 1px solid var(--rule); } .mvp-principles li:first-child { border-top: none; padding-top: 0; }
 /* plan teaser: slim 4-phase strip feeding one prominent drawer CTA (mirrors funding pattern) */
 .mvp-strip { margin-bottom: 1.4rem; }
 .mvp-plan-cta { display: inline-flex; align-items: baseline; gap: 0.7rem; flex-wrap: wrap; background: var(--violet); border: 1px solid var(--violet); border-radius: var(--radius-full); padding: 0.65rem 1.4rem; text-decoration: none; cursor: pointer; }
@@ -36,17 +35,21 @@
 .mvp-export:hover { color: var(--ink); border-color: var(--violet); }
 .mvp-close { font-size: 1rem; line-height: 1; color: var(--ink-3); background: var(--white); border: 1px solid var(--rule); border-radius: 999px; width: 2rem; height: 2rem; cursor: pointer; }
 .mvp-close:hover { color: var(--ink); border-color: var(--violet); }
-.mvp-pills { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1rem; }
-.mvp-pills button { font-family: var(--font-display); font-size: 0.75rem; font-weight: 600; color: var(--ink-3); background: var(--white); border: 1px solid var(--rule); border-radius: 999px; padding: 0.4rem 0.95rem; cursor: pointer; }
-.mvp-pills button.is-active { color: var(--white); background: var(--ink); border-color: var(--ink); }
+.mvp-tabs { display: flex; margin-top: 1rem; overflow-x: auto; }
+.mvp-tabs [role="tab"] { flex: 1 1 0; min-width: 4.8rem; position: relative; display: grid; gap: 0.3rem; justify-items: start; align-content: start; background: none; border: 0; padding: 1rem 0.4rem 0 0; cursor: pointer; text-align: left; font-family: var(--font-display); }
+.mvp-tabs [role="tab"]::before { content: ""; position: absolute; top: 0.35rem; left: 0; right: 0.4rem; height: 2px; background: var(--rule); border-radius: 2px; } .mvp-tabs [role="tab"]:last-child::before { right: 0; }
+.mvp-tabs [role="tab"]::after { content: ""; position: absolute; top: calc(0.35rem - 3px); left: 0; width: 8px; height: 8px; border-radius: 50%; background: var(--white); border: 2px solid var(--rule); }
+.mvp-tab-n { font-size: 0.68rem; font-weight: 800; letter-spacing: var(--pitch-label-tracking); color: var(--ink-3); line-height: 1.4; } .mvp-tab-t { font-size: 0.75rem; font-weight: 600; color: var(--ink-3); line-height: 1.4; } .mvp-tabs [role="tab"]:hover .mvp-tab-t { color: var(--ink); }
+.mvp-tabs [role="tab"].is-done::before { background: var(--violet); } .mvp-tabs [role="tab"].is-done::after { background: var(--violet); border-color: var(--violet); } .mvp-tabs [role="tab"].is-done .mvp-tab-n { color: var(--violet-mid); }
+.mvp-tabs [role="tab"][aria-selected="true"]::after { border-color: var(--violet); background: var(--white); box-shadow: 0 0 0 3px var(--violet-xs); } .mvp-tabs [role="tab"][aria-selected="true"] .mvp-tab-n { color: var(--violet); } .mvp-tabs [role="tab"][aria-selected="true"] .mvp-tab-t { color: var(--ink); } .mvp-tabs [role="tab"]:focus-visible { outline: 2px solid var(--violet); outline-offset: 2px; border-radius: var(--radius-md); }
 .mvp-drawer-body { flex: 1; overflow-y: auto; background: var(--violet-xs); padding: 1.4rem 1.6rem 2rem; display: grid; gap: 0.9rem; align-content: start; }
 /* drawer sections — blocks in the body grid, no card chrome */
-.mvp-sec { min-width: 0; }
+.mvp-sec { min-width: 0; } .mvp-sec[hidden] { display: none; }
 .mvp-sec-title { font-family: var(--font-display); font-size: 1rem; font-weight: 700; color: var(--ink); display: flex; align-items: baseline; gap: 0.6rem; margin-bottom: 0.45rem; }
 .mvp-sec-title .mvp-block-n { font-size: 1.15rem; font-weight: 800; color: var(--primitive-sapphire-400); line-height: 1; }
 .mvp-sec-sub { font-size: 0.82rem; color: var(--ink-3); line-height: 1.6; margin-bottom: 0.8rem; max-width: 62ch; }
-/* cards — white surface, token border; theme-block is re-skinned as a card inside the drawer */
-.mvp-drawer-body .theme-block { background: var(--white); border: 1px solid var(--rule); border-left: 3px solid var(--violet); border-radius: var(--radius-lg); padding: 1rem 1.1rem; margin-bottom: 0; }
+/* cards — white surface, token border; gate rows + theme-block are flat rows, no inner-card chrome */
+.mvp-drawer-body .theme-block { background: none; border: 0; border-radius: 0; padding: 0; margin-bottom: 0; } .mvp-drawer-body .theme-block .theme-title { margin-bottom: 0.2rem; }
 .mvp-src-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.8rem; }
 .mvp-src { border-radius: var(--radius-lg); background: var(--white); border: 1px solid var(--rule); padding: 1rem 1.1rem; display: flex; flex-direction: column; gap: 0.4rem; }
 .mvp-src-id { font-family: var(--font-display); font-size: var(--pitch-label-size); font-weight: var(--pitch-label-weight); letter-spacing: var(--pitch-label-tracking); text-transform: uppercase; color: var(--violet-mid); }
@@ -59,8 +62,8 @@
 .mvp-fr-id { font-family: var(--font-display); font-size: var(--pitch-label-size); font-weight: var(--pitch-label-weight); letter-spacing: var(--pitch-label-tracking); text-transform: uppercase; color: var(--violet-mid); }
 .mvp-fr h4 { font-family: var(--font-display); font-size: 0.9rem; font-weight: 700; color: var(--ink); }
 .mvp-fr > p { font-size: 0.84rem; color: var(--ink-3); line-height: 1.65; flex: 1; }
-.mvp-gate { margin-top: 0.6rem; padding: 0.7rem 0.9rem; border-radius: var(--radius-md); background: var(--violet-xs); border-left: 3px solid var(--violet); font-size: 0.8rem; color: var(--ink-2); line-height: 1.6; }
-.mvp-gate span { font-family: var(--font-display); font-size: 0.68rem; font-weight: var(--pitch-label-weight); letter-spacing: var(--pitch-label-tracking); text-transform: uppercase; color: var(--violet); display: block; margin-bottom: 0.15rem; }
+.mvp-gate { margin-top: 0.6rem; padding: 0.6rem 0 0; border: 0; border-top: 1px solid var(--rule); border-radius: 0; background: none; font-size: 0.8rem; color: var(--ink-2); line-height: 1.6; }
+.mvp-gate span { font-family: var(--font-display); font-size: 0.68rem; font-weight: var(--pitch-label-weight); letter-spacing: var(--pitch-label-tracking); text-transform: uppercase; color: var(--violet); display: block; margin-bottom: 0.15rem; } .mvp-gate span.alpha-pill { display: inline-block; margin-top: 0.35rem; margin-bottom: 0; }
 /* phases — four-across strip on the page teaser, single column inside the drawer */
 .mvp-phases { grid-template-columns: repeat(4, 1fr); }
 .mvp-drawer-body .mvp-phases { display: grid; grid-template-columns: 1fr; gap: 0.7rem; }
@@ -73,7 +76,7 @@
 .mvp-phase-row > p { margin: 0; font-size: 0.83rem; color: var(--ink-3); line-height: 1.65; }
 .mvp-phase-k, .mvp-phase-gate span { font-family: var(--font-display); font-size: var(--pitch-label-size); font-weight: var(--pitch-label-weight); letter-spacing: var(--pitch-label-tracking); text-transform: uppercase; color: var(--violet-mid); line-height: 1.6; }
 .mvp-phase-gate span { color: var(--violet); }
-.mvp-phase-gate { margin-top: 0.8rem; padding: 0.6rem 0.8rem; border-radius: var(--radius-md); background: var(--violet-xs); border-left: 3px solid var(--violet); display: grid; grid-template-columns: 5.4rem 1fr; column-gap: 0.85rem; align-items: baseline; }
+.mvp-phase-gate { margin-top: 0.8rem; padding: 0.6rem 0 0; border: 0; border-top: 1px solid var(--rule); border-radius: 0; background: none; display: grid; grid-template-columns: 5.4rem 1fr; column-gap: 0.85rem; align-items: baseline; }
 .mvp-phase-gate > p { margin: 0; font-size: 0.8rem; color: var(--ink-2); line-height: 1.6; }
 .mvp-phase.is-gate { background: var(--primitive-citrine-50); border-color: var(--primitive-citrine-300); }
 .mvp-phase.is-gate .mvp-phase-gate { background: transparent; }
