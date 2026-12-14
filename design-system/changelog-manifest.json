@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-14T12:46:08.207Z",
+  "generated": "2026-12-14T12:58:50.883Z",
   "continuation": "20260909_145218_9888b1",
   "plans": [
     "2026-09-16_180000-crm-design-system.md",
@@ -27,6 +27,15 @@
     "2026-11-28_210000-gem-mobile-fidelity.md"
   ],
   "commits": [
+    {
+      "sha": "c1bcf3b",
+      "full": "c1bcf3b31f64c1557f26291f0cc8bf4857dee14b",
+      "date": "2026-12-14",
+      "time": "18:15",
+      "subject": "refactor(pitch): one-scroll drawer with scroll-highlight + tab hover",
+      "plan": "2026-09-21_000000-lump-sum-builds.md",
+      "anchor": "phase-7"
+    },
     {
       "sha": "63b873f",
       "full": "63b873f59034b519030b6e44a365efda104f3b12",
@@ -5474,13 +5483,13 @@
     }
   ],
   "wip": [
-    "M  public/pitch-v2/mvp-phases.html",
-    "M  public/pitch/mvp-phases.html",
+    "M  public/pitch-v2/footer.html",
+    "M  public/pitch-v2/hero.html",
+    "M  public/pitch/footer.html",
+    "M  public/pitch/hero.html",
     "M  src/js/mechanics/graphData.decisions.js",
     "M  src/js/mechanics/graphData.js",
     "M  src/js/mechanics/graphData.logic.js",
-    "M  src/js/mechanics/graphData.schema.js",
-    "M  src/pitch/pitch-mvp.css",
-    "M  src/pitch/pitch-plan-drawer.js"
+    "M  src/js/mechanics/graphData.schema.js"
   ]
 }
