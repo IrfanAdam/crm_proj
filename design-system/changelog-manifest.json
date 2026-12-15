@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-15T07:06:31.636Z",
+  "generated": "2026-12-15T08:03:11.169Z",
   "continuation": "20260909_145218_9888b1",
   "plans": [
     "2026-09-16_180000-crm-design-system.md",
@@ -27,6 +27,15 @@
     "2026-11-28_210000-gem-mobile-fidelity.md"
   ],
   "commits": [
+    {
+      "sha": "6280722",
+      "full": "6280722a0bf10e7761d9436a370fe42deb5a0c57",
+      "date": "2026-12-15",
+      "time": "12:36",
+      "subject": "refactor(pitch): last phase tab reads Scale",
+      "plan": "2026-09-21_000000-lump-sum-builds.md",
+      "anchor": "phase-7"
+    },
     {
       "sha": "0662e6b",
       "full": "0662e6b3a2cf34d1aef681245ba05705a3a1a228",
@@ -5583,9 +5592,10 @@
   ],
   "wip": [
     "M  public/pitch/mvp-phases.html",
-    "M  src/js/mechanics/graphData.decisions.js",
-    "M  src/js/mechanics/graphData.js",
-    "M  src/js/mechanics/graphData.logic.js",
-    "M  src/js/mechanics/graphData.schema.js"
+    "M src/js/mechanics/graphData.decisions.js",
+    "M src/js/mechanics/graphData.js",
+    "M src/js/mechanics/graphData.logic.js",
+    "M src/js/mechanics/graphData.schema.js",
+    "M  src/pitch/pitch-mvp.css"
   ]
 }
