@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-14T17:14:33.013Z",
+  "generated": "2026-12-15T06:56:46.733Z",
   "continuation": "20260909_145218_9888b1",
   "plans": [
     "2026-09-16_180000-crm-design-system.md",
@@ -27,6 +27,15 @@
     "2026-11-28_210000-gem-mobile-fidelity.md"
   ],
   "commits": [
+    {
+      "sha": "1829e13",
+      "full": "1829e13219fbbe24310f58bd6e06238f8a3c9af9",
+      "date": "2026-12-14",
+      "time": "22:44",
+      "subject": "refine(pitch): subtle phase divider",
+      "plan": "2026-09-21_000000-lump-sum-builds.md",
+      "anchor": "phase-7"
+    },
     {
       "sha": "9eb035b",
       "full": "9eb035b30a0d0b12e4957b22a950b1a6c7951632",
@@ -5568,6 +5577,7 @@
     "M  src/js/mechanics/graphData.js",
     "M  src/js/mechanics/graphData.logic.js",
     "M  src/js/mechanics/graphData.schema.js",
-    "M  src/pitch/pitch-mvp.css"
+    "M  src/pitch/pitch-mvp.css",
+    "M  src/pitch/pitch-plan-drawer.js"
   ]
 }

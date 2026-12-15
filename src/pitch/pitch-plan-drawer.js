@@ -9,6 +9,7 @@ function planMark(id) {
     t.setAttribute('aria-selected', on ? 'true' : 'false'); t.tabIndex = on ? 0 : -1;
     if (on) { t.setAttribute('aria-current', 'step'); t.classList.add('is-active'); } else { t.removeAttribute('aria-current'); t.classList.remove('is-active'); }
     if (idx > -1 && i < idx) t.classList.add('is-done'); else t.classList.remove('is-done');
+    if (on && t.scrollIntoView) try { t.scrollIntoView({ block: 'nearest', inline: 'center' }); } catch (e) {}
   });
 }
 function planGo(id) {
